@@ -4,6 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>English Learner — រៀនភាសាអង់គ្លេស</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#6366f1" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="application-name" content="English Learner" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="English Learner" />
+  <link rel="apple-touch-icon" href="./icons/icon-192x192.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/icon-72x72.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192x192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -391,7 +401,6 @@
 </head>
 <body>
   <div class="app-container">
-    <!-- TOP BAR -->
     <header class="topbar">
       <div class="brand">
         <div class="brand-icon" aria-hidden="true">
@@ -415,13 +424,15 @@
         <div class="metric-pill" title="Learned Words / Total Words">
           <span>📖</span><span class="val"><span id="headerLearned">0</span>/<span id="headerTotal">0</span></span>
         </div>
+        <button type="button" id="pwaInstallBtn" class="theme-btn hidden" style="width:auto; padding:0 12px; gap:6px; font-size:12px; font-weight:800; color:var(--primary);" title="Install as App">
+          <span>📲</span><span>Install</span>
+        </button>
         <button type="button" id="themeToggleBtn" class="theme-btn" aria-label="Toggle Light/Dark Mode" title="Toggle Theme">
           <span id="themeIcon">🌙</span>
         </button>
       </div>
     </header>
 
-    <!-- DAILY GOAL BANNER -->
     <div class="goal-banner">
       <div class="goal-left">
         <div class="goal-ring-wrap">
@@ -454,7 +465,6 @@
       </div>
     </div>
 
-    <!-- DESKTOP NAV -->
     <nav class="desktop-nav" aria-label="Main Navigation">
       <button type="button" class="nav-btn active" data-tab="flashcards">
         <span>🃏 Flashcards</span>
@@ -469,7 +479,6 @@
       <button type="button" class="nav-btn" data-tab="io"><span>💾 Import / Export</span></button>
     </nav>
 
-    <!-- TAB 1: FLASHCARDS -->
     <section id="panel-flashcards" class="tab-panel active">
       <div class="fc-toolbar">
         <div class="chip-group">
@@ -544,7 +553,6 @@
       </p>
     </section>
 
-    <!-- TAB 2: QUIZ -->
     <section id="panel-quiz" class="tab-panel">
       <div class="quiz-wrap">
         <div class="quiz-settings-bar">
@@ -593,7 +601,6 @@
       </div>
     </section>
 
-    <!-- TAB 3: MATCH -->
     <section id="panel-match" class="tab-panel">
       <div class="match-wrap">
         <div class="bento-card" id="matchBoardCard">
@@ -634,7 +641,6 @@
       </div>
     </section>
 
-    <!-- TAB 4: MY WORDS -->
     <section id="panel-words" class="tab-panel">
       <div class="bento-card">
         <div class="words-header">
@@ -662,7 +668,6 @@
       </div>
     </section>
 
-    <!-- TAB 5: IMPORT / EXPORT -->
     <section id="panel-io" class="tab-panel">
       <div class="bento-card">
         <h3 class="card-h3">📊 Vocabulary Overview</h3>
@@ -725,7 +730,6 @@
     </section>
   </div>
 
-  <!-- MOBILE NAV -->
   <nav class="mobile-nav" aria-label="Mobile Navigation">
     <button type="button" class="mobile-nav-btn active" data-tab="flashcards"><span class="mobile-nav-icon">🃏</span><span>Cards</span></button>
     <button type="button" class="mobile-nav-btn" data-tab="quiz"><span class="mobile-nav-icon">✏️</span><span>Quiz</span></button>
@@ -734,7 +738,6 @@
     <button type="button" class="mobile-nav-btn" data-tab="io"><span class="mobile-nav-icon">💾</span><span>Backup</span></button>
   </nav>
 
-  <!-- MODAL 1: ADD/EDIT WORD -->
   <div class="modal-backdrop" id="wordModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -763,7 +766,6 @@
     </div>
   </div>
 
-  <!-- MODAL 2: GOAL -->
   <div class="modal-backdrop" id="goalModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -788,7 +790,6 @@
     </div>
   </div>
 
-  <!-- MODAL 3: CONFIRM -->
   <div class="modal-backdrop" id="confirmModal">
     <div class="modal-card" style="max-width:380px;">
       <h3 class="modal-title" id="confirmTitle" style="margin-bottom:8px;">Are you sure?</h3>
@@ -800,7 +801,6 @@
     </div>
   </div>
 
-  <!-- TOAST -->
   <div class="toast-box" id="toastBox" role="status" aria-live="polite">
     <span id="toastIcon">✨</span><span id="toastMsg">Message</span>
   </div>
@@ -808,8 +808,6 @@
   <script>
     (function () {
       'use strict';
-
-      /* ---------- CONSTANTS ---------- */
       const DEFAULT_WORDS = [
         { word: 'Apple', meaning: 'ផ្លែប៉ោម', example: 'I eat an apple every day.' },
         { word: 'Beautiful', meaning: 'ស្រស់ស្អាត', example: 'She is a beautiful girl.' },
@@ -828,23 +826,21 @@
       const PAGE_SIZE = 25;
       const QUIZ_LENGTH = 12;
 
-      /* ---------- STATE ---------- */
       let words = [];
       let score = 0;
       let learnedWords = new Set();
       let srsMap = {};
       let dailyGoalTarget = 10;
       let dailyTracker = { streak: 0, lastActiveDate: '', todayDate: '', todayPracticed: [] };
-
       let fcDeck = [], fcIndex = 0, fcFilter = 'all', fcShuffled = false;
       let quizDir = 'en-kh', quizList = [], quizIdx = 0, quizStreak = 0, quizBestStreak = 0, quizCorrect = 0, quizEarnedXp = 0;
       let matchSet = [], matchSelLeft = null, matchSelRight = null, matchDoneSet = new Set(), matchTimerId = null, matchStartMs = 0, matchErrors = 0;
       let listFilter = 'all', listQuery = '', listFiltered = [], listRendered = 0;
       let stagedImportWords = null, guideMode = 'json';
+      let deferredPrompt = null;
 
       const $ = (id) => document.getElementById(id);
 
-      /* ---------- HELPERS ---------- */
       function getDateStr(offsetDays = 0) {
         const d = new Date(Date.now() + offsetDays * DAY_MS);
         return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -855,7 +851,6 @@
         return div.innerHTML;
       }
 
-      /* ---------- THEME ---------- */
       function applyTheme(theme) {
         document.documentElement.setAttribute('data-theme', theme);
         localStorage.setItem('theme', theme);
@@ -871,7 +866,6 @@
         applyTheme(cur === 'dark' ? 'light' : 'dark');
       });
 
-      /* ---------- STORAGE ---------- */
       function loadState() {
         try {
           const rawWords = localStorage.getItem('englishWords');
@@ -879,19 +873,14 @@
             const parsed = JSON.parse(rawWords);
             words = Array.isArray(parsed) && parsed.length ? parsed : [...DEFAULT_WORDS];
           } else { words = [...DEFAULT_WORDS]; saveWords(); }
-
           const rawScore = localStorage.getItem('englishScore');
           score = rawScore ? (parseInt(rawScore, 10) || 0) : 0;
-
           const rawLearned = localStorage.getItem('englishLearned');
           learnedWords = rawLearned ? new Set(JSON.parse(rawLearned)) : new Set();
-
           const rawSrs = localStorage.getItem('englishSRS');
           srsMap = rawSrs ? JSON.parse(rawSrs) : {};
-
           const rawGoal = localStorage.getItem('englishDailyGoal');
           dailyGoalTarget = rawGoal ? Math.max(1, parseInt(rawGoal, 10) || 10) : 10;
-
           const today = getDateStr(0), yesterday = getDateStr(-1);
           const rawDaily = localStorage.getItem('englishDailyTracker');
           if (rawDaily) {
@@ -941,13 +930,11 @@
           showToast(`🎉 Daily Goal Complete! (${after}/${dailyGoalTarget}) +20 XP Bonus!`, 'success');
         }
       }
-
       function isDueForReview(wordObj) {
         const entry = srsMap[wordObj.word];
         if (!entry) return true;
         return Date.now() >= entry.nextReview;
       }
-
       function updateDailyGoalBanner() {
         const done = dailyTracker.todayPracticed.length;
         const pct = Math.min(100, Math.round((done / dailyGoalTarget) * 100));
@@ -969,18 +956,15 @@
           $('goalDoneBadge').classList.add('hidden');
         }
       }
-
       function updateAllCounters() {
         const validWords = new Set(words.map(w => w.word));
         let pruned = false;
         for (const w of learnedWords) if (!validWords.has(w)) { learnedWords.delete(w); pruned = true; }
         if (pruned) localStorage.setItem('englishLearned', JSON.stringify([...learnedWords]));
-
         const total = words.length;
         const learned = learnedWords.size;
         const unlearned = Math.max(0, total - learned);
         const dueCount = words.filter(w => isDueForReview(w)).length;
-
         $('headerScore').textContent = score;
         $('headerLearned').textContent = learned;
         $('headerTotal').textContent = total;
@@ -1000,7 +984,6 @@
         updateDailyGoalBanner();
       }
 
-      /* ---------- TOAST & CONFIRM ---------- */
       function showToast(msg, type = 'default') {
         const box = $('toastBox'), icon = $('toastIcon'), text = $('toastMsg');
         box.className = 'toast-box';
@@ -1012,7 +995,6 @@
         clearTimeout(box._timer);
         box._timer = setTimeout(() => box.classList.remove('visible'), 2800);
       }
-
       function confirmDialog(title, message, okLabel = 'Confirm') {
         return new Promise((resolve) => {
           const modal = $('confirmModal');
@@ -1033,8 +1015,6 @@
           cancelBtn.addEventListener('click', onCancel);
         });
       }
-
-      /* ---------- TTS ---------- */
       function speakText(text, rate = 1.0) {
         if (!text) return;
         if (!('speechSynthesis' in window)) { showToast('Audio not supported', 'error'); return; }
@@ -1044,7 +1024,6 @@
         window.speechSynthesis.speak(u);
       }
 
-      /* ---------- TABS ---------- */
       function switchTab(tabId) {
         if (tabId !== 'match' && matchTimerId) { clearInterval(matchTimerId); matchTimerId = null; }
         document.querySelectorAll('.nav-btn, .mobile-nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
@@ -1058,7 +1037,6 @@
       document.querySelectorAll('.nav-btn, .mobile-nav-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
       $('quickDueBtn').addEventListener('click', () => { fcFilter = 'due'; fcIndex = 0; switchTab('flashcards'); });
 
-      /* ---------- FLASHCARDS ---------- */
       function calcSrsSchedule(wordStr, rating) {
         const prev = srsMap[wordStr] || { interval: 0, ease: 2.5 };
         let interval = prev.interval, ease = prev.ease;
@@ -1077,7 +1055,6 @@
         }
         return { interval, ease, nextReview, level, label };
       }
-
       function buildFlashcardDeck() {
         document.querySelectorAll('[data-fc-filter]').forEach(c => c.classList.toggle('active', c.dataset.fcFilter === fcFilter));
         $('fcShuffleBtn').classList.toggle('shuffle-active', fcShuffled);
@@ -1092,7 +1069,6 @@
         $('fcModeLabel').textContent = labels[fcFilter];
         renderFlashcard();
       }
-
       function renderFlashcard() {
         $('flashcardBox').classList.remove('flipped');
         const total = fcDeck.length;
@@ -1129,7 +1105,6 @@
         $('srsGoodSub').textContent = calcSrsSchedule(item.word, 'good').label;
         $('srsEasySub').textContent = calcSrsSchedule(item.word, 'easy').label;
       }
-
       function handleSrsRating(rating) {
         if (!fcDeck.length) return;
         const item = fcDeck[fcIndex];
@@ -1144,7 +1119,6 @@
         else if (fcIndex < fcDeck.length - 1) { fcIndex++; renderFlashcard(); }
         else { fcIndex = 0; renderFlashcard(); }
       }
-
       $('flashcardBox').addEventListener('click', (e) => {
         if (e.target.closest('button')) return;
         if (fcDeck.length > 0) $('flashcardBox').classList.toggle('flipped');
@@ -1154,11 +1128,9 @@
       $('fcSpeakBackNormal').addEventListener('click', (e) => { e.stopPropagation(); if (fcDeck[fcIndex]) speakText(fcDeck[fcIndex].word, 1.0); });
       $('fcSpeakBackSlow').addEventListener('click', (e) => { e.stopPropagation(); if (fcDeck[fcIndex]) speakText(fcDeck[fcIndex].word, 0.6); });
       $('fcSpeakExampleBtn').addEventListener('click', (e) => { e.stopPropagation(); if (fcDeck[fcIndex]?.example) speakText(fcDeck[fcIndex].example, 0.95); });
-
       $('srsHardBtn').addEventListener('click', () => handleSrsRating('hard'));
       $('srsGoodBtn').addEventListener('click', () => handleSrsRating('good'));
       $('srsEasyBtn').addEventListener('click', () => handleSrsRating('easy'));
-
       $('fcPrevBtn').addEventListener('click', () => { if (!fcDeck.length) return; fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length; renderFlashcard(); });
       $('fcNextBtn').addEventListener('click', () => {
         if (!fcDeck.length) return;
@@ -1168,7 +1140,6 @@
       document.querySelectorAll('[data-fc-filter]').forEach(c => c.addEventListener('click', () => { fcFilter = c.dataset.fcFilter; fcIndex = 0; buildFlashcardDeck(); }));
       $('fcShuffleBtn').addEventListener('click', () => { fcShuffled = !fcShuffled; fcIndex = 0; buildFlashcardDeck(); showToast(fcShuffled ? 'Deck shuffled 🔀' : 'Original order restored', 'default'); });
 
-      /* ---------- QUIZ ---------- */
       function startQuizSession() {
         $('quizDirEnKh').classList.toggle('active', quizDir === 'en-kh');
         $('quizDirKhEn').classList.toggle('active', quizDir === 'kh-en');
@@ -1187,7 +1158,6 @@
         });
         renderQuizQuestion();
       }
-
       function renderQuizQuestion() {
         const optContainer = $('quizOptionsList'), feedback = $('quizFeedbackBox'), nextBtn = $('quizNextBtn');
         optContainer.innerHTML = ''; feedback.classList.add('hidden'); nextBtn.classList.add('hidden');
@@ -1224,7 +1194,6 @@
           optContainer.appendChild(btn);
         });
       }
-
       function evaluateQuizChoice(chosenIdx) {
         const q = quizList[quizIdx]; if (!q) return;
         const allBtns = Array.from(document.querySelectorAll('.quiz-opt-btn'));
@@ -1261,7 +1230,6 @@
       $('quizDirEnKh').addEventListener('click', () => { quizDir = 'en-kh'; startQuizSession(); });
       $('quizDirKhEn').addEventListener('click', () => { quizDir = 'kh-en'; startQuizSession(); });
 
-      /* ---------- MATCH ---------- */
       function startMatchRound() {
         if (matchTimerId) { clearInterval(matchTimerId); matchTimerId = null; }
         $('matchBoardCard').classList.remove('hidden');
@@ -1298,7 +1266,6 @@
           $('matchTimerChip').textContent = `⏱️ ${sec}s`;
         }, 100);
       }
-
       function onMatchTileClick(side, wordKey, btnEl) {
         if (matchDoneSet.has(wordKey)) return;
         if (side === 'left') {
@@ -1344,7 +1311,6 @@
       $('matchNewRoundBtn').addEventListener('click', startMatchRound);
       $('matchNextRoundBtn').addEventListener('click', startMatchRound);
 
-      /* ---------- MY WORDS ---------- */
       function refreshWordList(reset = true) {
         document.querySelectorAll('[data-list-filter]').forEach(b => b.classList.toggle('active', b.dataset.listFilter === listFilter));
         const q = listQuery.toLowerCase().trim();
@@ -1361,7 +1327,6 @@
         });
         renderWordRows(reset);
       }
-
       function renderWordRows(reset = false) {
         const container = $('wordsListContainer'), loadBtn = $('loadMoreWordsBtn');
         if (reset) { container.innerHTML = ''; listRendered = 0; }
@@ -1418,7 +1383,6 @@
         if (left > 0) { loadBtn.classList.remove('hidden'); loadBtn.textContent = `Load More (${left} remaining)`; }
         else loadBtn.classList.add('hidden');
       }
-
       $('wordsListContainer').addEventListener('click', async (e) => {
         const btn = e.target.closest('button[data-row-act]'); if (!btn) return;
         const act = btn.dataset.rowAct, wordStr = btn.dataset.word;
@@ -1452,7 +1416,6 @@
       });
       document.querySelectorAll('[data-list-filter]').forEach(b => b.addEventListener('click', () => { listFilter = b.dataset.listFilter; refreshWordList(true); }));
 
-      /* ---------- WORD MODAL ---------- */
       function openWordModal(editObj = null) {
         if (editObj) {
           $('wordModalHeading').textContent = '✏️ កែប្រែពាក្យ • Edit Word';
@@ -1477,7 +1440,6 @@
       $('closeWordModalBtn').addEventListener('click', closeWordModal);
       $('cancelWordModalBtn').addEventListener('click', closeWordModal);
       $('wordModal').addEventListener('click', (e) => { if (e.target === $('wordModal')) closeWordModal(); });
-
       $('wordForm').addEventListener('submit', (e) => {
         e.preventDefault();
         const orig = $('editingOriginalWord').value.trim();
@@ -1506,7 +1468,6 @@
         }
       });
 
-      /* ---------- GOAL MODAL ---------- */
       function openGoalModal() { $('goalCustomInput').value = dailyGoalTarget; $('goalModal').classList.add('open'); }
       function closeGoalModal() { $('goalModal').classList.remove('open'); }
       $('openGoalModalBtn').addEventListener('click', openGoalModal);
@@ -1523,7 +1484,6 @@
         showToast(`Daily goal set to ${dailyGoalTarget} words!`, 'success');
       });
 
-      /* ---------- EXPORT ---------- */
       $('exportJsonBtn').addEventListener('click', () => {
         const blob = new Blob([JSON.stringify(words, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
@@ -1545,7 +1505,6 @@
         showToast('Exported CSV successfully!', 'success');
       });
 
-      /* ---------- IMPORT ---------- */
       $('importFileInput').addEventListener('change', (e) => {
         const file = e.target.files[0]; if (!file) return;
         const reader = new FileReader();
@@ -1583,7 +1542,6 @@
         };
         reader.readAsText(file);
       });
-
       $('importConfirmBtn').addEventListener('click', () => {
         if (!stagedImportWords || !stagedImportWords.length) { showToast('Please select a file first', 'error'); return; }
         const mode = $('importModeSelect').value;
@@ -1599,7 +1557,6 @@
         $('importFileInput').value = '';
       });
 
-      /* ---------- GUIDE ---------- */
       function renderGuide() {
         $('guideCodePre').textContent = guideMode === 'json' ? SAMPLE_JSON : SAMPLE_CSV;
         $('guideTabJson').classList.toggle('active', guideMode === 'json');
@@ -1616,7 +1573,6 @@
         }
       });
 
-      /* ---------- KEYBOARD ---------- */
       document.addEventListener('keydown', (e) => {
         if (document.querySelector('.modal-backdrop.open')) return;
         const panel = document.querySelector('.tab-panel.active');
@@ -1631,13 +1587,41 @@
         else if (e.key === '3') handleSrsRating('easy');
       });
 
-      /* ---------- INIT ---------- */
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./service-worker.js').then((reg) => {
+            console.log('Service Worker registered:', reg.scope);
+          }).catch((err) => {
+            console.warn('Service Worker registration failed:', err);
+          });
+        });
+      }
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        const installBtn = $('pwaInstallBtn');
+        if (installBtn) {
+          installBtn.classList.remove('hidden');
+          installBtn.addEventListener('click', async () => {
+            if (!deferredPrompt) return;
+            deferredPrompt.prompt();
+            await deferredPrompt.userChoice;
+            deferredPrompt = null;
+            installBtn.classList.add('hidden');
+          });
+        }
+      });
+      window.addEventListener('appinstalled', () => {
+        deferredPrompt = null;
+        const installBtn = $('pwaInstallBtn');
+        if (installBtn) installBtn.classList.add('hidden');
+      });
+
       loadState();
       initTheme();
       renderGuide();
       buildFlashcardDeck();
-
     })();
   </script>
 </body>
-  </html>
+</html>
