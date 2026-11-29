@@ -8,1999 +8,390 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    /* ==========================================================================
-       1. DESIGN TOKENS & THEME VARIABLES (LIGHT & DARK MODE)
-       ========================================================================== */
     :root {
-      --primary: #6366f1;
-      --primary-dark: #4f46e5;
-      --primary-light: #818cf8;
+      --primary: #6366f1; --primary-dark: #4f46e5; --primary-light: #818cf8;
       --primary-soft: rgba(99, 102, 241, 0.12);
-      --accent: #ec4899;
-      --success: #10b981;
-      --success-soft: rgba(16, 185, 129, 0.14);
-      --danger: #ef4444;
-      --danger-soft: rgba(239, 68, 68, 0.12);
-      --warning: #f59e0b;
-      --warning-soft: rgba(245, 158, 11, 0.15);
+      --accent: #ec4899; --success: #10b981; --success-soft: rgba(16, 185, 129, 0.14);
+      --danger: #ef4444; --danger-soft: rgba(239, 68, 68, 0.12);
+      --warning: #f59e0b; --warning-soft: rgba(245, 158, 11, 0.15);
       --info: #0ea5e9;
-
       --bg-base: #f4f6fb;
-      --bg-mesh:
-        radial-gradient(at 10% 10%, rgba(99, 102, 241, 0.14) 0px, transparent 50%),
-        radial-gradient(at 90% 15%, rgba(236, 72, 153, 0.11) 0px, transparent 48%),
-        radial-gradient(at 50% 90%, rgba(16, 185, 129, 0.09) 0px, transparent 50%);
-
-      --surface: rgba(255, 255, 255, 0.88);
-      --surface-solid: #ffffff;
-      --surface-2: #f8fafc;
-      --surface-3: #f1f5f9;
-      --text: #0f172a;
-      --text-secondary: #334155;
-      --text-muted: #64748b;
-      --border: rgba(226, 232, 240, 0.95);
-      --border-strong: #cbd5e1;
-
-      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.07), 0 4px 10px -2px rgba(15, 23, 42, 0.03);
-      --shadow-lg: 0 22px 45px -12px rgba(79, 70, 229, 0.16);
-      --shadow-modal: 0 25px 50px -12px rgba(15, 23, 42, 0.35);
-
-      --radius-sm: 12px;
-      --radius-md: 16px;
-      --radius-lg: 24px;
-      --radius-full: 9999px;
-
+      --bg-mesh: radial-gradient(at 10% 10%, rgba(99,102,241,.14) 0px, transparent 50%),
+                 radial-gradient(at 90% 15%, rgba(236,72,153,.11) 0px, transparent 48%),
+                 radial-gradient(at 50% 90%, rgba(16,185,129,.09) 0px, transparent 50%);
+      --surface: rgba(255,255,255,.88); --surface-solid: #fff; --surface-2: #f8fafc; --surface-3: #f1f5f9;
+      --text: #0f172a; --text-secondary: #334155; --text-muted: #64748b;
+      --border: rgba(226,232,240,.95); --border-strong: #cbd5e1;
+      --shadow-sm: 0 2px 6px rgba(15,23,42,.05);
+      --shadow-md: 0 10px 25px -5px rgba(15,23,42,.07), 0 4px 10px -2px rgba(15,23,42,.03);
+      --shadow-lg: 0 22px 45px -12px rgba(79,70,229,.16);
+      --shadow-modal: 0 25px 50px -12px rgba(15,23,42,.35);
+      --radius-sm: 12px; --radius-md: 16px; --radius-lg: 24px; --radius-full: 9999px;
       color-scheme: light;
     }
-
     html[data-theme="dark"] {
-      --primary: #818cf8;
-      --primary-dark: #6366f1;
-      --primary-light: #a5b4fc;
-      --primary-soft: rgba(129, 140, 248, 0.18);
-      --accent: #f472b6;
-      --success: #34d399;
-      --success-soft: rgba(52, 211, 153, 0.18);
-      --danger: #f87171;
-      --danger-soft: rgba(248, 113, 113, 0.18);
-      --warning: #fbbf24;
-      --warning-soft: rgba(251, 191, 36, 0.18);
+      --primary: #818cf8; --primary-dark: #6366f1; --primary-light: #a5b4fc;
+      --primary-soft: rgba(129,140,248,.18);
+      --accent: #f472b6; --success: #34d399; --success-soft: rgba(52,211,153,.18);
+      --danger: #f87171; --danger-soft: rgba(248,113,113,.18);
+      --warning: #fbbf24; --warning-soft: rgba(251,191,36,.18);
       --info: #38bdf8;
-
       --bg-base: #090d16;
-      --bg-mesh:
-        radial-gradient(at 10% 10%, rgba(99, 102, 241, 0.22) 0px, transparent 50%),
-        radial-gradient(at 90% 15%, rgba(236, 72, 153, 0.15) 0px, transparent 48%),
-        radial-gradient(at 50% 90%, rgba(16, 185, 129, 0.11) 0px, transparent 50%);
-
-      --surface: rgba(21, 28, 46, 0.88);
-      --surface-solid: #151c2e;
-      --surface-2: #1b243b;
-      --surface-3: #24304d;
-      --text: #f8fafc;
-      --text-secondary: #e2e8f0;
-      --text-muted: #94a3b8;
-      --border: rgba(45, 57, 88, 0.9);
-      --border-strong: #3e4d75;
-
-      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
-      --shadow-md: 0 12px 28px -6px rgba(0, 0, 0, 0.45);
-      --shadow-lg: 0 24px 48px -12px rgba(0, 0, 0, 0.65);
-      --shadow-modal: 0 25px 50px -12px rgba(0, 0, 0, 0.75);
-
+      --bg-mesh: radial-gradient(at 10% 10%, rgba(99,102,241,.22) 0px, transparent 50%),
+                 radial-gradient(at 90% 15%, rgba(236,72,153,.15) 0px, transparent 48%),
+                 radial-gradient(at 50% 90%, rgba(16,185,129,.11) 0px, transparent 50%);
+      --surface: rgba(21,28,46,.88); --surface-solid: #151c2e; --surface-2: #1b243b; --surface-3: #24304d;
+      --text: #f8fafc; --text-secondary: #e2e8f0; --text-muted: #94a3b8;
+      --border: rgba(45,57,88,.9); --border-strong: #3e4d75;
+      --shadow-sm: 0 2px 8px rgba(0,0,0,.35);
+      --shadow-md: 0 12px 28px -6px rgba(0,0,0,.45);
+      --shadow-lg: 0 24px 48px -12px rgba(0,0,0,.65);
+      --shadow-modal: 0 25px 50px -12px rgba(0,0,0,.75);
       color-scheme: dark;
     }
-
-    /* ==========================================================================
-       2. RESET & BASE TYPOGRAPHY
-       ========================================================================== */
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
       font-family: 'Plus Jakarta Sans', 'Kantumruy Pro', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-base);
-      background-image: var(--bg-mesh);
-      background-attachment: fixed;
-      color: var(--text);
-      min-height: 100vh;
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-      transition: background-color 0.3s ease, color 0.3s ease;
-      padding-bottom: 92px;
+      background-color: var(--bg-base); background-image: var(--bg-mesh); background-attachment: fixed;
+      color: var(--text); min-height: 100vh; line-height: 1.55;
+      -webkit-font-smoothing: antialiased; transition: background-color .3s, color .3s; padding-bottom: 92px;
     }
-
-    @media (min-width: 680px) {
-      body {
-        padding-bottom: 48px;
-      }
-    }
-
-    .kh {
-      font-family: 'Kantumruy Pro', 'Plus Jakarta Sans', sans-serif;
-    }
-
-    /* Critical: Ensure child icons/text inside buttons NEVER hijack clicks */
-    button {
-      font-family: inherit;
-      cursor: pointer;
-      user-select: none;
-      -webkit-user-select: none;
-      touch-action: manipulation;
-      border: none;
-      background: none;
-      color: inherit;
-    }
-
-    button svg, button span, button strong, button kbd {
-      pointer-events: none;
-    }
-
-    button:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-      transform: none !important;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    /* ==========================================================================
-       3. LAYOUT SHELL & TOP HEADER
-       ========================================================================== */
-    .app-container {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 18px 16px 24px;
-    }
-
-    @media (min-width: 680px) {
-      .app-container {
-        padding: 26px 24px 36px;
-      }
-    }
-
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
+    @media (min-width: 680px) { body { padding-bottom: 48px; } }
+    .kh { font-family: 'Kantumruy Pro', 'Plus Jakarta Sans', sans-serif; }
+    button { font-family: inherit; cursor: pointer; user-select: none; touch-action: manipulation; border: none; background: none; color: inherit; }
+    button svg, button span, button strong, button kbd { pointer-events: none; }
+    button:disabled { opacity: .55; cursor: not-allowed; transform: none !important; }
+    .hidden { display: none !important; }
+    .app-container { max-width: 920px; margin: 0 auto; padding: 18px 16px 24px; }
+    @media (min-width: 680px) { .app-container { padding: 26px 24px 36px; } }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
     .brand-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 15px;
+      width: 46px; height: 46px; border-radius: 15px;
       background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 55%, #ec4899 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #ffffff;
-      box-shadow: 0 10px 20px -5px rgba(99, 102, 241, 0.45);
-      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; color: #fff;
+      box-shadow: 0 10px 20px -5px rgba(99,102,241,.45); flex-shrink: 0;
     }
-
     .brand-title {
-      font-size: 19px;
-      font-weight: 800;
-      letter-spacing: -0.025em;
+      font-size: 19px; font-weight: 800; letter-spacing: -.025em;
       background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      line-height: 1.2;
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; line-height: 1.2;
     }
-
-    .brand-sub {
-      font-size: 12px;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-
-    .topbar-metrics {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-left: auto;
-    }
-
+    .brand-sub { font-size: 12px; color: var(--text-muted); font-weight: 500; }
+    .topbar-metrics { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-left: auto; }
     .metric-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: var(--radius-full);
-      background: var(--surface);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-sm);
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text);
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px;
+      border-radius: var(--radius-full); background: var(--surface);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+      font-size: 12px; font-weight: 700; color: var(--text);
     }
-
-    .metric-pill.streak {
-      border-color: rgba(245, 158, 11, 0.35);
-      color: var(--warning);
-    }
-
-    .metric-pill .val {
-      font-weight: 800;
-    }
-
-    .metric-pill .lbl {
-      font-size: 10px;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
+    .metric-pill.streak { border-color: rgba(245,158,11,.35); color: var(--warning); }
+    .metric-pill .lbl { font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: .04em; }
     .theme-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: var(--radius-sm);
-      background: var(--surface);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      width: 40px; height: 40px; border-radius: var(--radius-sm); background: var(--surface);
+      backdrop-filter: blur(12px); border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+      display: flex; align-items: center; justify-content: center; font-size: 18px;
+      transition: transform .2s, border-color .2s;
     }
-
-    .theme-btn:hover {
-      border-color: var(--primary);
-      transform: translateY(-1px);
-    }
-
-    .theme-btn:active {
-      transform: scale(0.94);
-    }
-
-    /* ==========================================================================
-       4. DAILY GOAL & STREAK BENTO BANNER
-       ========================================================================== */
+    .theme-btn:hover { border-color: var(--primary); transform: translateY(-1px); }
+    .theme-btn:active { transform: scale(.94); }
     .goal-banner {
-      background: var(--surface);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 14px 18px;
-      box-shadow: var(--shadow-md);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
+      background: var(--surface); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border); border-radius: var(--radius-md); padding: 14px 18px;
+      box-shadow: var(--shadow-md); display: flex; align-items: center; justify-content: space-between;
+      gap: 14px; flex-wrap: wrap; margin-bottom: 18px;
     }
-
-    .goal-left {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex: 1;
-      min-width: 220px;
-    }
-
-    .goal-ring-wrap {
-      position: relative;
-      width: 46px;
-      height: 46px;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .goal-ring-svg {
-      width: 46px;
-      height: 46px;
-      transform: rotate(-90deg);
-    }
-
-    .goal-ring-bg {
-      fill: none;
-      stroke: var(--surface-3);
-      stroke-width: 3.6;
-    }
-
-    .goal-ring-fill {
-      fill: none;
-      stroke: var(--primary);
-      stroke-width: 3.6;
-      stroke-linecap: round;
-      stroke-dasharray: 113.1;
-      stroke-dashoffset: 113.1;
-      transition: stroke-dashoffset 0.5s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.3s ease;
-    }
-
-    .goal-ring-fill.complete {
-      stroke: var(--success);
-    }
-
-    .goal-ring-text {
-      position: absolute;
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--primary);
-    }
-
-    .goal-info {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .goal-title-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .goal-title {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--text);
-    }
-
-    .goal-done-badge {
-      padding: 2px 8px;
-      border-radius: var(--radius-full);
-      background: var(--success-soft);
-      color: var(--success);
-      font-size: 10px;
-      font-weight: 800;
-    }
-
-    .goal-bar-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-top: 6px;
-    }
-
-    .goal-track {
-      flex: 1;
-      max-width: 200px;
-      height: 7px;
-      background: var(--surface-3);
-      border-radius: var(--radius-full);
-      overflow: hidden;
-    }
-
-    .goal-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--primary) 0%, var(--success) 100%);
-      border-radius: var(--radius-full);
-      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .goal-count-txt {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-muted);
-      white-space: nowrap;
-    }
-
-    .goal-count-txt strong {
-      color: var(--primary);
-      font-weight: 800;
-    }
-
-    .goal-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-left: auto;
-    }
-
+    .goal-left { display: flex; align-items: center; gap: 14px; flex: 1; min-width: 220px; }
+    .goal-ring-wrap { position: relative; width: 46px; height: 46px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .goal-ring-svg { width: 46px; height: 46px; transform: rotate(-90deg); }
+    .goal-ring-bg { fill: none; stroke: var(--surface-3); stroke-width: 3.6; }
+    .goal-ring-fill { fill: none; stroke: var(--primary); stroke-width: 3.6; stroke-linecap: round; stroke-dasharray: 113.1; stroke-dashoffset: 113.1; transition: stroke-dashoffset .5s cubic-bezier(.22,1,.36,1), stroke .3s; }
+    .goal-ring-fill.complete { stroke: var(--success); }
+    .goal-ring-text { position: absolute; font-size: 11px; font-weight: 800; color: var(--primary); }
+    .goal-info { flex: 1; min-width: 0; }
+    .goal-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .goal-title { font-size: 13px; font-weight: 800; color: var(--text); }
+    .goal-done-badge { padding: 2px 8px; border-radius: var(--radius-full); background: var(--success-soft); color: var(--success); font-size: 10px; font-weight: 800; }
+    .goal-bar-row { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+    .goal-track { flex: 1; max-width: 200px; height: 7px; background: var(--surface-3); border-radius: var(--radius-full); overflow: hidden; }
+    .goal-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary) 0%, var(--success) 100%); border-radius: var(--radius-full); transition: width .45s cubic-bezier(.22,1,.36,1); }
+    .goal-count-txt { font-size: 12px; font-weight: 700; color: var(--text-muted); white-space: nowrap; }
+    .goal-count-txt strong { color: var(--primary); font-weight: 800; }
+    .goal-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
     .due-quick-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 13px;
-      border-radius: var(--radius-sm);
-      background: var(--warning-soft);
-      border: 1px solid rgba(245, 158, 11, 0.3);
-      color: var(--warning);
-      font-size: 12px;
-      font-weight: 800;
-      transition: transform 0.15s ease, background 0.15s ease;
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px;
+      border-radius: var(--radius-sm); background: var(--warning-soft);
+      border: 1px solid rgba(245,158,11,.3); color: var(--warning);
+      font-size: 12px; font-weight: 800; transition: transform .15s, background .15s;
     }
-
-    .due-quick-btn:hover {
-      transform: translateY(-1px);
-    }
-
-    .due-quick-btn:active {
-      transform: scale(0.96);
-    }
-
+    .due-quick-btn:hover { transform: translateY(-1px); }
+    .due-quick-btn:active { transform: scale(.96); }
     .icon-btn-sm {
-      width: 36px;
-      height: 36px;
-      border-radius: var(--radius-sm);
-      background: var(--surface-3);
-      color: var(--text-secondary);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+      width: 36px; height: 36px; border-radius: var(--radius-sm); background: var(--surface-3);
+      color: var(--text-secondary); display: inline-flex; align-items: center; justify-content: center;
+      transition: background .15s, color .15s, transform .15s;
     }
-
-    .icon-btn-sm:hover {
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
-
-    .icon-btn-sm:active {
-      transform: scale(0.94);
-    }
-
-    /* ==========================================================================
-       5. NAVIGATION TABS (DESKTOP SEGMENTED BAR + MOBILE BOTTOM DOCK)
-       ========================================================================== */
-    .desktop-nav {
-      display: none;
-    }
-
+    .icon-btn-sm:hover { background: var(--primary-soft); color: var(--primary); }
+    .icon-btn-sm:active { transform: scale(.94); }
+    .desktop-nav { display: none; }
     @media (min-width: 680px) {
       .desktop-nav {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-        padding: 6px;
-        margin-bottom: 22px;
-        border-radius: var(--radius-md);
-        background: var(--surface);
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
-        border: 1px solid var(--border);
-        box-shadow: var(--shadow-md);
-        position: sticky;
-        top: 12px;
-        z-index: 25;
+        display: flex; align-items: center; gap: 6px; padding: 6px; margin-bottom: 22px;
+        border-radius: var(--radius-md); background: var(--surface);
+        backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+        border: 1px solid var(--border); box-shadow: var(--shadow-md);
+        position: sticky; top: 12px; z-index: 25;
       }
     }
-
     .nav-btn {
-      flex: 1;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-muted);
-      transition: all 0.2s ease;
-      white-space: nowrap;
+      flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 10px 12px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 700;
+      color: var(--text-muted); transition: all .2s; white-space: nowrap;
     }
-
-    .nav-btn:hover {
-      background: var(--surface-3);
-      color: var(--text);
-    }
-
-    .nav-btn.active {
-      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-      color: #ffffff;
-      box-shadow: 0 6px 14px -3px rgba(99, 102, 241, 0.45);
-    }
-
-    .nav-badge {
-      padding: 2px 7px;
-      border-radius: var(--radius-full);
-      font-size: 10px;
-      font-weight: 800;
-      background: rgba(148, 163, 184, 0.22);
-      color: inherit;
-    }
-
-    .nav-btn.active .nav-badge {
-      background: rgba(255, 255, 255, 0.25);
-      color: #ffffff;
-    }
-
-    .nav-badge.due {
-      background: var(--warning);
-      color: #ffffff;
-    }
-
-    /* Mobile Bottom Dock */
+    .nav-btn:hover { background: var(--surface-3); color: var(--text); }
+    .nav-btn.active { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); color: #fff; box-shadow: 0 6px 14px -3px rgba(99,102,241,.45); }
+    .nav-badge { padding: 2px 7px; border-radius: var(--radius-full); font-size: 10px; font-weight: 800; background: rgba(148,163,184,.22); color: inherit; }
+    .nav-btn.active .nav-badge { background: rgba(255,255,255,.25); color: #fff; }
+    .nav-badge.due { background: var(--warning); color: #fff; }
     .mobile-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 30;
-      background: var(--surface-solid);
-      border-top: 1px solid var(--border);
-      box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.08);
-      display: flex;
-      align-items: center;
-      justify-content: space-around;
-      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+      background: var(--surface-solid); border-top: 1px solid var(--border);
+      box-shadow: 0 -6px 20px rgba(15,23,42,.08); display: flex; align-items: center;
+      justify-content: space-around; padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
     }
-
-    @media (min-width: 680px) {
-      .mobile-nav {
-        display: none;
-      }
-    }
-
+    @media (min-width: 680px) { .mobile-nav { display: none; } }
     .mobile-nav-btn {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      padding: 6px 4px;
-      border-radius: 10px;
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--text-muted);
-      transition: color 0.15s ease, background 0.15s ease;
+      flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 3px; padding: 6px 4px; border-radius: 10px; font-size: 10px; font-weight: 700;
+      color: var(--text-muted); transition: color .15s, background .15s;
     }
-
-    .mobile-nav-btn.active {
-      color: var(--primary);
-      background: var(--primary-soft);
-    }
-
-    .mobile-nav-icon {
-      font-size: 18px;
-      line-height: 1;
-    }
-
-    /* ==========================================================================
-       6. TAB PANELS & COMMON BENTO CARDS
-       ========================================================================== */
-    .tab-panel {
-      display: none;
-      animation: fadeUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    .tab-panel.active {
-      display: block;
-    }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
+    .mobile-nav-btn.active { color: var(--primary); background: var(--primary-soft); }
+    .mobile-nav-icon { font-size: 18px; line-height: 1; }
+    .tab-panel { display: none; animation: fadeUp .28s cubic-bezier(.16,1,.3,1) forwards; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
     .bento-card {
-      background: var(--surface);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 22px;
+      background: var(--surface); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 22px;
       box-shadow: var(--shadow-md);
     }
-
-    @media (min-width: 680px) {
-      .bento-card {
-        padding: 28px;
-      }
-    }
-
-    .bento-card + .bento-card {
-      margin-top: 16px;
-    }
-
-    /* Standard Buttons */
+    @media (min-width: 680px) { .bento-card { padding: 28px; } }
+    .bento-card + .bento-card { margin-top: 16px; }
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 18px;
-      border-radius: var(--radius-sm);
-      font-size: 13px;
-      font-weight: 700;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 18px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 700;
+      transition: transform .15s, box-shadow .15s, background .15s;
     }
-
-    .btn:active {
-      transform: scale(0.96);
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-      color: #ffffff;
-      box-shadow: 0 6px 16px -4px rgba(99, 102, 241, 0.5);
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 10px 20px -4px rgba(99, 102, 241, 0.6);
-    }
-
-    .btn-secondary {
-      background: var(--surface-solid);
-      border: 1px solid var(--border-strong);
-      color: var(--text);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-
-    .btn-success {
-      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-      color: #ffffff;
-      box-shadow: 0 6px 16px -4px rgba(16, 185, 129, 0.45);
-    }
-
-    .btn-info {
-      background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
-      color: #ffffff;
-      box-shadow: 0 6px 16px -4px rgba(14, 165, 233, 0.45);
-    }
-
-    .btn-warning {
-      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-      color: #ffffff;
-      box-shadow: 0 6px 16px -4px rgba(245, 158, 11, 0.45);
-    }
-
-    .btn-danger {
-      background: var(--danger);
-      color: #ffffff;
-      box-shadow: 0 6px 16px -4px rgba(239, 68, 68, 0.45);
-    }
-
-    .btn-ghost {
-      background: var(--surface-3);
-      color: var(--text-secondary);
-    }
-
-    .btn-ghost:hover {
-      background: var(--border);
-      color: var(--text);
-    }
-
-    .btn-full {
-      width: 100%;
-    }
-
-    /* ==========================================================================
-       7. TAB 1: FLASHCARDS & 3D FLIP (ROCK-SOLID CLICK TARGETS)
-       ========================================================================== */
-    .fc-toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-
-    .chip-group {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
+    .btn:active { transform: scale(.96); }
+    .btn-primary { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); color: #fff; box-shadow: 0 6px 16px -4px rgba(99,102,241,.5); }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 20px -4px rgba(99,102,241,.6); }
+    .btn-secondary { background: var(--surface-solid); border: 1px solid var(--border-strong); color: var(--text); box-shadow: var(--shadow-sm); }
+    .btn-secondary:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-success { background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: #fff; box-shadow: 0 6px 16px -4px rgba(16,185,129,.45); }
+    .btn-info { background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%); color: #fff; box-shadow: 0 6px 16px -4px rgba(14,165,233,.45); }
+    .btn-warning { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: #fff; box-shadow: 0 6px 16px -4px rgba(245,158,11,.45); }
+    .btn-danger { background: var(--danger); color: #fff; box-shadow: 0 6px 16px -4px rgba(239,68,68,.45); }
+    .btn-ghost { background: var(--surface-3); color: var(--text-secondary); }
+    .btn-ghost:hover { background: var(--border); color: var(--text); }
+    .btn-full { width: 100%; }
+    .fc-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .chip-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .chip {
-      padding: 7px 14px;
-      border-radius: var(--radius-full);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-muted);
-      transition: all 0.15s ease;
+      padding: 7px 14px; border-radius: var(--radius-full); background: var(--surface);
+      border: 1px solid var(--border); font-size: 12px; font-weight: 700;
+      color: var(--text-muted); transition: all .15s;
     }
-
-    .chip:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-
-    .chip.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #ffffff;
-      box-shadow: 0 4px 12px -2px rgba(99, 102, 241, 0.45);
-    }
-
-    .chip.shuffle-active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
-      box-shadow: 0 4px 12px -2px rgba(236, 72, 153, 0.45);
-    }
-
-    .fc-progress-wrap {
-      max-width: 560px;
-      margin: 0 auto 14px;
-    }
-
-    .fc-progress-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-    }
-
-    .fc-progress-meta strong {
-      color: var(--primary);
-      font-weight: 800;
-    }
-
-    .progress-bar-bg {
-      width: 100%;
-      height: 6px;
-      background: var(--surface-3);
-      border-radius: var(--radius-full);
-      overflow: hidden;
-    }
-
-    .progress-bar-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
-      border-radius: var(--radius-full);
-      transition: width 0.3s ease;
-    }
-
-    /* 3D Card Container */
-    .flashcard-stage {
-      perspective: 1400px;
-      max-width: 560px;
-      height: 290px;
-      margin: 0 auto 18px;
-    }
-
-    @media (min-width: 680px) {
-      .flashcard-stage {
-        height: 325px;
-      }
-    }
-
+    .chip:hover { border-color: var(--primary); color: var(--primary); }
+    .chip.active { background: var(--primary); border-color: var(--primary); color: #fff; box-shadow: 0 4px 12px -2px rgba(99,102,241,.45); }
+    .chip.shuffle-active { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 4px 12px -2px rgba(236,72,153,.45); }
+    .fc-progress-wrap { max-width: 560px; margin: 0 auto 14px; }
+    .fc-progress-meta { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; }
+    .fc-progress-meta strong { color: var(--primary); font-weight: 800; }
+    .progress-bar-bg { width: 100%; height: 6px; background: var(--surface-3); border-radius: var(--radius-full); overflow: hidden; }
+    .progress-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%); border-radius: var(--radius-full); transition: width .3s; }
+    .flashcard-stage { perspective: 1400px; max-width: 560px; height: 290px; margin: 0 auto 18px; }
+    @media (min-width: 680px) { .flashcard-stage { height: 325px; } }
     .flashcard-inner {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      transform-style: preserve-3d;
-      -webkit-transform-style: preserve-3d;
-      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
-      cursor: pointer;
+      position: relative; width: 100%; height: 100%; transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d; transition: transform .55s cubic-bezier(.34,1.56,.64,1); cursor: pointer;
     }
-
-    .flashcard-inner.flipped {
-      transform: rotateY(180deg);
-    }
-
+    .flashcard-inner.flipped { transform: rotateY(180deg); }
     .card-face {
-      position: absolute;
-      inset: 0;
-      border-radius: var(--radius-lg);
-      padding: 22px 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      box-shadow: var(--shadow-lg);
-      overflow: hidden;
+      position: absolute; inset: 0; border-radius: var(--radius-lg); padding: 22px 24px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      box-shadow: var(--shadow-lg); overflow: hidden;
     }
-
-    /* Explicit pointer-events isolation so hidden back face NEVER steals taps */
-    .card-front {
-      background: var(--surface-solid);
-      border: 1px solid var(--border);
-      pointer-events: auto;
-      z-index: 2;
-    }
-
-    .card-back {
-      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 52%, #db2777 100%);
-      color: #ffffff;
-      transform: rotateY(180deg);
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .flashcard-inner.flipped .card-front {
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .flashcard-inner.flipped .card-back {
-      pointer-events: auto;
-      z-index: 2;
-    }
-
+    .card-front { background: var(--surface-solid); border: 1px solid var(--border); pointer-events: auto; z-index: 2; }
+    .card-back { background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 52%, #db2777 100%); color: #fff; transform: rotateY(180deg); pointer-events: none; z-index: 1; }
+    .flashcard-inner.flipped .card-front { pointer-events: none; z-index: 1; }
+    .flashcard-inner.flipped .card-back { pointer-events: auto; z-index: 2; }
     .card-top-accent {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 5px;
+      position: absolute; top: 0; left: 0; right: 0; height: 5px;
       background: linear-gradient(90deg, #6366f1, #ec4899, #8b5cf6, #6366f1);
-      background-size: 200% 100%;
-      animation: shimmer 4s linear infinite;
-      pointer-events: none;
+      background-size: 200% 100%; animation: shimmer 4s linear infinite; pointer-events: none;
     }
-
-    @keyframes shimmer {
-      0% { background-position: 0% 50%; }
-      100% { background-position: 200% 50%; }
-    }
-
-    .card-header-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      width: 100%;
-      position: relative;
-      z-index: 3;
-    }
-
-    .status-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 11px;
-      border-radius: var(--radius-full);
-      background: var(--surface-3);
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-secondary);
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--primary);
-    }
-
-    .audio-controls {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
+    @keyframes shimmer { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+    .card-header-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; position: relative; z-index: 3; }
+    .status-tag { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: var(--radius-full); background: var(--surface-3); font-size: 11px; font-weight: 700; color: var(--text-secondary); }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--primary); }
+    .audio-controls { display: flex; align-items: center; gap: 6px; }
     .tts-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      padding: 8px 11px;
-      border-radius: 11px;
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-size: 12px;
-      font-weight: 800;
-      transition: transform 0.15s ease, background 0.15s ease;
-    }
-
-    .tts-btn:hover {
-      background: rgba(99, 102, 241, 0.22);
-    }
-
-    .tts-btn:active {
-      transform: scale(0.92);
-    }
-
-    .tts-btn.slow {
-      background: var(--surface-3);
-      color: var(--text-secondary);
-    }
-
-    .tts-btn.back-audio {
-      background: rgba(255, 255, 255, 0.2);
-      color: #ffffff;
-    }
-
-    .tts-btn.back-audio:hover {
-      background: rgba(255, 255, 255, 0.3);
-    }
-
-    .card-center-body {
-      text-align: center;
-      margin: auto 0;
-      padding: 8px 4px;
-    }
-
-    .fc-word-main {
-      font-size: clamp(28px, 6vw, 44px);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      color: var(--text);
-      line-height: 1.2;
-      word-break: break-word;
-    }
-
-    .fc-meaning-main {
-      font-size: clamp(22px, 4.5vw, 30px);
-      font-weight: 700;
-      color: #ffffff;
-      line-height: 1.35;
-      margin-bottom: 12px;
-      word-break: break-word;
-    }
-
-    .fc-example-pill {
-      display: inline-block;
-      padding: 10px 16px;
-      border-radius: var(--radius-md);
-      background: rgba(0, 0, 0, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      font-size: 14px;
-      font-style: italic;
-      color: rgba(255, 255, 255, 0.95);
-      max-width: 100%;
-    }
-
-    .card-footer-hint {
-      text-align: center;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-
-    .card-back .card-footer-hint {
-      color: rgba(255, 255, 255, 0.8);
-    }
-
-    /* SRS Rating Panel */
-    .srs-section {
-      max-width: 560px;
-      margin: 0 auto 14px;
-    }
-
-    .srs-label {
-      text-align: center;
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-    }
-
-    .srs-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    .srs-btn {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 11px 8px;
-      border-radius: var(--radius-md);
-      border: 1px solid transparent;
-      transition: transform 0.15s ease, background 0.15s ease;
-    }
-
-    .srs-btn:active {
-      transform: scale(0.95);
-    }
-
-    .srs-btn.hard {
-      background: var(--danger-soft);
-      border-color: rgba(239, 68, 68, 0.28);
-      color: var(--danger);
-    }
-
-    .srs-btn.good {
-      background: var(--warning-soft);
-      border-color: rgba(245, 158, 11, 0.3);
-      color: var(--warning);
-    }
-
-    .srs-btn.easy {
-      background: var(--success-soft);
-      border-color: rgba(16, 185, 129, 0.3);
-      color: var(--success);
-    }
-
-    .srs-btn-title {
-      font-size: 12px;
-      font-weight: 800;
-    }
-
-    .srs-btn-sub {
-      font-size: 10px;
-      font-weight: 700;
-      opacity: 0.85;
-      margin-top: 2px;
-    }
-
-    .fc-nav-row {
-      max-width: 560px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .shortcut-hint {
-      display: none;
-      text-align: center;
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-top: 12px;
-    }
-
-    @media (min-width: 680px) {
-      .shortcut-hint {
-        display: block;
-      }
-    }
-
-    kbd {
-      display: inline-block;
-      padding: 2px 6px;
-      border-radius: 6px;
-      background: var(--surface-solid);
-      border: 1px solid var(--border-strong);
-      font-family: inherit;
-      font-size: 10px;
-      font-weight: 700;
-    }
-
-    /* ==========================================================================
-       8. TAB 2: QUIZ MODE
-       ========================================================================== */
-    .quiz-wrap {
-      max-width: 640px;
-      margin: 0 auto;
-    }
-
-    .quiz-settings-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      padding: 12px 16px;
-      margin-bottom: 16px;
-      border-radius: var(--radius-md);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .seg-group {
-      display: inline-flex;
-      background: var(--surface-3);
-      padding: 4px;
-      border-radius: 11px;
-      gap: 4px;
-    }
-
-    .seg-btn {
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-muted);
-      transition: all 0.15s ease;
-    }
-
-    .seg-btn.active {
-      background: var(--surface-solid);
-      color: var(--primary);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .quiz-top-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-
-    .quiz-streak-badge {
-      padding: 4px 10px;
-      border-radius: var(--radius-full);
-      background: var(--warning-soft);
-      color: var(--warning);
-      font-weight: 800;
-    }
-
-    .quiz-prompt-box {
-      margin: 18px 0 20px;
-    }
-
-    .quiz-prompt-lbl {
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-    }
-
-    .quiz-question-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .quiz-question-text {
-      font-size: clamp(22px, 4.5vw, 30px);
-      font-weight: 800;
-      color: var(--text);
-      line-height: 1.3;
-      word-break: break-word;
-    }
-
-    .quiz-options {
-      display: grid;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
-    .quiz-opt-btn {
-      width: 100%;
-      padding: 14px 16px;
-      border-radius: var(--radius-md);
-      background: var(--surface-2);
-      border: 2px solid var(--border);
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-align: left;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text);
-      transition: all 0.15s ease;
-    }
-
-    .quiz-opt-btn:hover:not(:disabled) {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-    }
-
-    .quiz-opt-btn:active:not(:disabled) {
-      transform: scale(0.99);
-    }
-
-    .opt-num {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      background: var(--surface-solid);
-      border: 1px solid var(--border-strong);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--text-muted);
-      flex-shrink: 0;
-    }
-
-    .quiz-opt-btn.correct {
-      border-color: var(--success);
-      background: var(--success-soft);
-      color: var(--success);
-      font-weight: 700;
-    }
-
-    .quiz-opt-btn.correct .opt-num {
-      background: var(--success);
-      border-color: var(--success);
-      color: #ffffff;
-    }
-
-    .quiz-opt-btn.wrong {
-      border-color: var(--danger);
-      background: var(--danger-soft);
-      color: var(--danger);
-      font-weight: 700;
-    }
-
-    .quiz-opt-btn.wrong .opt-num {
-      background: var(--danger);
-      border-color: var(--danger);
-      color: #ffffff;
-    }
-
-    .quiz-opt-btn.dimmed {
-      opacity: 0.5;
-    }
-
-    .quiz-feedback {
-      padding: 14px 16px;
-      border-radius: var(--radius-md);
-      margin-bottom: 16px;
-      border: 1px solid transparent;
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
-    .quiz-feedback.correct {
-      background: var(--success-soft);
-      border-color: rgba(16, 185, 129, 0.3);
-      color: var(--success);
-    }
-
-    .quiz-feedback.wrong {
-      background: var(--danger-soft);
-      border-color: rgba(239, 68, 68, 0.3);
-      color: var(--danger);
-    }
-
-    .quiz-feedback-title {
-      font-size: 13px;
-      font-weight: 800;
-    }
-
-    .quiz-feedback-ex {
-      font-size: 12px;
-      font-style: italic;
-      color: var(--text-secondary);
-      margin-top: 3px;
-    }
-
-    /* Summary Card */
-    .summary-box {
-      text-align: center;
-      padding: 16px 8px;
-    }
-
-    .summary-trophy {
-      width: 72px;
-      height: 72px;
-      margin: 0 auto 14px;
-      border-radius: 22px;
-      background: linear-gradient(135deg, #f59e0b 0%, #ec4899 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 36px;
-      box-shadow: 0 12px 24px -6px rgba(245, 158, 11, 0.4);
-    }
-
-    .summary-title {
-      font-size: 24px;
-      font-weight: 800;
-      margin-bottom: 4px;
-    }
-
-    .summary-sub {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-bottom: 22px;
-    }
-
-    .stats-3-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 22px;
-    }
-
-    .stat-tile {
-      padding: 16px 10px;
-      border-radius: var(--radius-md);
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      text-align: center;
-    }
-
-    .stat-tile-val {
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--primary);
-      line-height: 1.2;
-    }
-
-    .stat-tile-lbl {
-      font-size: 10px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-muted);
-      margin-top: 4px;
-    }
-
-    /* ==========================================================================
-       9. TAB 3: WORD MATCHING GAME
-       ========================================================================== */
-    .match-wrap {
-      max-width: 640px;
-      margin: 0 auto;
-    }
-
-    .match-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-
-    .match-hud {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .hud-chip {
-      padding: 7px 12px;
-      border-radius: var(--radius-sm);
-      background: var(--surface-3);
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--text);
-    }
-
-    .hud-chip.pairs {
-      background: var(--success-soft);
-      color: var(--success);
-    }
-
-    .match-columns {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    @media (min-width: 680px) {
-      .match-columns {
-        gap: 16px;
-      }
-    }
-
-    .match-col-header {
-      text-align: center;
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-    }
-
-    .match-col-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .match-tile {
-      width: 100%;
-      min-height: 54px;
-      padding: 12px 14px;
-      border-radius: var(--radius-md);
-      background: var(--surface-2);
-      border: 2px solid var(--border);
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text);
-      text-align: center;
-      word-break: break-word;
-      transition: all 0.15s ease;
-    }
-
-    @media (min-width: 680px) {
-      .match-tile {
-        font-size: 14px;
-      }
-    }
-
-    .match-tile:hover:not(:disabled) {
-      border-color: var(--primary);
-    }
-
-    .match-tile:active:not(:disabled) {
-      transform: scale(0.96);
-    }
-
-    .match-tile.selected {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-      color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
-    }
-
-    .match-tile.matched {
-      border-color: var(--success);
-      background: var(--success-soft);
-      color: var(--success);
-      opacity: 0.72;
-    }
-
-    .match-tile.wrong-flash {
-      border-color: var(--danger);
-      background: var(--danger-soft);
-      color: var(--danger);
-      animation: shake 0.35s ease;
-    }
-
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-6px); }
-      75% { transform: translateX(6px); }
-    }
-
-    /* ==========================================================================
-       10. TAB 4: MY WORDS MANAGER
-       ========================================================================== */
-    .words-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-
-    .section-heading {
-      font-size: 18px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .count-pill {
-      padding: 2px 10px;
-      border-radius: var(--radius-full);
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-size: 12px;
-      font-weight: 800;
-    }
-
-    .words-controls {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    @media (min-width: 680px) {
-      .words-controls {
-        flex-direction: row;
-        align-items: center;
-      }
-    }
-
-    .search-box {
-      position: relative;
-      flex: 1;
-    }
-
-    .search-icon {
-      position: absolute;
-      left: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-muted);
-      pointer-events: none;
-      font-size: 14px;
-    }
-
-    .input-field {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: var(--radius-sm);
-      background: var(--surface-2);
-      border: 1.5px solid var(--border);
-      font-family: inherit;
-      font-size: 14px;
-      color: var(--text);
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .input-field:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px var(--primary-soft);
-    }
-
-    .search-box .input-field {
-      padding-left: 38px;
-      padding-right: 36px;
-    }
-
-    .clear-search-btn {
-      position: absolute;
-      right: 10px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: var(--surface-3);
-      color: var(--text-muted);
-      font-size: 12px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .word-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      max-height: 540px;
-      overflow-y: auto;
-      padding-right: 4px;
-    }
-
-    .word-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 14px 16px;
-      border-radius: var(--radius-md);
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      transition: border-color 0.15s ease;
-    }
-
-    .word-item:hover {
-      border-color: var(--primary-light);
-    }
-
-    .word-item-left {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      flex: 1;
-      min-width: 0;
-    }
-
-    .word-item-info {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .word-item-top {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .word-item-en {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--text);
-    }
-
-    .badge-toggle {
-      padding: 2px 9px;
-      border-radius: var(--radius-full);
-      font-size: 10px;
-      font-weight: 800;
-      background: var(--surface-3);
-      color: var(--text-muted);
-    }
-
-    .badge-toggle.mastered {
-      background: var(--success-soft);
-      color: var(--success);
-    }
-
-    .badge-srs {
-      padding: 2px 8px;
-      border-radius: var(--radius-full);
-      font-size: 10px;
-      font-weight: 800;
-    }
-
-    .badge-srs.hard {
-      background: var(--danger-soft);
-      color: var(--danger);
-    }
-
-    .badge-srs.due {
-      background: var(--warning-soft);
-      color: var(--warning);
-    }
-
-    .word-item-kh {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--primary);
-      margin-top: 2px;
-    }
-
-    .word-item-ex {
-      font-size: 12px;
-      font-style: italic;
-      color: var(--text-muted);
-      margin-top: 3px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .word-item-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .action-icon-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: var(--surface-solid);
-      border: 1px solid var(--border);
-      color: var(--text-secondary);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.15s ease;
-    }
-
-    .action-icon-btn:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-
-    .action-icon-btn.del:hover {
-      border-color: var(--danger);
-      background: var(--danger-soft);
-      color: var(--danger);
-    }
-
-    .action-icon-btn:active {
-      transform: scale(0.92);
-    }
-
-    .load-more-btn {
-      width: 100%;
-      margin-top: 14px;
-      padding: 12px;
-      border-radius: var(--radius-sm);
-      border: 2px dashed var(--border-strong);
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-muted);
-      transition: all 0.15s ease;
-    }
-
-    .load-more-btn:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-      background: var(--primary-soft);
-    }
-
-    .empty-box {
-      text-align: center;
-      padding: 36px 16px;
-      color: var(--text-muted);
-    }
-
-    .empty-box .emoji {
-      font-size: 40px;
-      margin-bottom: 8px;
-    }
-
-    /* ==========================================================================
-       11. TAB 5: IMPORT / EXPORT
-       ========================================================================== */
-    .io-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-      margin-top: 16px;
-    }
-
-    @media (min-width: 720px) {
-      .io-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    .io-grid .bento-card {
-      margin-top: 0;
-    }
-
-    .card-h3 {
-      font-size: 16px;
-      font-weight: 800;
-      margin-bottom: 4px;
-    }
-
-    .card-desc {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-bottom: 16px;
-    }
-
-    .export-btn-pair {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .dropzone {
-      display: block;
-      border: 2px dashed var(--primary-light);
-      border-radius: var(--radius-md);
-      padding: 20px 16px;
-      text-align: center;
-      background: var(--primary-soft);
-      cursor: pointer;
-      margin-bottom: 12px;
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-
-    .dropzone:hover {
-      border-color: var(--primary);
-    }
-
-    .dropzone input[type="file"] {
-      display: none;
-    }
-
-    .dropzone-title {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--primary);
-      margin-top: 4px;
-    }
-
-    .dropzone-sub {
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .import-preview {
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      background: var(--success-soft);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      color: var(--success);
-      font-size: 12px;
-      font-weight: 700;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-
-    .import-row {
-      display: flex;
-      gap: 8px;
-    }
-
-    .import-row select {
-      flex: 1;
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      background: var(--surface-2);
-      border: 1.5px solid var(--border);
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .code-wrap {
-      position: relative;
-      margin-top: 12px;
-    }
-
-    .code-pre {
-      padding: 14px;
-      border-radius: var(--radius-md);
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 12px;
-      color: var(--text-secondary);
-      overflow-x: auto;
-      line-height: 1.6;
-    }
-
-    .copy-sample-btn {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      padding: 6px 10px;
-      border-radius: 8px;
-      background: var(--surface-solid);
-      border: 1px solid var(--border-strong);
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text);
-      box-shadow: var(--shadow-sm);
-    }
-
-    /* ==========================================================================
-       12. MODALS & TOAST (STRICT display: none WHEN CLOSED!)
-       ========================================================================== */
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: rgba(9, 13, 22, 0.65);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-card {
-      width: 100%;
-      max-width: 430px;
-      border-radius: var(--radius-lg);
-      background: var(--surface-solid);
-      border: 1px solid var(--border);
-      padding: 24px;
-      box-shadow: var(--shadow-modal);
-      animation: popScale 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    @keyframes popScale {
-      from { opacity: 0; transform: scale(0.94); }
-      to { opacity: 1; transform: scale(1); }
-    }
-
-    .modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 16px;
-    }
-
-    .modal-title {
-      font-size: 17px;
-      font-weight: 800;
-    }
-
-    .form-group {
-      margin-bottom: 14px;
-    }
-
-    .form-label {
-      display: block;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-secondary);
-      margin-bottom: 6px;
-    }
-
-    .req-star {
-      color: var(--danger);
-    }
-
-    .goal-presets {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .preset-btn {
-      padding: 10px;
-      border-radius: var(--radius-sm);
-      background: var(--surface-2);
-      border: 1.5px solid var(--border);
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--text);
-    }
-
-    .preset-btn:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-
-    .modal-footer {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 18px;
-    }
-
-    /* Toast Notification (Always pointer-events: none) */
-    .toast-box {
-      position: fixed;
-      bottom: 78px;
-      left: 50%;
-      transform: translateX(-50%) translateY(30px);
-      opacity: 0;
-      pointer-events: none;
-      z-index: 200;
-      padding: 11px 20px;
-      border-radius: var(--radius-full);
-      background: var(--text);
-      color: var(--surface-solid);
-      font-size: 13px;
-      font-weight: 700;
-      box-shadow: var(--shadow-lg);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      max-width: 90vw;
-      transition: opacity 0.25s ease, transform 0.25s ease;
-    }
-
-    @media (min-width: 680px) {
-      .toast-box {
-        bottom: 24px;
-      }
-    }
-
-    .toast-box.visible {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    .toast-box.success {
-      background: #059669;
-      color: #ffffff;
-    }
-
-    .toast-box.error {
-      background: #dc2626;
-      color: #ffffff;
-    }
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      padding: 8px 11px; border-radius: 11px; background: var(--primary-soft); color: var(--primary);
+      font-size: 12px; font-weight: 800; transition: transform .15s, background .15s;
+    }
+    .tts-btn:hover { background: rgba(99,102,241,.22); }
+    .tts-btn:active { transform: scale(.92); }
+    .tts-btn.slow { background: var(--surface-3); color: var(--text-secondary); }
+    .tts-btn.back-audio { background: rgba(255,255,255,.2); color: #fff; }
+    .tts-btn.back-audio:hover { background: rgba(255,255,255,.3); }
+    .card-center-body { text-align: center; margin: auto 0; padding: 8px 4px; }
+    .fc-word-main { font-size: clamp(28px, 6vw, 44px); font-weight: 800; letter-spacing: -.03em; color: var(--text); line-height: 1.2; word-break: break-word; }
+    .fc-meaning-main { font-size: clamp(22px, 4.5vw, 30px); font-weight: 700; color: #fff; line-height: 1.35; margin-bottom: 12px; word-break: break-word; }
+    .fc-example-pill { display: inline-block; padding: 10px 16px; border-radius: var(--radius-md); background: rgba(0,0,0,.18); border: 1px solid rgba(255,255,255,.18); font-size: 14px; font-style: italic; color: rgba(255,255,255,.95); max-width: 100%; }
+    .card-footer-hint { text-align: center; font-size: 12px; font-weight: 600; color: var(--text-muted); }
+    .card-back .card-footer-hint { color: rgba(255,255,255,.8); }
+    .srs-section { max-width: 560px; margin: 0 auto 14px; }
+    .srs-label { text-align: center; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--text-muted); margin-bottom: 8px; }
+    .srs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .srs-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 11px 8px; border-radius: var(--radius-md); border: 1px solid transparent; transition: transform .15s, background .15s; }
+    .srs-btn:active { transform: scale(.95); }
+    .srs-btn.hard { background: var(--danger-soft); border-color: rgba(239,68,68,.28); color: var(--danger); }
+    .srs-btn.good { background: var(--warning-soft); border-color: rgba(245,158,11,.3); color: var(--warning); }
+    .srs-btn.easy { background: var(--success-soft); border-color: rgba(16,185,129,.3); color: var(--success); }
+    .srs-btn-title { font-size: 12px; font-weight: 800; }
+    .srs-btn-sub { font-size: 10px; font-weight: 700; opacity: .85; margin-top: 2px; }
+    .fc-nav-row { max-width: 560px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .shortcut-hint { display: none; text-align: center; font-size: 11px; color: var(--text-muted); margin-top: 12px; }
+    @media (min-width: 680px) { .shortcut-hint { display: block; } }
+    kbd { display: inline-block; padding: 2px 6px; border-radius: 6px; background: var(--surface-solid); border: 1px solid var(--border-strong); font-family: inherit; font-size: 10px; font-weight: 700; }
+    .quiz-wrap { max-width: 640px; margin: 0 auto; }
+    .quiz-settings-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 12px 16px; margin-bottom: 16px; border-radius: var(--radius-md); background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
+    .seg-group { display: inline-flex; background: var(--surface-3); padding: 4px; border-radius: 11px; gap: 4px; }
+    .seg-btn { padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; color: var(--text-muted); transition: all .15s; }
+    .seg-btn.active { background: var(--surface-solid); color: var(--primary); box-shadow: var(--shadow-sm); }
+    .quiz-top-meta { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; font-size: 12px; font-weight: 700; color: var(--text-muted); }
+    .quiz-streak-badge { padding: 4px 10px; border-radius: var(--radius-full); background: var(--warning-soft); color: var(--warning); font-weight: 800; }
+    .quiz-prompt-box { margin: 18px 0 20px; }
+    .quiz-prompt-lbl { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--text-muted); margin-bottom: 6px; }
+    .quiz-question-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .quiz-question-text { font-size: clamp(22px, 4.5vw, 30px); font-weight: 800; color: var(--text); line-height: 1.3; word-break: break-word; }
+    .quiz-options { display: grid; gap: 10px; margin-bottom: 18px; }
+    .quiz-opt-btn { width: 100%; padding: 14px 16px; border-radius: var(--radius-md); background: var(--surface-2); border: 2px solid var(--border); display: flex; align-items: center; gap: 12px; text-align: left; font-size: 14px; font-weight: 600; color: var(--text); transition: all .15s; }
+    .quiz-opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+    .quiz-opt-btn:active:not(:disabled) { transform: scale(.99); }
+    .opt-num { width: 28px; height: 28px; border-radius: 8px; background: var(--surface-solid); border: 1px solid var(--border-strong); display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; color: var(--text-muted); flex-shrink: 0; }
+    .quiz-opt-btn.correct { border-color: var(--success); background: var(--success-soft); color: var(--success); font-weight: 700; }
+    .quiz-opt-btn.correct .opt-num { background: var(--success); border-color: var(--success); color: #fff; }
+    .quiz-opt-btn.wrong { border-color: var(--danger); background: var(--danger-soft); color: var(--danger); font-weight: 700; }
+    .quiz-opt-btn.wrong .opt-num { background: var(--danger); border-color: var(--danger); color: #fff; }
+    .quiz-opt-btn.dimmed { opacity: .5; }
+    .quiz-feedback { padding: 14px 16px; border-radius: var(--radius-md); margin-bottom: 16px; border: 1px solid transparent; display: flex; align-items: flex-start; gap: 10px; }
+    .quiz-feedback.correct { background: var(--success-soft); border-color: rgba(16,185,129,.3); color: var(--success); }
+    .quiz-feedback.wrong { background: var(--danger-soft); border-color: rgba(239,68,68,.3); color: var(--danger); }
+    .quiz-feedback-title { font-size: 13px; font-weight: 800; }
+    .quiz-feedback-ex { font-size: 12px; font-style: italic; color: var(--text-secondary); margin-top: 3px; }
+    .summary-box { text-align: center; padding: 16px 8px; }
+    .summary-trophy { width: 72px; height: 72px; margin: 0 auto 14px; border-radius: 22px; background: linear-gradient(135deg, #f59e0b 0%, #ec4899 100%); display: flex; align-items: center; justify-content: center; font-size: 36px; box-shadow: 0 12px 24px -6px rgba(245,158,11,.4); }
+    .summary-title { font-size: 24px; font-weight: 800; margin-bottom: 4px; }
+    .summary-sub { font-size: 13px; color: var(--text-muted); margin-bottom: 22px; }
+    .stats-3-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 22px; }
+    .stat-tile { padding: 16px 10px; border-radius: var(--radius-md); background: var(--surface-2); border: 1px solid var(--border); text-align: center; }
+    .stat-tile-val { font-size: 22px; font-weight: 800; color: var(--primary); line-height: 1.2; }
+    .stat-tile-lbl { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--text-muted); margin-top: 4px; }
+    .match-wrap { max-width: 640px; margin: 0 auto; }
+    .match-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+    .match-hud { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .hud-chip { padding: 7px 12px; border-radius: var(--radius-sm); background: var(--surface-3); font-size: 12px; font-weight: 800; color: var(--text); }
+    .hud-chip.pairs { background: var(--success-soft); color: var(--success); }
+    .match-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (min-width: 680px) { .match-columns { gap: 16px; } }
+    .match-col-header { text-align: center; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--text-muted); margin-bottom: 8px; }
+    .match-col-list { display: flex; flex-direction: column; gap: 10px; }
+    .match-tile { width: 100%; min-height: 54px; padding: 12px 14px; border-radius: var(--radius-md); background: var(--surface-2); border: 2px solid var(--border); font-size: 13px; font-weight: 700; color: var(--text); text-align: center; word-break: break-word; transition: all .15s; }
+    @media (min-width: 680px) { .match-tile { font-size: 14px; } }
+    .match-tile:hover:not(:disabled) { border-color: var(--primary); }
+    .match-tile:active:not(:disabled) { transform: scale(.96); }
+    .match-tile.selected { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); box-shadow: 0 0 0 3px rgba(99,102,241,.2); }
+    .match-tile.matched { border-color: var(--success); background: var(--success-soft); color: var(--success); opacity: .72; }
+    .match-tile.wrong-flash { border-color: var(--danger); background: var(--danger-soft); color: var(--danger); animation: shake .35s ease; }
+    @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+    .words-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+    .section-heading { font-size: 18px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .count-pill { padding: 2px 10px; border-radius: var(--radius-full); background: var(--primary-soft); color: var(--primary); font-size: 12px; font-weight: 800; }
+    .words-controls { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+    @media (min-width: 680px) { .words-controls { flex-direction: row; align-items: center; } }
+    .search-box { position: relative; flex: 1; }
+    .search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; font-size: 14px; }
+    .input-field { width: 100%; padding: 11px 14px; border-radius: var(--radius-sm); background: var(--surface-2); border: 1.5px solid var(--border); font-family: inherit; font-size: 14px; color: var(--text); transition: border-color .15s, box-shadow .15s; }
+    .input-field:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+    .search-box .input-field { padding-left: 38px; padding-right: 36px; }
+    .clear-search-btn { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 24px; height: 24px; border-radius: 50%; background: var(--surface-3); color: var(--text-muted); font-size: 12px; display: inline-flex; align-items: center; justify-content: center; }
+    .word-list { display: flex; flex-direction: column; gap: 10px; max-height: 540px; overflow-y: auto; padding-right: 4px; }
+    .word-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border-radius: var(--radius-md); background: var(--surface-2); border: 1px solid var(--border); transition: border-color .15s; }
+    .word-item:hover { border-color: var(--primary-light); }
+    .word-item-left { display: flex; align-items: flex-start; gap: 12px; flex: 1; min-width: 0; }
+    .word-item-info { flex: 1; min-width: 0; }
+    .word-item-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .word-item-en { font-size: 15px; font-weight: 800; color: var(--text); }
+    .badge-toggle { padding: 2px 9px; border-radius: var(--radius-full); font-size: 10px; font-weight: 800; background: var(--surface-3); color: var(--text-muted); }
+    .badge-toggle.mastered { background: var(--success-soft); color: var(--success); }
+    .badge-srs { padding: 2px 8px; border-radius: var(--radius-full); font-size: 10px; font-weight: 800; }
+    .badge-srs.hard { background: var(--danger-soft); color: var(--danger); }
+    .badge-srs.due { background: var(--warning-soft); color: var(--warning); }
+    .word-item-kh { font-size: 13px; font-weight: 600; color: var(--primary); margin-top: 2px; }
+    .word-item-ex { font-size: 12px; font-style: italic; color: var(--text-muted); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .word-item-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .action-icon-btn { width: 34px; height: 34px; border-radius: 10px; background: var(--surface-solid); border: 1px solid var(--border); color: var(--text-secondary); display: inline-flex; align-items: center; justify-content: center; transition: all .15s; }
+    .action-icon-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .action-icon-btn.del:hover { border-color: var(--danger); background: var(--danger-soft); color: var(--danger); }
+    .action-icon-btn:active { transform: scale(.92); }
+    .load-more-btn { width: 100%; margin-top: 14px; padding: 12px; border-radius: var(--radius-sm); border: 2px dashed var(--border-strong); font-size: 12px; font-weight: 700; color: var(--text-muted); transition: all .15s; }
+    .load-more-btn:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+    .empty-box { text-align: center; padding: 36px 16px; color: var(--text-muted); }
+    .empty-box .emoji { font-size: 40px; margin-bottom: 8px; }
+    .io-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 16px; }
+    @media (min-width: 720px) { .io-grid { grid-template-columns: 1fr 1fr; } }
+    .io-grid .bento-card { margin-top: 0; }
+    .card-h3 { font-size: 16px; font-weight: 800; margin-bottom: 4px; }
+    .card-desc { font-size: 12px; color: var(--text-muted); margin-bottom: 16px; }
+    .export-btn-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .dropzone { display: block; border: 2px dashed var(--primary-light); border-radius: var(--radius-md); padding: 20px 16px; text-align: center; background: var(--primary-soft); cursor: pointer; margin-bottom: 12px; transition: border-color .15s, background .15s; }
+    .dropzone:hover { border-color: var(--primary); }
+    .dropzone input[type="file"] { display: none; }
+    .dropzone-title { font-size: 13px; font-weight: 800; color: var(--primary); margin-top: 4px; }
+    .dropzone-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+    .import-preview { padding: 10px 12px; border-radius: var(--radius-sm); background: var(--success-soft); border: 1px solid rgba(16,185,129,.3); color: var(--success); font-size: 12px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .import-row { display: flex; gap: 8px; }
+    .import-row select { flex: 1; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--surface-2); border: 1.5px solid var(--border); font-family: inherit; font-size: 12px; font-weight: 700; color: var(--text); }
+    .code-wrap { position: relative; margin-top: 12px; }
+    .code-pre { padding: 14px; border-radius: var(--radius-md); background: var(--surface-2); border: 1px solid var(--border); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; color: var(--text-secondary); overflow-x: auto; line-height: 1.6; }
+    .copy-sample-btn { position: absolute; top: 10px; right: 10px; padding: 6px 10px; border-radius: 8px; background: var(--surface-solid); border: 1px solid var(--border-strong); font-size: 11px; font-weight: 700; color: var(--text); box-shadow: var(--shadow-sm); }
+    .modal-backdrop { display: none; position: fixed; inset: 0; z-index: 100; background: rgba(9,13,22,.65); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); align-items: center; justify-content: center; padding: 16px; }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { width: 100%; max-width: 430px; border-radius: var(--radius-lg); background: var(--surface-solid); border: 1px solid var(--border); padding: 24px; box-shadow: var(--shadow-modal); animation: popScale .2s cubic-bezier(.16,1,.3,1); }
+    @keyframes popScale { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: scale(1); } }
+    .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .modal-title { font-size: 17px; font-weight: 800; }
+    .form-group { margin-bottom: 14px; }
+    .form-label { display: block; font-size: 12px; font-weight: 700; color: var(--text-secondary); margin-bottom: 6px; }
+    .req-star { color: var(--danger); }
+    .goal-presets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+    .preset-btn { padding: 10px; border-radius: var(--radius-sm); background: var(--surface-2); border: 1.5px solid var(--border); font-size: 13px; font-weight: 800; color: var(--text); }
+    .preset-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .modal-footer { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+    .toast-box { position: fixed; bottom: 78px; left: 50%; transform: translateX(-50%) translateY(30px); opacity: 0; pointer-events: none; z-index: 200; padding: 11px 20px; border-radius: var(--radius-full); background: var(--text); color: var(--surface-solid); font-size: 13px; font-weight: 700; box-shadow: var(--shadow-lg); display: flex; align-items: center; gap: 8px; max-width: 90vw; transition: opacity .25s, transform .25s; }
+    @media (min-width: 680px) { .toast-box { bottom: 24px; } }
+    .toast-box.visible { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .toast-box.success { background: #059669; color: #fff; }
+    .toast-box.error { background: #dc2626; color: #fff; }
   </style>
 </head>
 <body>
-
   <div class="app-container">
-
-    <!-- =========================================================
-         TOP BAR
-    ========================================================== -->
+    <!-- TOP BAR -->
     <header class="topbar">
       <div class="brand">
         <div class="brand-icon" aria-hidden="true">
@@ -2014,34 +405,23 @@
           <p class="brand-sub kh">រៀនវាក្យសព្ទប្រចាំថ្ងៃ • Daily Vocabulary</p>
         </div>
       </div>
-
       <div class="topbar-metrics">
         <div class="metric-pill streak" title="Daily Learning Streak">
-          <span>🔥</span>
-          <span class="val" id="headerStreak">0</span>
-          <span class="lbl">Days</span>
+          <span>🔥</span><span class="val" id="headerStreak">0</span><span class="lbl">Days</span>
         </div>
-
         <div class="metric-pill" title="Total Experience Points">
-          <span>⭐</span>
-          <span class="val" id="headerScore">0</span>
-          <span class="lbl">XP</span>
+          <span>⭐</span><span class="val" id="headerScore">0</span><span class="lbl">XP</span>
         </div>
-
         <div class="metric-pill" title="Learned Words / Total Words">
-          <span>📖</span>
-          <span class="val"><span id="headerLearned">0</span>/<span id="headerTotal">0</span></span>
+          <span>📖</span><span class="val"><span id="headerLearned">0</span>/<span id="headerTotal">0</span></span>
         </div>
-
         <button type="button" id="themeToggleBtn" class="theme-btn" aria-label="Toggle Light/Dark Mode" title="Toggle Theme">
           <span id="themeIcon">🌙</span>
         </button>
       </div>
     </header>
 
-    <!-- =========================================================
-         DAILY GOAL & DUE REVIEW WIDGET
-    ========================================================== -->
+    <!-- DAILY GOAL BANNER -->
     <div class="goal-banner">
       <div class="goal-left">
         <div class="goal-ring-wrap">
@@ -2051,27 +431,21 @@
           </svg>
           <span class="goal-ring-text" id="goalRingLabel">0%</span>
         </div>
-
         <div class="goal-info">
           <div class="goal-title-row">
             <span class="goal-title kh">🎯 គោលដៅប្រចាំថ្ងៃ • Daily Goal</span>
             <span class="goal-done-badge hidden" id="goalDoneBadge">✓ Completed!</span>
           </div>
           <div class="goal-bar-row">
-            <div class="goal-track">
-              <div class="goal-fill" id="goalBarFill"></div>
-            </div>
+            <div class="goal-track"><div class="goal-fill" id="goalBarFill"></div></div>
             <span class="goal-count-txt"><strong id="goalTodayCount">0</strong>/<span id="goalTargetNum">10</span> words</span>
           </div>
         </div>
       </div>
-
       <div class="goal-actions">
         <button type="button" id="quickDueBtn" class="due-quick-btn" title="Review Due Words">
-          <span>⏰ Due:</span>
-          <strong id="headerDueCount">0</strong>
+          <span>⏰ Due:</span><strong id="headerDueCount">0</strong>
         </button>
-
         <button type="button" id="openGoalModalBtn" class="icon-btn-sm" title="Customize Daily Goal" aria-label="Customize Daily Goal">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
@@ -2080,32 +454,22 @@
       </div>
     </div>
 
-    <!-- =========================================================
-         DESKTOP NAVIGATION TABS
-    ========================================================== -->
+    <!-- DESKTOP NAV -->
     <nav class="desktop-nav" aria-label="Main Navigation">
       <button type="button" class="nav-btn active" data-tab="flashcards">
         <span>🃏 Flashcards</span>
         <span class="nav-badge due hidden" id="navDueBadge">0</span>
       </button>
-      <button type="button" class="nav-btn" data-tab="quiz">
-        <span>✏️ Quiz</span>
-      </button>
-      <button type="button" class="nav-btn" data-tab="match">
-        <span>🧩 Match</span>
-      </button>
+      <button type="button" class="nav-btn" data-tab="quiz"><span>✏️ Quiz</span></button>
+      <button type="button" class="nav-btn" data-tab="match"><span>🧩 Match</span></button>
       <button type="button" class="nav-btn" data-tab="words">
         <span>📋 My Words</span>
         <span class="nav-badge" id="navWordsBadge">0</span>
       </button>
-      <button type="button" class="nav-btn" data-tab="io">
-        <span>💾 Import / Export</span>
-      </button>
+      <button type="button" class="nav-btn" data-tab="io"><span>💾 Import / Export</span></button>
     </nav>
 
-    <!-- =========================================================
-         TAB 1: FLASHCARDS (SRS + TTS + 3D FLIP)
-    ========================================================== -->
+    <!-- TAB 1: FLASHCARDS -->
     <section id="panel-flashcards" class="tab-panel active">
       <div class="fc-toolbar">
         <div class="chip-group">
@@ -2114,86 +478,46 @@
           <button type="button" class="chip" data-fc-filter="new">New (<span id="fcCountNew">0</span>)</button>
           <button type="button" class="chip" data-fc-filter="learned">Learned (<span id="fcCountLearned">0</span>)</button>
         </div>
-
-        <button type="button" class="chip" id="fcShuffleBtn">
-          <span>🔀 Shuffle</span>
-        </button>
+        <button type="button" class="chip" id="fcShuffleBtn"><span>🔀 Shuffle</span></button>
       </div>
-
       <div class="fc-progress-wrap">
         <div class="fc-progress-meta">
           <span>Card <strong id="fcCurrentIdx">1</strong> of <strong id="fcTotalIdx">0</strong></span>
           <span class="kh" id="fcModeLabel">ពាក្យទាំងអស់ • All Words</span>
         </div>
-        <div class="progress-bar-bg">
-          <div class="progress-bar-fill" id="fcProgressFill"></div>
-        </div>
+        <div class="progress-bar-bg"><div class="progress-bar-fill" id="fcProgressFill"></div></div>
       </div>
-
-      <!-- 3D Flip Card -->
       <div class="flashcard-stage">
         <div class="flashcard-inner" id="flashcardBox" role="button" tabindex="0" aria-label="Flip flashcard">
-          
-          <!-- FRONT -->
           <div class="card-face card-front">
             <div class="card-top-accent"></div>
             <div class="card-header-row">
-              <span class="status-tag" id="fcStatusTag">
-                <span class="status-dot"></span>
-                <span>New Word</span>
-              </span>
+              <span class="status-tag" id="fcStatusTag"><span class="status-dot"></span><span>New Word</span></span>
               <div class="audio-controls">
-                <button type="button" class="tts-btn" id="fcSpeakFrontNormal" title="Listen (1.0x)">
-                  <span>🔊 1.0x</span>
-                </button>
-                <button type="button" class="tts-btn slow" id="fcSpeakFrontSlow" title="Listen Slowly (0.6x)">
-                  <span>🐢 0.6x</span>
-                </button>
+                <button type="button" class="tts-btn" id="fcSpeakFrontNormal" title="Listen (1.0x)"><span>🔊 1.0x</span></button>
+                <button type="button" class="tts-btn slow" id="fcSpeakFrontSlow" title="Listen Slowly (0.6x)"><span>🐢 0.6x</span></button>
               </div>
             </div>
-
-            <div class="card-center-body">
-              <h2 class="fc-word-main" id="fcWordDisplay">Apple</h2>
-            </div>
-
-            <div class="card-footer-hint kh">
-              👆 ចុចលើកាតដើម្បីមើលអត្ថន័យ • Tap card to flip
-            </div>
+            <div class="card-center-body"><h2 class="fc-word-main" id="fcWordDisplay">Apple</h2></div>
+            <div class="card-footer-hint kh">👆 ចុចលើកាតដើម្បីមើលអត្ថន័យ • Tap card to flip</div>
           </div>
-
-          <!-- BACK -->
           <div class="card-face card-back">
             <div class="card-header-row">
               <span class="kh" style="font-size:12px; font-weight:700; opacity:0.85;">អត្ថន័យ • Meaning</span>
               <div class="audio-controls">
-                <button type="button" class="tts-btn back-audio" id="fcSpeakBackNormal" title="Pronounce Word (1.0x)">
-                  <span>🔊 1.0x</span>
-                </button>
-                <button type="button" class="tts-btn back-audio" id="fcSpeakBackSlow" title="Pronounce Slowly (0.6x)">
-                  <span>🐢 0.6x</span>
-                </button>
-                <button type="button" class="tts-btn back-audio" id="fcSpeakExampleBtn" title="Read Example Sentence">
-                  <span>💬 Example</span>
-                </button>
+                <button type="button" class="tts-btn back-audio" id="fcSpeakBackNormal" title="Pronounce Word (1.0x)"><span>🔊 1.0x</span></button>
+                <button type="button" class="tts-btn back-audio" id="fcSpeakBackSlow" title="Pronounce Slowly (0.6x)"><span>🐢 0.6x</span></button>
+                <button type="button" class="tts-btn back-audio" id="fcSpeakExampleBtn" title="Read Example Sentence"><span>💬 Example</span></button>
               </div>
             </div>
-
             <div class="card-center-body">
               <p class="fc-meaning-main kh" id="fcMeaningDisplay">ផ្លែប៉ោម</p>
-              <div class="fc-example-pill" id="fcExamplePill">
-                <span id="fcExampleDisplay">"I eat an apple every day."</span>
-              </div>
+              <div class="fc-example-pill" id="fcExamplePill"><span id="fcExampleDisplay">"I eat an apple every day."</span></div>
             </div>
-
-            <div class="card-footer-hint kh">
-              👆 ចុចកាតដើម្បីត្រឡប់ • Tap card to flip back
-            </div>
+            <div class="card-footer-hint kh">👆 ចុចកាតដើម្បីត្រឡប់ • Tap card to flip back</div>
           </div>
-
         </div>
       </div>
-
-      <!-- SRS Rating Buttons -->
       <div class="srs-section">
         <div class="srs-label kh">វាយតម្លៃការចងចាំ • Rate Memory Recall</div>
         <div class="srs-grid">
@@ -2211,25 +535,16 @@
           </button>
         </div>
       </div>
-
-      <!-- Prev / Next Navigation -->
       <div class="fc-nav-row">
-        <button type="button" class="btn btn-secondary" id="fcPrevBtn">
-          <span>← Previous</span>
-        </button>
-        <button type="button" class="btn btn-primary" id="fcNextBtn">
-          <span>Next Card →</span>
-        </button>
+        <button type="button" class="btn btn-secondary" id="fcPrevBtn"><span>← Previous</span></button>
+        <button type="button" class="btn btn-primary" id="fcNextBtn"><span>Next Card →</span></button>
       </div>
-
       <p class="shortcut-hint">
         Shortcuts: <kbd>Space</kbd> Flip · <kbd>←</kbd> <kbd>→</kbd> Navigate · <kbd>S</kbd> Speak · <kbd>1</kbd> Hard · <kbd>2</kbd> Good · <kbd>3</kbd> Easy
       </p>
     </section>
 
-    <!-- =========================================================
-         TAB 2: QUIZ MODE
-    ========================================================== -->
+    <!-- TAB 2: QUIZ -->
     <section id="panel-quiz" class="tab-panel">
       <div class="quiz-wrap">
         <div class="quiz-settings-bar">
@@ -2237,34 +552,22 @@
             <button type="button" class="seg-btn active" id="quizDirEnKh">EN → KH</button>
             <button type="button" class="seg-btn" id="quizDirKhEn">KH → EN</button>
           </div>
-          <span class="kh" style="font-size:12px; font-weight:700; color:var(--text-muted);">
-            +10 XP សម្រាប់ចម្លើយត្រឹមត្រូវនីមួយៗ
-          </span>
+          <span class="kh" style="font-size:12px; font-weight:700; color:var(--text-muted);">+10 XP សម្រាប់ចម្លើយត្រឹមត្រូវនីមួយៗ</span>
         </div>
-
-        <!-- Quiz Active Card -->
         <div class="bento-card" id="quizActiveCard">
           <div class="quiz-top-meta">
             <span>Question <strong id="quizQNum" style="color:var(--primary);">1</strong> / <span id="quizQTotal">10</span></span>
             <span class="quiz-streak-badge">🔥 <span id="quizStreakNum">0</span> Streak</span>
           </div>
-
-          <div class="progress-bar-bg">
-            <div class="progress-bar-fill" id="quizProgressFill"></div>
-          </div>
-
+          <div class="progress-bar-bg"><div class="progress-bar-fill" id="quizProgressFill"></div></div>
           <div class="quiz-prompt-box">
             <div class="quiz-prompt-lbl kh" id="quizPromptLbl">ជ្រើសរើសអត្ថន័យជាភាសាខ្មែរ • Select Khmer Meaning</div>
             <div class="quiz-question-row">
               <h3 class="quiz-question-text kh" id="quizQuestionText">Computer</h3>
-              <button type="button" class="tts-btn" id="quizSpeakBtn" title="Pronounce Word">
-                <span>🔊 Listen</span>
-              </button>
+              <button type="button" class="tts-btn" id="quizSpeakBtn" title="Pronounce Word"><span>🔊 Listen</span></button>
             </div>
           </div>
-
           <div class="quiz-options" id="quizOptionsList"></div>
-
           <div class="quiz-feedback hidden" id="quizFeedbackBox">
             <span id="quizFeedbackIcon" style="font-size:18px;"></span>
             <div>
@@ -2272,45 +575,25 @@
               <div class="quiz-feedback-ex" id="quizFeedbackEx"></div>
             </div>
           </div>
-
-          <button type="button" class="btn btn-primary btn-full hidden" id="quizNextBtn">
-            <span>Next Question →</span>
-          </button>
+          <button type="button" class="btn btn-primary btn-full hidden" id="quizNextBtn"><span>Next Question →</span></button>
         </div>
-
-        <!-- Quiz Summary Card -->
         <div class="bento-card hidden" id="quizSummaryCard">
           <div class="summary-box">
             <div class="summary-trophy">🏆</div>
             <h3 class="summary-title">Quiz Complete!</h3>
             <p class="summary-sub kh">អបអរសាទរ! អ្នកបានបញ្ចប់លំហាត់សាកល្បងហើយ</p>
-
             <div class="stats-3-grid">
-              <div class="stat-tile">
-                <div class="stat-tile-val" id="sumAccuracy">0%</div>
-                <div class="stat-tile-lbl">Accuracy</div>
-              </div>
-              <div class="stat-tile">
-                <div class="stat-tile-val" style="color:var(--success);" id="sumXp">+0</div>
-                <div class="stat-tile-lbl">XP Earned</div>
-              </div>
-              <div class="stat-tile">
-                <div class="stat-tile-val" style="color:var(--warning);" id="sumBestStreak">0</div>
-                <div class="stat-tile-lbl">Best Streak</div>
-              </div>
+              <div class="stat-tile"><div class="stat-tile-val" id="sumAccuracy">0%</div><div class="stat-tile-lbl">Accuracy</div></div>
+              <div class="stat-tile"><div class="stat-tile-val" style="color:var(--success);" id="sumXp">+0</div><div class="stat-tile-lbl">XP Earned</div></div>
+              <div class="stat-tile"><div class="stat-tile-val" style="color:var(--warning);" id="sumBestStreak">0</div><div class="stat-tile-lbl">Best Streak</div></div>
             </div>
-
-            <button type="button" class="btn btn-primary" id="quizReplayBtn" style="min-width:200px;">
-              <span>🔄 Play Again</span>
-            </button>
+            <button type="button" class="btn btn-primary" id="quizReplayBtn" style="min-width:200px;"><span>🔄 Play Again</span></button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- =========================================================
-         TAB 3: WORD MATCHING GAME
-    ========================================================== -->
+    <!-- TAB 3: MATCH -->
     <section id="panel-match" class="tab-panel">
       <div class="match-wrap">
         <div class="bento-card" id="matchBoardCard">
@@ -2319,16 +602,12 @@
               <h2 class="section-heading">🧩 Word Match <span class="kh" style="font-size:13px; color:var(--primary);">ផ្គូផ្គងពាក្យ</span></h2>
               <p class="card-desc kh" style="margin-bottom:0;">ចុចពាក្យអង់គ្លេស និងអត្ថន័យខ្មែរដែលត្រូវគ្នា</p>
             </div>
-
             <div class="match-hud">
               <span class="hud-chip" id="matchTimerChip">⏱️ 0.0s</span>
               <span class="hud-chip pairs" id="matchPairsChip">✓ 0/5</span>
-              <button type="button" class="btn btn-secondary" id="matchNewRoundBtn" style="padding:7px 12px; font-size:12px;">
-                <span>🔄 New Round</span>
-              </button>
+              <button type="button" class="btn btn-secondary" id="matchNewRoundBtn" style="padding:7px 12px; font-size:12px;"><span>🔄 New Round</span></button>
             </div>
           </div>
-
           <div class="match-columns">
             <div>
               <div class="match-col-header">English</div>
@@ -2340,36 +619,22 @@
             </div>
           </div>
         </div>
-
-        <!-- Match Round Complete Card -->
         <div class="bento-card hidden" id="matchCompleteCard">
           <div class="summary-box">
             <div class="summary-trophy" style="background:linear-gradient(135deg, #10b981 0%, #0ea5e9 100%);">⚡</div>
             <h3 class="summary-title">Awesome Match!</h3>
             <p class="summary-sub kh">អ្នកផ្គូផ្គងពាក្យបានត្រឹមត្រូវទាំងអស់!</p>
-
             <div class="stats-3-grid" style="grid-template-columns:1fr 1fr; max-width:340px; margin:0 auto 22px;">
-              <div class="stat-tile">
-                <div class="stat-tile-val" id="matchFinalTime">0.0s</div>
-                <div class="stat-tile-lbl">Time</div>
-              </div>
-              <div class="stat-tile">
-                <div class="stat-tile-val" style="color:var(--success);" id="matchFinalXp">+25</div>
-                <div class="stat-tile-lbl">XP Earned</div>
-              </div>
+              <div class="stat-tile"><div class="stat-tile-val" id="matchFinalTime">0.0s</div><div class="stat-tile-lbl">Time</div></div>
+              <div class="stat-tile"><div class="stat-tile-val" style="color:var(--success);" id="matchFinalXp">+25</div><div class="stat-tile-lbl">XP Earned</div></div>
             </div>
-
-            <button type="button" class="btn btn-primary" id="matchNextRoundBtn" style="min-width:200px;">
-              <span>🚀 Next Round</span>
-            </button>
+            <button type="button" class="btn btn-primary" id="matchNextRoundBtn" style="min-width:200px;"><span>🚀 Next Round</span></button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- =========================================================
-         TAB 4: MY WORDS MANAGER
-    ========================================================== -->
+    <!-- TAB 4: MY WORDS -->
     <section id="panel-words" class="tab-panel">
       <div class="bento-card">
         <div class="words-header">
@@ -2377,19 +642,14 @@
             <h2 class="section-heading">📋 My Words <span class="count-pill" id="wordsCountPill">0</span></h2>
             <p class="card-desc kh" style="margin-bottom:0;">ស្វែងរក បន្ថែម កែប្រែ ឬលុបពាក្យរបស់អ្នក</p>
           </div>
-
-          <button type="button" class="btn btn-primary" id="openAddWordBtn">
-            <span>➕ Add Word</span>
-          </button>
+          <button type="button" class="btn btn-primary" id="openAddWordBtn"><span>➕ Add Word</span></button>
         </div>
-
         <div class="words-controls">
           <div class="search-box">
             <span class="search-icon">🔍</span>
             <input type="text" class="input-field" id="wordSearchInput" placeholder="Search English word, Khmer meaning, or example..." autocomplete="off" />
             <button type="button" class="clear-search-btn hidden" id="clearSearchBtn" aria-label="Clear search">✕</button>
           </div>
-
           <div class="seg-group">
             <button type="button" class="seg-btn active" data-list-filter="all">All</button>
             <button type="button" class="seg-btn" data-list-filter="due">⏰ Due</button>
@@ -2397,85 +657,55 @@
             <button type="button" class="seg-btn" data-list-filter="learned">Learned</button>
           </div>
         </div>
-
         <div class="word-list" id="wordsListContainer"></div>
-
-        <button type="button" class="load-more-btn hidden" id="loadMoreWordsBtn">
-          Load More Words
-        </button>
+        <button type="button" class="load-more-btn hidden" id="loadMoreWordsBtn">Load More Words</button>
       </div>
     </section>
 
-    <!-- =========================================================
-         TAB 5: IMPORT / EXPORT
-    ========================================================== -->
+    <!-- TAB 5: IMPORT / EXPORT -->
     <section id="panel-io" class="tab-panel">
       <div class="bento-card">
         <h3 class="card-h3">📊 Vocabulary Overview</h3>
         <p class="card-desc kh">សង្ខេបទិន្នន័យសិក្សាបច្ចុប្បន្នរបស់អ្នក</p>
         <div class="stats-3-grid" style="margin-bottom:0;">
-          <div class="stat-tile">
-            <div class="stat-tile-val" id="ioTotalWords">0</div>
-            <div class="stat-tile-lbl">Total Words</div>
-          </div>
-          <div class="stat-tile">
-            <div class="stat-tile-val" style="color:var(--success);" id="ioLearnedWords">0</div>
-            <div class="stat-tile-lbl">Learned</div>
-          </div>
-          <div class="stat-tile">
-            <div class="stat-tile-val" style="color:var(--warning);" id="ioTotalXp">0</div>
-            <div class="stat-tile-lbl">Total XP</div>
-          </div>
+          <div class="stat-tile"><div class="stat-tile-val" id="ioTotalWords">0</div><div class="stat-tile-lbl">Total Words</div></div>
+          <div class="stat-tile"><div class="stat-tile-val" style="color:var(--success);" id="ioLearnedWords">0</div><div class="stat-tile-lbl">Learned</div></div>
+          <div class="stat-tile"><div class="stat-tile-val" style="color:var(--warning);" id="ioTotalXp">0</div><div class="stat-tile-lbl">Total XP</div></div>
         </div>
       </div>
-
       <div class="io-grid">
-        <!-- Export Card -->
         <div class="bento-card" style="display:flex; flex-direction:column; justify-content:space-between;">
           <div>
             <h3 class="card-h3">📤 Export Vocabulary</h3>
             <p class="card-desc kh">ទាញយកទិន្នន័យពាក្យទាំងអស់ទុកជាឯកសារបម្រុង (Backup) ឬចែករំលែក</p>
           </div>
           <div class="export-btn-pair">
-            <button type="button" class="btn btn-success" id="exportJsonBtn">
-              <span>📄 Export JSON</span>
-            </button>
-            <button type="button" class="btn btn-info" id="exportCsvBtn">
-              <span>📊 Export CSV</span>
-            </button>
+            <button type="button" class="btn btn-success" id="exportJsonBtn"><span>📄 Export JSON</span></button>
+            <button type="button" class="btn btn-info" id="exportCsvBtn"><span>📊 Export CSV</span></button>
           </div>
         </div>
-
-        <!-- Import Card -->
         <div class="bento-card">
           <h3 class="card-h3">📥 Import Vocabulary</h3>
           <p class="card-desc kh">បញ្ចូលពាក្យពីឯកសារ .json ឬ .csv របស់អ្នក</p>
-
           <label class="dropzone" for="importFileInput">
             <input type="file" id="importFileInput" accept=".json,.csv" />
             <div style="font-size:28px;">📁</div>
             <div class="dropzone-title">Click to choose a file</div>
             <div class="dropzone-sub">Supports .json and .csv files</div>
           </label>
-
           <div class="import-preview hidden" id="importPreviewBox">
             <span id="importFileLabel" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">file.json</span>
             <span id="importCountLabel" style="flex-shrink:0; margin-left:8px;">0 words</span>
           </div>
-
           <div class="import-row">
             <select id="importModeSelect" aria-label="Import Mode">
               <option value="merge">🔀 Merge (Keep existing)</option>
               <option value="replace">♻️ Replace All</option>
             </select>
-            <button type="button" class="btn btn-warning" id="importConfirmBtn">
-              <span>📥 Import</span>
-            </button>
+            <button type="button" class="btn btn-warning" id="importConfirmBtn"><span>📥 Import</span></button>
           </div>
         </div>
       </div>
-
-      <!-- Format Guide -->
       <div class="bento-card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
           <div>
@@ -2487,69 +717,44 @@
             <button type="button" class="seg-btn" id="guideTabCsv">CSV</button>
           </div>
         </div>
-
         <div class="code-wrap">
           <pre class="code-pre" id="guideCodePre"></pre>
           <button type="button" class="copy-sample-btn" id="copyGuideBtn">📋 Copy</button>
         </div>
       </div>
     </section>
-
   </div>
 
-  <!-- =========================================================
-       MOBILE BOTTOM NAVIGATION DOCK
-  ========================================================== -->
+  <!-- MOBILE NAV -->
   <nav class="mobile-nav" aria-label="Mobile Navigation">
-    <button type="button" class="mobile-nav-btn active" data-tab="flashcards">
-      <span class="mobile-nav-icon">🃏</span>
-      <span>Cards</span>
-    </button>
-    <button type="button" class="mobile-nav-btn" data-tab="quiz">
-      <span class="mobile-nav-icon">✏️</span>
-      <span>Quiz</span>
-    </button>
-    <button type="button" class="mobile-nav-btn" data-tab="match">
-      <span class="mobile-nav-icon">🧩</span>
-      <span>Match</span>
-    </button>
-    <button type="button" class="mobile-nav-btn" data-tab="words">
-      <span class="mobile-nav-icon">📋</span>
-      <span>Words</span>
-    </button>
-    <button type="button" class="mobile-nav-btn" data-tab="io">
-      <span class="mobile-nav-icon">💾</span>
-      <span>Backup</span>
-    </button>
+    <button type="button" class="mobile-nav-btn active" data-tab="flashcards"><span class="mobile-nav-icon">🃏</span><span>Cards</span></button>
+    <button type="button" class="mobile-nav-btn" data-tab="quiz"><span class="mobile-nav-icon">✏️</span><span>Quiz</span></button>
+    <button type="button" class="mobile-nav-btn" data-tab="match"><span class="mobile-nav-icon">🧩</span><span>Match</span></button>
+    <button type="button" class="mobile-nav-btn" data-tab="words"><span class="mobile-nav-icon">📋</span><span>Words</span></button>
+    <button type="button" class="mobile-nav-btn" data-tab="io"><span class="mobile-nav-icon">💾</span><span>Backup</span></button>
   </nav>
 
-  <!-- =========================================================
-       MODAL 1: ADD / EDIT WORD
-  ========================================================== -->
+  <!-- MODAL 1: ADD/EDIT WORD -->
   <div class="modal-backdrop" id="wordModal">
     <div class="modal-card">
       <div class="modal-header">
         <h3 class="modal-title kh" id="wordModalHeading">➕ បន្ថែមពាក្យថ្មី • Add Word</h3>
         <button type="button" class="icon-btn-sm" id="closeWordModalBtn" aria-label="Close">✕</button>
       </div>
-
       <form id="wordForm">
         <input type="hidden" id="editingOriginalWord" value="" />
         <div class="form-group">
           <label class="form-label" for="wordInputEn">English Word <span class="req-star">*</span></label>
           <input type="text" class="input-field" id="wordInputEn" placeholder="e.g. Elephant" required autocomplete="off" />
         </div>
-
         <div class="form-group">
           <label class="form-label kh" for="wordInputKh">អត្ថន័យជាភាសាខ្មែរ • Khmer Meaning <span class="req-star">*</span></label>
           <input type="text" class="input-field kh" id="wordInputKh" placeholder="e.g. ដំរី" required autocomplete="off" />
         </div>
-
         <div class="form-group">
           <label class="form-label" for="wordInputEx">Example Sentence (Optional)</label>
           <textarea class="input-field" id="wordInputEx" rows="2" placeholder="e.g. The elephant is very big." style="resize:vertical;"></textarea>
         </div>
-
         <div class="modal-footer">
           <button type="button" class="btn btn-ghost" id="cancelWordModalBtn">Cancel</button>
           <button type="submit" class="btn btn-primary" id="saveWordSubmitBtn">Save Word</button>
@@ -2558,30 +763,24 @@
     </div>
   </div>
 
-  <!-- =========================================================
-       MODAL 2: CUSTOMIZE DAILY GOAL
-  ========================================================== -->
+  <!-- MODAL 2: GOAL -->
   <div class="modal-backdrop" id="goalModal">
     <div class="modal-card">
       <div class="modal-header">
         <h3 class="modal-title kh">🎯 កំណត់គោលដៅប្រចាំថ្ងៃ</h3>
         <button type="button" class="icon-btn-sm" id="closeGoalModalBtn" aria-label="Close">✕</button>
       </div>
-
       <p class="card-desc kh">ជ្រើសរើសចំនួនពាក្យដែលអ្នកចង់រៀនក្នុងមួយថ្ងៃ (+20 XP ពេលសម្រេចបាន):</p>
-
       <div class="goal-presets">
         <button type="button" class="preset-btn" data-preset="5">5</button>
         <button type="button" class="preset-btn" data-preset="10">10</button>
         <button type="button" class="preset-btn" data-preset="20">20</button>
         <button type="button" class="preset-btn" data-preset="30">30</button>
       </div>
-
       <div class="form-group">
         <label class="form-label" for="goalCustomInput">Custom Target (Words / Day)</label>
         <input type="number" class="input-field" id="goalCustomInput" min="1" max="500" value="10" />
       </div>
-
       <div class="modal-footer">
         <button type="button" class="btn btn-ghost" id="cancelGoalModalBtn">Cancel</button>
         <button type="button" class="btn btn-primary" id="saveGoalBtn">Save Goal</button>
@@ -2589,9 +788,7 @@
     </div>
   </div>
 
-  <!-- =========================================================
-       MODAL 3: CUSTOM CONFIRMATION DIALOG
-  ========================================================== -->
+  <!-- MODAL 3: CONFIRM -->
   <div class="modal-backdrop" id="confirmModal">
     <div class="modal-card" style="max-width:380px;">
       <h3 class="modal-title" id="confirmTitle" style="margin-bottom:8px;">Are you sure?</h3>
@@ -2603,24 +800,16 @@
     </div>
   </div>
 
-  <!-- =========================================================
-       TOAST NOTIFICATION
-  ========================================================== -->
+  <!-- TOAST -->
   <div class="toast-box" id="toastBox" role="status" aria-live="polite">
-    <span id="toastIcon">✨</span>
-    <span id="toastMsg">Message</span>
+    <span id="toastIcon">✨</span><span id="toastMsg">Message</span>
   </div>
 
-  <!-- =========================================================
-       VANILLA JAVASCRIPT (ZERO EXTERNAL DEPENDENCIES)
-  ========================================================== -->
   <script>
     (function () {
       'use strict';
 
-      /* -------------------------------------------------------
-         1. CONSTANTS & DEFAULT DATA
-      ------------------------------------------------------- */
+      /* ---------- CONSTANTS ---------- */
       const DEFAULT_WORDS = [
         { word: 'Apple', meaning: 'ផ្លែប៉ោម', example: 'I eat an apple every day.' },
         { word: 'Beautiful', meaning: 'ស្រស់ស្អាត', example: 'She is a beautiful girl.' },
@@ -2633,113 +822,63 @@
         { word: 'Important', meaning: 'សំខាន់', example: 'This is an important lesson.' },
         { word: 'Journey', meaning: 'ការធ្វើដំណើរ', example: 'Life is a journey.' }
       ];
-
-      const SAMPLE_JSON = `[\n  {\n    "word": "Apple",\n    "meaning": "ផ្លែប៉ោម",\n    "example": "I eat an apple every day."\n  },\n  {\n    "word": "Opportunity",\n    "meaning": "ឱកាស",\n    "example": "Every day brings a new opportunity."\n  }\n]`;
-      const SAMPLE_CSV = `word,meaning,example\nApple,ផ្លែប៉ោម,I eat an apple every day.\nOpportunity,ឱកាស,Every day brings a new opportunity.`;
-
+      const SAMPLE_JSON = `[\n  {\n    "word": "Apple",\n    "meaning": "ផ្លែប៉ោម",\n    "example": "I eat an apple every day."\n  }\n]`;
+      const SAMPLE_CSV = `word,meaning,example\nApple,ផ្លែប៉ោម,I eat an apple every day.`;
       const DAY_MS = 24 * 60 * 60 * 1000;
       const PAGE_SIZE = 25;
       const QUIZ_LENGTH = 12;
 
-      /* -------------------------------------------------------
-         2. APPLICATION STATE (PRESERVING EXISTING STORAGE KEYS)
-      ------------------------------------------------------- */
+      /* ---------- STATE ---------- */
       let words = [];
       let score = 0;
       let learnedWords = new Set();
       let srsMap = {};
       let dailyGoalTarget = 10;
-      let dailyTracker = {
-        streak: 0,
-        lastActiveDate: '',
-        todayDate: '',
-        todayPracticed: []
-      };
+      let dailyTracker = { streak: 0, lastActiveDate: '', todayDate: '', todayPracticed: [] };
 
-      // Flashcards state
-      let fcDeck = [];
-      let fcIndex = 0;
-      let fcFilter = 'all';
-      let fcShuffled = false;
-
-      // Quiz state
-      let quizDir = 'en-kh';
-      let quizList = [];
-      let quizIdx = 0;
-      let quizStreak = 0;
-      let quizBestStreak = 0;
-      let quizCorrect = 0;
-      let quizEarnedXp = 0;
-
-      // Match Game state
-      let matchSet = [];
-      let matchSelLeft = null;
-      let matchSelRight = null;
-      let matchDoneSet = new Set();
-      let matchTimerId = null;
-      let matchStartMs = 0;
-      let matchErrors = 0;
-
-      // My Words list state
-      let listFilter = 'all';
-      let listQuery = '';
-      let listFiltered = [];
-      let listRendered = 0;
-
-      // Import state
-      let stagedImportWords = null;
-      let guideMode = 'json';
+      let fcDeck = [], fcIndex = 0, fcFilter = 'all', fcShuffled = false;
+      let quizDir = 'en-kh', quizList = [], quizIdx = 0, quizStreak = 0, quizBestStreak = 0, quizCorrect = 0, quizEarnedXp = 0;
+      let matchSet = [], matchSelLeft = null, matchSelRight = null, matchDoneSet = new Set(), matchTimerId = null, matchStartMs = 0, matchErrors = 0;
+      let listFilter = 'all', listQuery = '', listFiltered = [], listRendered = 0;
+      let stagedImportWords = null, guideMode = 'json';
 
       const $ = (id) => document.getElementById(id);
 
-      /* -------------------------------------------------------
-         3. DATE HELPERS
-      ------------------------------------------------------- */
+      /* ---------- HELPERS ---------- */
       function getDateStr(offsetDays = 0) {
         const d = new Date(Date.now() + offsetDays * DAY_MS);
-        const y = d.getFullYear();
-        const m = String(d.getMonth() + 1).padStart(2, '0');
-        const day = String(d.getDate()).padStart(2, '0');
-        return `${y}-${m}-${day}`;
+        return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+      }
+      function escapeHtml(str) {
+        const div = document.createElement('div');
+        div.textContent = str == null ? '' : String(str);
+        return div.innerHTML;
       }
 
-      /* -------------------------------------------------------
-         4. THEME MANAGEMENT ('theme')
-      ------------------------------------------------------- */
+      /* ---------- THEME ---------- */
       function applyTheme(theme) {
         document.documentElement.setAttribute('data-theme', theme);
         localStorage.setItem('theme', theme);
         $('themeIcon').textContent = theme === 'dark' ? '☀️' : '🌙';
       }
-
       function initTheme() {
         const saved = localStorage.getItem('theme');
-        if (saved === 'dark' || saved === 'light') {
-          applyTheme(saved);
-        } else {
-          const isDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-          applyTheme(isDark ? 'dark' : 'light');
-        }
+        if (saved === 'dark' || saved === 'light') applyTheme(saved);
+        else applyTheme(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
       }
-
       $('themeToggleBtn').addEventListener('click', () => {
         const cur = document.documentElement.getAttribute('data-theme') || 'light';
         applyTheme(cur === 'dark' ? 'light' : 'dark');
       });
 
-      /* -------------------------------------------------------
-         5. STORAGE PERSISTENCE ('englishWords', 'englishScore', 'englishLearned')
-      ------------------------------------------------------- */
+      /* ---------- STORAGE ---------- */
       function loadState() {
         try {
           const rawWords = localStorage.getItem('englishWords');
           if (rawWords) {
             const parsed = JSON.parse(rawWords);
-            words = Array.isArray(parsed) ? parsed : [...DEFAULT_WORDS];
-          } else {
-            words = [...DEFAULT_WORDS];
-            saveWords();
-          }
+            words = Array.isArray(parsed) && parsed.length ? parsed : [...DEFAULT_WORDS];
+          } else { words = [...DEFAULT_WORDS]; saveWords(); }
 
           const rawScore = localStorage.getItem('englishScore');
           score = rawScore ? (parseInt(rawScore, 10) || 0) : 0;
@@ -2753,23 +892,20 @@
           const rawGoal = localStorage.getItem('englishDailyGoal');
           dailyGoalTarget = rawGoal ? Math.max(1, parseInt(rawGoal, 10) || 10) : 10;
 
-          const today = getDateStr(0);
-          const yesterday = getDateStr(-1);
+          const today = getDateStr(0), yesterday = getDateStr(-1);
           const rawDaily = localStorage.getItem('englishDailyTracker');
           if (rawDaily) {
-            const parsedDaily = JSON.parse(rawDaily);
+            const pd = JSON.parse(rawDaily);
             dailyTracker = {
-              streak: parsedDaily.streak || 0,
-              lastActiveDate: parsedDaily.lastActiveDate || '',
-              todayDate: parsedDaily.todayDate || today,
-              todayPracticed: Array.isArray(parsedDaily.todayPracticed) ? parsedDaily.todayPracticed : []
+              streak: pd.streak || 0,
+              lastActiveDate: pd.lastActiveDate || '',
+              todayDate: pd.todayDate || today,
+              todayPracticed: Array.isArray(pd.todayPracticed) ? pd.todayPracticed : []
             };
             if (dailyTracker.todayDate !== today) {
               dailyTracker.todayDate = today;
               dailyTracker.todayPracticed = [];
-              if (dailyTracker.lastActiveDate !== yesterday && dailyTracker.lastActiveDate !== today) {
-                dailyTracker.streak = 0;
-              }
+              if (dailyTracker.lastActiveDate !== yesterday && dailyTracker.lastActiveDate !== today) dailyTracker.streak = 0;
               saveDailyTracker();
             }
           } else {
@@ -2782,58 +918,26 @@
         }
         updateAllCounters();
       }
-
-      function saveWords() {
-        localStorage.setItem('englishWords', JSON.stringify(words));
-        updateAllCounters();
-      }
-
-      function saveScore() {
-        localStorage.setItem('englishScore', String(score));
-        updateAllCounters();
-      }
-
-      function saveLearned() {
-        localStorage.setItem('englishLearned', JSON.stringify([...learnedWords]));
-        updateAllCounters();
-      }
-
-      function saveSrs() {
-        localStorage.setItem('englishSRS', JSON.stringify(srsMap));
-        updateAllCounters();
-      }
-
-      function saveDailyTracker() {
-        localStorage.setItem('englishDailyTracker', JSON.stringify(dailyTracker));
-        updateDailyGoalBanner();
-      }
+      function saveWords() { localStorage.setItem('englishWords', JSON.stringify(words)); updateAllCounters(); }
+      function saveScore() { localStorage.setItem('englishScore', String(score)); updateAllCounters(); }
+      function saveLearned() { localStorage.setItem('englishLearned', JSON.stringify([...learnedWords])); updateAllCounters(); }
+      function saveSrs() { localStorage.setItem('englishSRS', JSON.stringify(srsMap)); updateAllCounters(); }
+      function saveDailyTracker() { localStorage.setItem('englishDailyTracker', JSON.stringify(dailyTracker)); updateDailyGoalBanner(); }
 
       function logWordPracticedToday(wordStr) {
         if (!wordStr) return;
-        const today = getDateStr(0);
-        const yesterday = getDateStr(-1);
-
-        if (dailyTracker.todayDate !== today) {
-          dailyTracker.todayDate = today;
-          dailyTracker.todayPracticed = [];
-        }
-
+        const today = getDateStr(0), yesterday = getDateStr(-1);
+        if (dailyTracker.todayDate !== today) { dailyTracker.todayDate = today; dailyTracker.todayPracticed = []; }
         if (dailyTracker.lastActiveDate !== today) {
           dailyTracker.streak = dailyTracker.lastActiveDate === yesterday ? dailyTracker.streak + 1 : 1;
           dailyTracker.lastActiveDate = today;
         }
-
         const before = dailyTracker.todayPracticed.length;
-        if (!dailyTracker.todayPracticed.includes(wordStr)) {
-          dailyTracker.todayPracticed.push(wordStr);
-        }
+        if (!dailyTracker.todayPracticed.includes(wordStr)) dailyTracker.todayPracticed.push(wordStr);
         const after = dailyTracker.todayPracticed.length;
-
         saveDailyTracker();
-
         if (before < dailyGoalTarget && after >= dailyGoalTarget) {
-          score += 20;
-          saveScore();
+          score += 20; saveScore();
           showToast(`🎉 Daily Goal Complete! (${after}/${dailyGoalTarget}) +20 XP Bonus!`, 'success');
         }
       }
@@ -2847,14 +951,12 @@
       function updateDailyGoalBanner() {
         const done = dailyTracker.todayPracticed.length;
         const pct = Math.min(100, Math.round((done / dailyGoalTarget) * 100));
-        const circumference = 113.1; // 2 * Math.PI * 18
+        const circumference = 113.1;
         const offset = circumference - (pct / 100) * circumference;
-
         $('headerStreak').textContent = dailyTracker.streak;
         $('goalTodayCount').textContent = done;
         $('goalTargetNum').textContent = dailyGoalTarget;
         $('goalBarFill').style.width = `${pct}%`;
-
         const ring = $('goalRingCircle');
         ring.style.strokeDashoffset = offset;
         if (done >= dailyGoalTarget) {
@@ -2871,15 +973,8 @@
       function updateAllCounters() {
         const validWords = new Set(words.map(w => w.word));
         let pruned = false;
-        for (const w of learnedWords) {
-          if (!validWords.has(w)) {
-            learnedWords.delete(w);
-            pruned = true;
-          }
-        }
-        if (pruned) {
-          localStorage.setItem('englishLearned', JSON.stringify([...learnedWords]));
-        }
+        for (const w of learnedWords) if (!validWords.has(w)) { learnedWords.delete(w); pruned = true; }
+        if (pruned) localStorage.setItem('englishLearned', JSON.stringify([...learnedWords]));
 
         const total = words.length;
         const learned = learnedWords.size;
@@ -2890,55 +985,32 @@
         $('headerLearned').textContent = learned;
         $('headerTotal').textContent = total;
         $('headerDueCount').textContent = dueCount;
-
         $('navWordsBadge').textContent = total;
         $('wordsCountPill').textContent = total;
         $('fcCountAll').textContent = total;
         $('fcCountDue').textContent = dueCount;
         $('fcCountNew').textContent = unlearned;
         $('fcCountLearned').textContent = learned;
-
         const navDue = $('navDueBadge');
-        if (dueCount > 0) {
-          navDue.textContent = dueCount;
-          navDue.classList.remove('hidden');
-        } else {
-          navDue.classList.add('hidden');
-        }
-
+        if (dueCount > 0) { navDue.textContent = dueCount; navDue.classList.remove('hidden'); }
+        else navDue.classList.add('hidden');
         $('ioTotalWords').textContent = total;
         $('ioLearnedWords').textContent = learned;
         $('ioTotalXp').textContent = score;
-
         updateDailyGoalBanner();
       }
 
-      /* -------------------------------------------------------
-         6. TOAST & CUSTOM CONFIRMATION MODAL
-      ------------------------------------------------------- */
+      /* ---------- TOAST & CONFIRM ---------- */
       function showToast(msg, type = 'default') {
-        const box = $('toastBox');
-        const icon = $('toastIcon');
-        const text = $('toastMsg');
-
+        const box = $('toastBox'), icon = $('toastIcon'), text = $('toastMsg');
         box.className = 'toast-box';
-        if (type === 'success') {
-          box.classList.add('success');
-          icon.textContent = '✅';
-        } else if (type === 'error') {
-          box.classList.add('error');
-          icon.textContent = '⚠️';
-        } else {
-          icon.textContent = '✨';
-        }
-
+        if (type === 'success') { box.classList.add('success'); icon.textContent = '✅'; }
+        else if (type === 'error') { box.classList.add('error'); icon.textContent = '⚠️'; }
+        else icon.textContent = '✨';
         text.textContent = msg;
         requestAnimationFrame(() => box.classList.add('visible'));
-
         clearTimeout(box._timer);
-        box._timer = setTimeout(() => {
-          box.classList.remove('visible');
-        }, 2800);
+        box._timer = setTimeout(() => box.classList.remove('visible'), 2800);
       }
 
       function confirmDialog(title, message, okLabel = 'Confirm') {
@@ -2946,156 +1018,86 @@
           const modal = $('confirmModal');
           $('confirmTitle').textContent = title;
           $('confirmMessage').textContent = message;
-          const okBtn = $('confirmAcceptBtn');
-          const cancelBtn = $('confirmCancelBtn');
+          const okBtn = $('confirmAcceptBtn'), cancelBtn = $('confirmCancelBtn');
           okBtn.textContent = okLabel;
-
           modal.classList.add('open');
-
-          const finish = (answer) => {
+          const finish = (a) => {
             modal.classList.remove('open');
             okBtn.removeEventListener('click', onOk);
             cancelBtn.removeEventListener('click', onCancel);
-            resolve(answer);
+            resolve(a);
           };
-
           const onOk = () => finish(true);
           const onCancel = () => finish(false);
-
           okBtn.addEventListener('click', onOk);
           cancelBtn.addEventListener('click', onCancel);
         });
       }
 
-      /* -------------------------------------------------------
-         7. TEXT-TO-SPEECH (WEB SPEECH API)
-      ------------------------------------------------------- */
+      /* ---------- TTS ---------- */
       function speakText(text, rate = 1.0) {
         if (!text) return;
-        if (!('speechSynthesis' in window)) {
-          showToast('Audio pronunciation is not supported in this browser', 'error');
-          return;
-        }
+        if (!('speechSynthesis' in window)) { showToast('Audio not supported', 'error'); return; }
         window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = 'en-US';
-        utter.rate = rate;
-        window.speechSynthesis.speak(utter);
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-US'; u.rate = rate;
+        window.speechSynthesis.speak(u);
       }
 
-      /* -------------------------------------------------------
-         8. TAB NAVIGATION
-      ------------------------------------------------------- */
+      /* ---------- TABS ---------- */
       function switchTab(tabId) {
-        if (tabId !== 'match' && matchTimerId) {
-          clearInterval(matchTimerId);
-          matchTimerId = null;
-        }
-
-        document.querySelectorAll('.nav-btn, .mobile-nav-btn').forEach(btn => {
-          btn.classList.toggle('active', btn.dataset.tab === tabId);
-        });
-
-        document.querySelectorAll('.tab-panel').forEach(panel => {
-          panel.classList.toggle('active', panel.id === `panel-${tabId}`);
-        });
-
+        if (tabId !== 'match' && matchTimerId) { clearInterval(matchTimerId); matchTimerId = null; }
+        document.querySelectorAll('.nav-btn, .mobile-nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `panel-${tabId}`));
         if (tabId === 'flashcards') buildFlashcardDeck();
         if (tabId === 'quiz') startQuizSession();
         if (tabId === 'match') startMatchRound();
         if (tabId === 'words') refreshWordList(true);
         if (tabId === 'io') updateAllCounters();
       }
+      document.querySelectorAll('.nav-btn, .mobile-nav-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+      $('quickDueBtn').addEventListener('click', () => { fcFilter = 'due'; fcIndex = 0; switchTab('flashcards'); });
 
-      document.querySelectorAll('.nav-btn, .mobile-nav-btn').forEach(btn => {
-        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
-      });
-
-      $('quickDueBtn').addEventListener('click', () => {
-        fcFilter = 'due';
-        fcIndex = 0;
-        switchTab('flashcards');
-      });
-
-      /* -------------------------------------------------------
-         9. FLASHCARDS + SRS ENGINE
-      ------------------------------------------------------- */
+      /* ---------- FLASHCARDS ---------- */
       function calcSrsSchedule(wordStr, rating) {
-        const prev = srsMap[wordStr] || { interval: 0, ease: 2.5, level: 'new' };
-        let interval = prev.interval;
-        let ease = prev.ease;
-        let level = prev.level;
-        let nextReview = Date.now();
-        let label = '';
-
+        const prev = srsMap[wordStr] || { interval: 0, ease: 2.5 };
+        let interval = prev.interval, ease = prev.ease;
+        let nextReview = Date.now(), label = '', level = 'new';
         if (rating === 'hard') {
-          interval = 0;
-          ease = Math.max(1.3, ease - 0.2);
-          level = 'hard';
-          nextReview = Date.now() + 10 * 60 * 1000;
-          label = '10 mins';
+          interval = 0; ease = Math.max(1.3, ease - 0.2); level = 'hard';
+          nextReview = Date.now() + 10 * 60 * 1000; label = '10 mins';
         } else if (rating === 'good') {
-          interval = interval === 0 ? 1 : Math.round(interval * ease);
-          level = 'good';
+          interval = interval === 0 ? 1 : Math.round(interval * ease); level = 'good';
           nextReview = Date.now() + interval * DAY_MS;
           label = `${interval} day${interval > 1 ? 's' : ''}`;
         } else if (rating === 'easy') {
           interval = interval === 0 ? 4 : Math.round(interval * ease * 1.3);
-          ease = Math.min(3.0, ease + 0.15);
-          level = 'easy';
-          nextReview = Date.now() + interval * DAY_MS;
-          label = `${interval} days`;
+          ease = Math.min(3.0, ease + 0.15); level = 'easy';
+          nextReview = Date.now() + interval * DAY_MS; label = `${interval} days`;
         }
-
         return { interval, ease, nextReview, level, label };
       }
 
       function buildFlashcardDeck() {
-        document.querySelectorAll('[data-fc-filter]').forEach(chip => {
-          chip.classList.toggle('active', chip.dataset.fcFilter === fcFilter);
-        });
+        document.querySelectorAll('[data-fc-filter]').forEach(c => c.classList.toggle('active', c.dataset.fcFilter === fcFilter));
         $('fcShuffleBtn').classList.toggle('shuffle-active', fcShuffled);
-
         let list = words;
-        if (fcFilter === 'due') {
-          list = words.filter(w => isDueForReview(w));
-          list.sort((a, b) => (srsMap[a.word]?.nextReview || 0) - (srsMap[b.word]?.nextReview || 0));
-        } else if (fcFilter === 'new') {
-          list = words.filter(w => !learnedWords.has(w.word));
-        } else if (fcFilter === 'learned') {
-          list = words.filter(w => learnedWords.has(w.word));
-        }
-
+        if (fcFilter === 'due') { list = words.filter(w => isDueForReview(w)); list.sort((a,b) => (srsMap[a.word]?.nextReview || 0) - (srsMap[b.word]?.nextReview || 0)); }
+        else if (fcFilter === 'new') list = words.filter(w => !learnedWords.has(w.word));
+        else if (fcFilter === 'learned') list = words.filter(w => learnedWords.has(w.word));
         fcDeck = [...list];
-        if (fcShuffled) {
-          for (let i = fcDeck.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [fcDeck[i], fcDeck[j]] = [fcDeck[j], fcDeck[i]];
-          }
-        }
-
+        if (fcShuffled) for (let i = fcDeck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [fcDeck[i], fcDeck[j]] = [fcDeck[j], fcDeck[i]]; }
         if (fcIndex >= fcDeck.length) fcIndex = 0;
-
-        const labels = {
-          all: 'ពាក្យទាំងអស់ • All Words',
-          due: 'ដល់ពេលរំលឹក • Due for Review',
-          new: 'ពាក្យថ្មី • New Words',
-          learned: 'ពាក្យចេះហើយ • Learned Words'
-        };
+        const labels = { all: 'ពាក្យទាំងអស់ • All Words', due: 'ដល់ពេលរំលឹក • Due for Review', new: 'ពាក្យថ្មី • New Words', learned: 'ពាក្យចេះហើយ • Learned Words' };
         $('fcModeLabel').textContent = labels[fcFilter];
-
         renderFlashcard();
       }
 
       function renderFlashcard() {
-        const cardBox = $('flashcardBox');
-        cardBox.classList.remove('flipped');
-
+        $('flashcardBox').classList.remove('flipped');
         const total = fcDeck.length;
         $('fcTotalIdx').textContent = total;
-
         const srsBtns = [$('srsHardBtn'), $('srsGoodBtn'), $('srsEasyBtn')];
-
         if (total === 0) {
           $('fcCurrentIdx').textContent = '0';
           $('fcProgressFill').style.width = '0%';
@@ -3106,18 +1108,12 @@
           srsBtns.forEach(b => (b.disabled = true));
           return;
         }
-
         srsBtns.forEach(b => (b.disabled = false));
-        const item = fcDeck[fcIndex];
-        const srs = srsMap[item.word];
-        const isLearned = learnedWords.has(item.word);
-
+        const item = fcDeck[fcIndex], srs = srsMap[item.word], isLearned = learnedWords.has(item.word);
         $('fcCurrentIdx').textContent = fcIndex + 1;
         $('fcProgressFill').style.width = `${((fcIndex + 1) / total) * 100}%`;
-
         $('fcWordDisplay').textContent = item.word;
         $('fcMeaningDisplay').textContent = item.meaning;
-
         if (item.example && item.example.trim()) {
           $('fcExamplePill').classList.remove('hidden');
           $('fcExampleDisplay').textContent = `"${item.example}"`;
@@ -3126,15 +1122,9 @@
           $('fcExamplePill').classList.add('hidden');
           $('fcSpeakExampleBtn').classList.add('hidden');
         }
-
-        if (srs?.level === 'hard') {
-          $('fcStatusTag').innerHTML = `<span class="status-dot" style="background:var(--danger);"></span><span class="kh">ពិបាក • Hard</span>`;
-        } else if (isLearned || srs?.level === 'easy') {
-          $('fcStatusTag').innerHTML = `<span class="status-dot" style="background:var(--success);"></span><span class="kh">ចេះហើយ • Learned</span>`;
-        } else {
-          $('fcStatusTag').innerHTML = `<span class="status-dot"></span><span class="kh">កំពុងរៀន • Learning</span>`;
-        }
-
+        if (srs?.level === 'hard') $('fcStatusTag').innerHTML = `<span class="status-dot" style="background:var(--danger);"></span><span class="kh">ពិបាក • Hard</span>`;
+        else if (isLearned || srs?.level === 'easy') $('fcStatusTag').innerHTML = `<span class="status-dot" style="background:var(--success);"></span><span class="kh">ចេះហើយ • Learned</span>`;
+        else $('fcStatusTag').innerHTML = `<span class="status-dot"></span><span class="kh">កំពុងរៀន • Learning</span>`;
         $('srsHardSub').textContent = calcSrsSchedule(item.word, 'hard').label;
         $('srsGoodSub').textContent = calcSrsSchedule(item.word, 'good').label;
         $('srsEasySub').textContent = calcSrsSchedule(item.word, 'easy').label;
@@ -3144,178 +1134,71 @@
         if (!fcDeck.length) return;
         const item = fcDeck[fcIndex];
         const sched = calcSrsSchedule(item.word, rating);
-
-        srsMap[item.word] = {
-          interval: sched.interval,
-          ease: sched.ease,
-          nextReview: sched.nextReview,
-          level: sched.level
-        };
-
-        if (rating === 'easy' || (rating === 'good' && sched.interval >= 3)) {
-          learnedWords.add(item.word);
-        } else if (rating === 'hard') {
-          learnedWords.delete(item.word);
-        }
-
-        saveSrs();
-        saveLearned();
-        logWordPracticedToday(item.word);
-
-        const toastMap = {
-          hard: `Marked Hard — review again in ${sched.label}`,
-          good: `Good! Next review in ${sched.label} 👍`,
-          easy: `Mastered! Next review in ${sched.label} 🌟`
-        };
+        srsMap[item.word] = { interval: sched.interval, ease: sched.ease, nextReview: sched.nextReview, level: sched.level };
+        if (rating === 'easy' || (rating === 'good' && sched.interval >= 3)) learnedWords.add(item.word);
+        else if (rating === 'hard') learnedWords.delete(item.word);
+        saveSrs(); saveLearned(); logWordPracticedToday(item.word);
+        const toastMap = { hard: `Marked Hard — review in ${sched.label}`, good: `Good! Next in ${sched.label} 👍`, easy: `Mastered! Next in ${sched.label} 🌟` };
         showToast(toastMap[rating], rating === 'hard' ? 'default' : 'success');
-
-        if (fcFilter === 'due') {
-          buildFlashcardDeck();
-        } else if (fcIndex < fcDeck.length - 1) {
-          fcIndex++;
-          renderFlashcard();
-        } else {
-          fcIndex = 0;
-          renderFlashcard();
-        }
+        if (fcFilter === 'due') buildFlashcardDeck();
+        else if (fcIndex < fcDeck.length - 1) { fcIndex++; renderFlashcard(); }
+        else { fcIndex = 0; renderFlashcard(); }
       }
 
-      // Flashcard Flip Click
       $('flashcardBox').addEventListener('click', (e) => {
         if (e.target.closest('button')) return;
-        if (fcDeck.length > 0) {
-          $('flashcardBox').classList.toggle('flipped');
-        }
+        if (fcDeck.length > 0) $('flashcardBox').classList.toggle('flipped');
       });
-
-      // Flashcard Audio Buttons
-      $('fcSpeakFrontNormal').addEventListener('click', (e) => {
-        e.stopPropagation();
-        if (fcDeck[fcIndex]) speakText(fcDeck[fcIndex].word, 1.0);
-      });
-
-      $('fcSpeakFrontSlow').addEventListener('click', (e) => {
-        e.stopPropagation();
-        if (fcDeck[fcIndex]) speakText(fcDeck[fcIndex].word, 0.6);
-      });
-
-      $('fcSpeakBackNormal').addEventListener('click', (e) => {
-        e.stopPropagation();
-        if (fcDeck[fcIndex]) speakText(fcDeck[fcIndex].word, 1.0);
-      });
-
-      $('fcSpeakBackSlow').addEventListener('click', (e) => {
-        e.stopPropagation();
-        if (fcDeck[fcIndex]) speakText(fcDeck[fcIndex].word, 0.6);
-      });
-
-      $('fcSpeakExampleBtn').addEventListener('click', (e) => {
-        e.stopPropagation();
-        if (fcDeck[fcIndex]?.example) speakText(fcDeck[fcIndex].example, 0.95);
-      });
+      $('fcSpeakFrontNormal').addEventListener('click', (e) => { e.stopPropagation(); if (fcDeck[fcIndex]) speakText(fcDeck[fcIndex].word, 1.0); });
+      $('fcSpeakFrontSlow').addEventListener('click', (e) => { e.stopPropagation(); if (fcDeck[fcIndex]) speakText(fcDeck[fcIndex].word, 0.6); });
+      $('fcSpeakBackNormal').addEventListener('click', (e) => { e.stopPropagation(); if (fcDeck[fcIndex]) speakText(fcDeck[fcIndex].word, 1.0); });
+      $('fcSpeakBackSlow').addEventListener('click', (e) => { e.stopPropagation(); if (fcDeck[fcIndex]) speakText(fcDeck[fcIndex].word, 0.6); });
+      $('fcSpeakExampleBtn').addEventListener('click', (e) => { e.stopPropagation(); if (fcDeck[fcIndex]?.example) speakText(fcDeck[fcIndex].example, 0.95); });
 
       $('srsHardBtn').addEventListener('click', () => handleSrsRating('hard'));
       $('srsGoodBtn').addEventListener('click', () => handleSrsRating('good'));
       $('srsEasyBtn').addEventListener('click', () => handleSrsRating('easy'));
 
-      $('fcPrevBtn').addEventListener('click', () => {
-        if (!fcDeck.length) return;
-        fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length;
-        renderFlashcard();
-      });
-
+      $('fcPrevBtn').addEventListener('click', () => { if (!fcDeck.length) return; fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length; renderFlashcard(); });
       $('fcNextBtn').addEventListener('click', () => {
         if (!fcDeck.length) return;
-        if (fcIndex < fcDeck.length - 1) {
-          fcIndex++;
-          renderFlashcard();
-        } else {
-          fcIndex = 0;
-          renderFlashcard();
-          showToast('Restarted deck from card 1', 'default');
-        }
+        if (fcIndex < fcDeck.length - 1) { fcIndex++; renderFlashcard(); }
+        else { fcIndex = 0; renderFlashcard(); showToast('Restarted deck from card 1', 'default'); }
       });
+      document.querySelectorAll('[data-fc-filter]').forEach(c => c.addEventListener('click', () => { fcFilter = c.dataset.fcFilter; fcIndex = 0; buildFlashcardDeck(); }));
+      $('fcShuffleBtn').addEventListener('click', () => { fcShuffled = !fcShuffled; fcIndex = 0; buildFlashcardDeck(); showToast(fcShuffled ? 'Deck shuffled 🔀' : 'Original order restored', 'default'); });
 
-      document.querySelectorAll('[data-fc-filter]').forEach(chip => {
-        chip.addEventListener('click', () => {
-          fcFilter = chip.dataset.fcFilter;
-          fcIndex = 0;
-          buildFlashcardDeck();
-        });
-      });
-
-      $('fcShuffleBtn').addEventListener('click', () => {
-        fcShuffled = !fcShuffled;
-        fcIndex = 0;
-        buildFlashcardDeck();
-        showToast(fcShuffled ? 'Deck shuffled 🔀' : 'Original order restored', 'default');
-      });
-
-      /* -------------------------------------------------------
-         10. QUIZ MODE ENGINE
-      ------------------------------------------------------- */
+      /* ---------- QUIZ ---------- */
       function startQuizSession() {
         $('quizDirEnKh').classList.toggle('active', quizDir === 'en-kh');
         $('quizDirKhEn').classList.toggle('active', quizDir === 'kh-en');
-
         $('quizActiveCard').classList.remove('hidden');
         $('quizSummaryCard').classList.add('hidden');
-
-        quizIdx = 0;
-        quizStreak = 0;
-        quizBestStreak = 0;
-        quizCorrect = 0;
-        quizEarnedXp = 0;
-        quizList = [];
-
-        if (words.length < 4) {
-          renderQuizQuestion();
-          return;
-        }
-
+        quizIdx = 0; quizStreak = 0; quizBestStreak = 0; quizCorrect = 0; quizEarnedXp = 0; quizList = [];
+        if (words.length < 4) { renderQuizQuestion(); return; }
         const chosen = [...words].sort(() => Math.random() - 0.5).slice(0, QUIZ_LENGTH);
         chosen.forEach(target => {
-          const distractors = words
-            .filter(w => w.word !== target.word)
-            .sort(() => Math.random() - 0.5)
-            .slice(0, 3);
-
+          const distractors = words.filter(w => w.word !== target.word).sort(() => Math.random() - 0.5).slice(0, 3);
           const isEnKh = quizDir === 'en-kh';
           const prompt = isEnKh ? target.word : target.meaning;
           const answer = isEnKh ? target.meaning : target.word;
-          const opts = [answer, ...distractors.map(d => (isEnKh ? d.meaning : d.word))].sort(() => Math.random() - 0.5);
-
-          quizList.push({
-            wordObj: target,
-            prompt,
-            options: opts,
-            correctIdx: opts.indexOf(answer),
-            isEnKh
-          });
+          const opts = [answer, ...distractors.map(d => isEnKh ? d.meaning : d.word)].sort(() => Math.random() - 0.5);
+          quizList.push({ wordObj: target, prompt, options: opts, correctIdx: opts.indexOf(answer), isEnKh });
         });
-
         renderQuizQuestion();
       }
 
       function renderQuizQuestion() {
-        const optContainer = $('quizOptionsList');
-        const feedback = $('quizFeedbackBox');
-        const nextBtn = $('quizNextBtn');
-
-        optContainer.innerHTML = '';
-        feedback.classList.add('hidden');
-        nextBtn.classList.add('hidden');
-
+        const optContainer = $('quizOptionsList'), feedback = $('quizFeedbackBox'), nextBtn = $('quizNextBtn');
+        optContainer.innerHTML = ''; feedback.classList.add('hidden'); nextBtn.classList.add('hidden');
         if (words.length < 4) {
-          $('quizQNum').textContent = '0';
-          $('quizQTotal').textContent = '0';
+          $('quizQNum').textContent = '0'; $('quizQTotal').textContent = '0';
           $('quizProgressFill').style.width = '0%';
           $('quizPromptLbl').textContent = 'Not enough words';
           $('quizQuestionText').textContent = 'Please add at least 4 words to play Quiz.';
           $('quizSpeakBtn').classList.add('hidden');
           return;
         }
-
         if (quizIdx >= quizList.length) {
           $('quizActiveCard').classList.add('hidden');
           $('quizSummaryCard').classList.remove('hidden');
@@ -3325,21 +1208,436 @@
           $('sumBestStreak').textContent = quizBestStreak;
           return;
         }
-
         const q = quizList[quizIdx];
         $('quizQNum').textContent = quizIdx + 1;
         $('quizQTotal').textContent = quizList.length;
         $('quizStreakNum').textContent = quizStreak;
         $('quizProgressFill').style.width = `${(quizIdx / quizList.length) * 100}%`;
-
-        $('quizPromptLbl').textContent = q.isEnKh
-          ? 'ជ្រើសរើសអត្ថន័យជាភាសាខ្មែរ • Select Khmer Meaning'
-          : 'ជ្រើសរើសពាក្យអង់គ្លេស • Select English Word';
+        $('quizPromptLbl').textContent = q.isEnKh ? 'ជ្រើសរើសអត្ថន័យជាភាសាខ្មែរ • Select Khmer Meaning' : 'ជ្រើសរើសពាក្យអង់គ្លេស • Select English Word';
         $('quizQuestionText').textContent = q.prompt;
         $('quizSpeakBtn').classList.toggle('hidden', !q.isEnKh);
-
         q.options.forEach((optText, idx) => {
           const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'quiz-opt-btn kh';
-          btn.innerHTML = `<span
+          btn.type = 'button'; btn.className = 'quiz-opt-btn kh';
+          btn.innerHTML = `<span class="opt-num">${idx + 1}</span><span>${escapeHtml(optText)}</span>`;
+          btn.addEventListener('click', () => evaluateQuizChoice(idx));
+          optContainer.appendChild(btn);
+        });
+      }
+
+      function evaluateQuizChoice(chosenIdx) {
+        const q = quizList[quizIdx]; if (!q) return;
+        const allBtns = Array.from(document.querySelectorAll('.quiz-opt-btn'));
+        if (allBtns[0]?.disabled) return;
+        allBtns.forEach(b => (b.disabled = true));
+        const isRight = chosenIdx === q.correctIdx;
+        const feedback = $('quizFeedbackBox');
+        feedback.className = 'quiz-feedback ' + (isRight ? 'correct' : 'wrong');
+        allBtns.forEach((btn, i) => {
+          if (i === q.correctIdx) btn.classList.add('correct');
+          else if (i === chosenIdx && !isRight) btn.classList.add('wrong');
+          else btn.classList.add('dimmed');
+        });
+        if (isRight) {
+          quizStreak++; if (quizStreak > quizBestStreak) quizBestStreak = quizStreak;
+          quizCorrect++; score += 10; quizEarnedXp += 10;
+          saveScore(); logWordPracticedToday(q.wordObj.word);
+          $('quizFeedbackIcon').textContent = '🎉';
+          $('quizFeedbackTitle').textContent = 'ត្រឹមត្រូវ! Correct (+10 XP)';
+        } else {
+          quizStreak = 0;
+          $('quizFeedbackIcon').textContent = '💡';
+          $('quizFeedbackTitle').textContent = `ចម្លើយត្រឹមត្រូវគឺ: ${q.options[q.correctIdx]}`;
+        }
+        $('quizStreakNum').textContent = quizStreak;
+        $('quizProgressFill').style.width = `${((quizIdx + 1) / quizList.length) * 100}%`;
+        if (q.wordObj.example) { $('quizFeedbackEx').textContent = `Example: "${q.wordObj.example}"`; $('quizFeedbackEx').classList.remove('hidden'); }
+        else $('quizFeedbackEx').classList.add('hidden');
+        $('quizNextBtn').classList.remove('hidden');
+      }
+      $('quizSpeakBtn').addEventListener('click', () => { if (quizList[quizIdx]) speakText(quizList[quizIdx].wordObj.word, 1.0); });
+      $('quizNextBtn').addEventListener('click', () => { quizIdx++; renderQuizQuestion(); });
+      $('quizReplayBtn').addEventListener('click', startQuizSession);
+      $('quizDirEnKh').addEventListener('click', () => { quizDir = 'en-kh'; startQuizSession(); });
+      $('quizDirKhEn').addEventListener('click', () => { quizDir = 'kh-en'; startQuizSession(); });
+
+      /* ---------- MATCH ---------- */
+      function startMatchRound() {
+        if (matchTimerId) { clearInterval(matchTimerId); matchTimerId = null; }
+        $('matchBoardCard').classList.remove('hidden');
+        $('matchCompleteCard').classList.add('hidden');
+        matchSelLeft = null; matchSelRight = null; matchDoneSet = new Set(); matchErrors = 0;
+        const leftList = $('matchLeftList'), rightList = $('matchRightList');
+        leftList.innerHTML = ''; rightList.innerHTML = '';
+        if (words.length < 3) {
+          leftList.innerHTML = `<p style="font-size:12px; color:var(--text-muted); text-align:center; padding:16px;">Add at least 3 words to play Match!</p>`;
+          $('matchPairsChip').textContent = '✓ 0/0'; $('matchTimerChip').textContent = '⏱️ 0.0s';
+          return;
+        }
+        const count = Math.min(5, words.length);
+        matchSet = [...words].sort(() => Math.random() - 0.5).slice(0, count);
+        const leftShuffled = [...matchSet].sort(() => Math.random() - 0.5);
+        const rightShuffled = [...matchSet].sort(() => Math.random() - 0.5);
+        $('matchPairsChip').textContent = `✓ 0/${count}`;
+        $('matchTimerChip').textContent = '⏱️ 0.0s';
+        leftShuffled.forEach(item => {
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'match-tile'; b.dataset.side = 'left'; b.dataset.key = item.word; b.textContent = item.word;
+          b.addEventListener('click', () => onMatchTileClick('left', item.word, b));
+          leftList.appendChild(b);
+        });
+        rightShuffled.forEach(item => {
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'match-tile kh'; b.dataset.side = 'right'; b.dataset.key = item.word; b.textContent = item.meaning;
+          b.addEventListener('click', () => onMatchTileClick('right', item.word, b));
+          rightList.appendChild(b);
+        });
+        matchStartMs = performance.now();
+        matchTimerId = setInterval(() => {
+          const sec = ((performance.now() - matchStartMs) / 1000).toFixed(1);
+          $('matchTimerChip').textContent = `⏱️ ${sec}s`;
+        }, 100);
+      }
+
+      function onMatchTileClick(side, wordKey, btnEl) {
+        if (matchDoneSet.has(wordKey)) return;
+        if (side === 'left') {
+          speakText(wordKey, 1.0);
+          document.querySelectorAll('.match-tile[data-side="left"]').forEach(b => b.classList.remove('selected'));
+          matchSelLeft = { key: wordKey, el: btnEl };
+          btnEl.classList.add('selected');
+        } else {
+          document.querySelectorAll('.match-tile[data-side="right"]').forEach(b => b.classList.remove('selected'));
+          matchSelRight = { key: wordKey, el: btnEl };
+          btnEl.classList.add('selected');
+        }
+        if (matchSelLeft && matchSelRight) {
+          const L = matchSelLeft, R = matchSelRight;
+          matchSelLeft = null; matchSelRight = null;
+          if (L.key === R.key) {
+            matchDoneSet.add(L.key);
+            logWordPracticedToday(L.key);
+            [L.el, R.el].forEach(el => { el.classList.remove('selected'); el.classList.add('matched'); el.disabled = true; });
+            $('matchPairsChip').textContent = `✓ ${matchDoneSet.size}/${matchSet.length}`;
+            if (matchDoneSet.size === matchSet.length) {
+              clearInterval(matchTimerId); matchTimerId = null;
+              const elapsed = ((performance.now() - matchStartMs) / 1000).toFixed(1);
+              const xp = Math.max(10, 25 - matchErrors * 3);
+              score += xp; saveScore();
+              setTimeout(() => {
+                $('matchBoardCard').classList.add('hidden');
+                $('matchCompleteCard').classList.remove('hidden');
+                $('matchFinalTime').textContent = `${elapsed}s`;
+                $('matchFinalXp').textContent = `+${xp}`;
+              }, 350);
+            }
+          } else {
+            matchErrors++;
+            [L.el, R.el].forEach(el => {
+              el.classList.remove('selected');
+              el.classList.add('wrong-flash');
+              setTimeout(() => el.classList.remove('wrong-flash'), 400);
+            });
+          }
+        }
+      }
+      $('matchNewRoundBtn').addEventListener('click', startMatchRound);
+      $('matchNextRoundBtn').addEventListener('click', startMatchRound);
+
+      /* ---------- MY WORDS ---------- */
+      function refreshWordList(reset = true) {
+        document.querySelectorAll('[data-list-filter]').forEach(b => b.classList.toggle('active', b.dataset.listFilter === listFilter));
+        const q = listQuery.toLowerCase().trim();
+        listFiltered = words.filter(item => {
+          const isLearned = learnedWords.has(item.word);
+          const isDue = isDueForReview(item);
+          if (listFilter === 'due' && !isDue) return false;
+          if (listFilter === 'new' && isLearned) return false;
+          if (listFilter === 'learned' && !isLearned) return false;
+          if (!q) return true;
+          return item.word.toLowerCase().includes(q) ||
+                 item.meaning.toLowerCase().includes(q) ||
+                 (item.example && item.example.toLowerCase().includes(q));
+        });
+        renderWordRows(reset);
+      }
+
+      function renderWordRows(reset = false) {
+        const container = $('wordsListContainer'), loadBtn = $('loadMoreWordsBtn');
+        if (reset) { container.innerHTML = ''; listRendered = 0; }
+        if (listFiltered.length === 0) {
+          container.innerHTML = `
+            <div class="empty-box">
+              <div class="emoji">📭</div>
+              <div style="font-weight:800; color:var(--text); margin-bottom:4px;">
+                ${listQuery ? 'No matching words found' : 'No words in this list'}
+              </div>
+              <div class="kh" style="font-size:12px;">
+                ${listQuery ? 'សាកល្បងស្វែងរកពាក្យផ្សេងទៀត' : 'ចុចប៊ូតុង "+ Add Word" ដើម្បីបន្ថែមពាក្យថ្មី'}
+              </div>
+            </div>`;
+          loadBtn.classList.add('hidden');
+          return;
+        }
+        const end = Math.min(listRendered + PAGE_SIZE, listFiltered.length);
+        const frag = document.createDocumentFragment();
+        for (let i = listRendered; i < end; i++) {
+          const w = listFiltered[i];
+          const isLearned = learnedWords.has(w.word);
+          const srs = srsMap[w.word];
+          const due = isDueForReview(w);
+          let srsTag = '';
+          if (srs?.level === 'hard') srsTag = `<span class="badge-srs hard">😓 Hard</span>`;
+          else if (due && srs) srsTag = `<span class="badge-srs due">⏰ Due</span>`;
+          const row = document.createElement('div');
+          row.className = 'word-item';
+          row.innerHTML = `
+            <div class="word-item-left">
+              <button type="button" class="action-icon-btn" data-row-act="speak" data-word="${escapeHtml(w.word)}" title="Listen"><span>🔊</span></button>
+              <div class="word-item-info">
+                <div class="word-item-top">
+                  <span class="word-item-en">${escapeHtml(w.word)}</span>
+                  <button type="button" class="badge-toggle ${isLearned ? 'mastered' : ''}" data-row-act="toggle" data-word="${escapeHtml(w.word)}">
+                    ${isLearned ? '✓ Learned' : '○ New'}
+                  </button>
+                  ${srsTag}
+                </div>
+                <div class="word-item-kh kh">${escapeHtml(w.meaning)}</div>
+                ${w.example ? `<div class="word-item-ex">"${escapeHtml(w.example)}"</div>` : ''}
+              </div>
+            </div>
+            <div class="word-item-actions">
+              <button type="button" class="action-icon-btn" data-row-act="edit" data-word="${escapeHtml(w.word)}" title="Edit"><span>✏️</span></button>
+              <button type="button" class="action-icon-btn del" data-row-act="delete" data-word="${escapeHtml(w.word)}" title="Delete"><span>🗑️</span></button>
+            </div>`;
+          frag.appendChild(row);
+        }
+        container.appendChild(frag);
+        listRendered = end;
+        const left = listFiltered.length - listRendered;
+        if (left > 0) { loadBtn.classList.remove('hidden'); loadBtn.textContent = `Load More (${left} remaining)`; }
+        else loadBtn.classList.add('hidden');
+      }
+
+      $('wordsListContainer').addEventListener('click', async (e) => {
+        const btn = e.target.closest('button[data-row-act]'); if (!btn) return;
+        const act = btn.dataset.rowAct, wordStr = btn.dataset.word;
+        if (act === 'speak') speakText(wordStr, 1.0);
+        else if (act === 'toggle') {
+          if (learnedWords.has(wordStr)) learnedWords.delete(wordStr);
+          else learnedWords.add(wordStr);
+          saveLearned(); refreshWordList(true);
+        } else if (act === 'edit') {
+          const t = words.find(w => w.word === wordStr); if (t) openWordModal(t);
+        } else if (act === 'delete') {
+          const yes = await confirmDialog('Delete Word?', `Remove "${wordStr}" from your collection?`, 'Delete');
+          if (!yes) return;
+          words = words.filter(w => w.word !== wordStr);
+          learnedWords.delete(wordStr); delete srsMap[wordStr];
+          saveWords(); saveLearned(); saveSrs();
+          refreshWordList(true);
+          showToast(`Deleted "${wordStr}"`, 'default');
+        }
+      });
+      $('loadMoreWordsBtn').addEventListener('click', () => renderWordRows(false));
+      $('wordSearchInput').addEventListener('input', (e) => {
+        listQuery = e.target.value;
+        $('clearSearchBtn').classList.toggle('hidden', !listQuery);
+        clearTimeout(window._searchT);
+        window._searchT = setTimeout(() => refreshWordList(true), 150);
+      });
+      $('clearSearchBtn').addEventListener('click', () => {
+        listQuery = ''; $('wordSearchInput').value = '';
+        $('clearSearchBtn').classList.add('hidden'); refreshWordList(true);
+      });
+      document.querySelectorAll('[data-list-filter]').forEach(b => b.addEventListener('click', () => { listFilter = b.dataset.listFilter; refreshWordList(true); }));
+
+      /* ---------- WORD MODAL ---------- */
+      function openWordModal(editObj = null) {
+        if (editObj) {
+          $('wordModalHeading').textContent = '✏️ កែប្រែពាក្យ • Edit Word';
+          $('editingOriginalWord').value = editObj.word;
+          $('wordInputEn').value = editObj.word;
+          $('wordInputKh').value = editObj.meaning;
+          $('wordInputEx').value = editObj.example || '';
+          $('saveWordSubmitBtn').textContent = 'Update Word';
+        } else {
+          $('wordModalHeading').textContent = '➕ បន្ថែមពាក្យថ្មី • Add Word';
+          $('editingOriginalWord').value = '';
+          $('wordInputEn').value = '';
+          $('wordInputKh').value = '';
+          $('wordInputEx').value = '';
+          $('saveWordSubmitBtn').textContent = 'Save Word';
+        }
+        $('wordModal').classList.add('open');
+        setTimeout(() => $('wordInputEn').focus(), 50);
+      }
+      function closeWordModal() { $('wordModal').classList.remove('open'); }
+      $('openAddWordBtn').addEventListener('click', () => openWordModal(null));
+      $('closeWordModalBtn').addEventListener('click', closeWordModal);
+      $('cancelWordModalBtn').addEventListener('click', closeWordModal);
+      $('wordModal').addEventListener('click', (e) => { if (e.target === $('wordModal')) closeWordModal(); });
+
+      $('wordForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const orig = $('editingOriginalWord').value.trim();
+        const en = $('wordInputEn').value.trim();
+        const kh = $('wordInputKh').value.trim();
+        const ex = $('wordInputEx').value.trim();
+        if (!en || !kh) { showToast('Please enter both English word and Khmer meaning', 'error'); return; }
+        if (orig) {
+          const dup = words.some(w => w.word.toLowerCase() === en.toLowerCase() && w.word.toLowerCase() !== orig.toLowerCase());
+          if (dup) { showToast(`"${en}" already exists`, 'error'); return; }
+          const idx = words.findIndex(w => w.word === orig);
+          if (idx !== -1) {
+            if (orig !== en) {
+              if (learnedWords.has(orig)) { learnedWords.delete(orig); learnedWords.add(en); saveLearned(); }
+              if (srsMap[orig]) { srsMap[en] = srsMap[orig]; delete srsMap[orig]; saveSrs(); }
+            }
+            words[idx] = { word: en, meaning: kh, example: ex };
+            saveWords(); refreshWordList(true); closeWordModal();
+            showToast(`Updated "${en}"`, 'success');
+          }
+        } else {
+          if (words.some(w => w.word.toLowerCase() === en.toLowerCase())) { showToast(`"${en}" already exists`, 'error'); return; }
+          words.unshift({ word: en, meaning: kh, example: ex });
+          saveWords(); refreshWordList(true); closeWordModal();
+          showToast(`Added "${en}"!`, 'success');
+        }
+      });
+
+      /* ---------- GOAL MODAL ---------- */
+      function openGoalModal() { $('goalCustomInput').value = dailyGoalTarget; $('goalModal').classList.add('open'); }
+      function closeGoalModal() { $('goalModal').classList.remove('open'); }
+      $('openGoalModalBtn').addEventListener('click', openGoalModal);
+      $('closeGoalModalBtn').addEventListener('click', closeGoalModal);
+      $('cancelGoalModalBtn').addEventListener('click', closeGoalModal);
+      $('goalModal').addEventListener('click', (e) => { if (e.target === $('goalModal')) closeGoalModal(); });
+      document.querySelectorAll('[data-preset]').forEach(b => b.addEventListener('click', () => { $('goalCustomInput').value = b.dataset.preset; }));
+      $('saveGoalBtn').addEventListener('click', () => {
+        const val = parseInt($('goalCustomInput').value, 10);
+        if (!val || val < 1 || val > 500) { showToast('Please choose a goal between 1 and 500', 'error'); return; }
+        dailyGoalTarget = val;
+        localStorage.setItem('englishDailyGoal', String(dailyGoalTarget));
+        updateDailyGoalBanner(); closeGoalModal();
+        showToast(`Daily goal set to ${dailyGoalTarget} words!`, 'success');
+      });
+
+      /* ---------- EXPORT ---------- */
+      $('exportJsonBtn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(words, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = `vocabulary-${getDateStr(0)}.json`;
+        document.body.appendChild(a); a.click(); a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Exported JSON successfully!', 'success');
+      });
+      $('exportCsvBtn').addEventListener('click', () => {
+        const header = 'word,meaning,example\n';
+        const rows = words.map(w => `"${(w.word||'').replace(/"/g,'""')}","${(w.meaning||'').replace(/"/g,'""')}","${(w.example||'').replace(/"/g,'""')}"`).join('\n');
+        const blob = new Blob([header + rows], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = `vocabulary-${getDateStr(0)}.csv`;
+        document.body.appendChild(a); a.click(); a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Exported CSV successfully!', 'success');
+      });
+
+      /* ---------- IMPORT ---------- */
+      $('importFileInput').addEventListener('change', (e) => {
+        const file = e.target.files[0]; if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const content = ev.target.result;
+            let parsed = [];
+            if (file.name.toLowerCase().endsWith('.json')) parsed = JSON.parse(content);
+            else if (file.name.toLowerCase().endsWith('.csv')) {
+              const lines = content.split(/\r?\n/).filter(l => l.trim());
+              if (lines.length < 2) throw new Error('CSV is empty');
+              const headers = lines[0].split(',').map(h => h.trim().replace(/^"|"$/g,'').toLowerCase());
+              for (let i = 1; i < lines.length; i++) {
+                const vals = [];
+                let cur = '', inQ = false;
+                for (const ch of lines[i]) {
+                  if (ch === '"') inQ = !inQ;
+                  else if (ch === ',' && !inQ) { vals.push(cur); cur = ''; }
+                  else cur += ch;
+                }
+                vals.push(cur);
+                const clean = vals.map(v => v.replace(/^"|"$/g,'').trim());
+                const obj = {};
+                headers.forEach((h, idx) => obj[h] = clean[idx] || '');
+                if (obj.word && obj.meaning) parsed.push({ word: obj.word, meaning: obj.meaning, example: obj.example || '' });
+              }
+            }
+            if (!Array.isArray(parsed) || parsed.length === 0) { showToast('No valid words found', 'error'); return; }
+            stagedImportWords = parsed.filter(w => w.word && w.meaning);
+            $('importPreviewBox').classList.remove('hidden');
+            $('importFileLabel').textContent = file.name;
+            $('importCountLabel').textContent = `${stagedImportWords.length} words`;
+            showToast(`Loaded ${stagedImportWords.length} words from file`, 'success');
+          } catch (err) { showToast('Invalid file: ' + err.message, 'error'); }
+        };
+        reader.readAsText(file);
+      });
+
+      $('importConfirmBtn').addEventListener('click', () => {
+        if (!stagedImportWords || !stagedImportWords.length) { showToast('Please select a file first', 'error'); return; }
+        const mode = $('importModeSelect').value;
+        if (mode === 'replace') words = [...stagedImportWords];
+        else {
+          const existing = new Set(words.map(w => w.word.toLowerCase()));
+          stagedImportWords.forEach(w => { if (!existing.has(w.word.toLowerCase())) words.push(w); });
+        }
+        saveWords(); refreshWordList(true); updateAllCounters();
+        showToast(`Imported ${stagedImportWords.length} words!`, 'success');
+        stagedImportWords = null;
+        $('importPreviewBox').classList.add('hidden');
+        $('importFileInput').value = '';
+      });
+
+      /* ---------- GUIDE ---------- */
+      function renderGuide() {
+        $('guideCodePre').textContent = guideMode === 'json' ? SAMPLE_JSON : SAMPLE_CSV;
+        $('guideTabJson').classList.toggle('active', guideMode === 'json');
+        $('guideTabCsv').classList.toggle('active', guideMode === 'csv');
+      }
+      $('guideTabJson').addEventListener('click', () => { guideMode = 'json'; renderGuide(); });
+      $('guideTabCsv').addEventListener('click', () => { guideMode = 'csv'; renderGuide(); });
+      $('copyGuideBtn').addEventListener('click', () => {
+        const txt = guideMode === 'json' ? SAMPLE_JSON : SAMPLE_CSV;
+        if (navigator.clipboard?.writeText) {
+          navigator.clipboard.writeText(txt).then(() => showToast('Copied!', 'success')).catch(() => showToast('Copy failed', 'error'));
+        } else {
+          showToast('Copy not supported', 'error');
+        }
+      });
+
+      /* ---------- KEYBOARD ---------- */
+      document.addEventListener('keydown', (e) => {
+        if (document.querySelector('.modal-backdrop.open')) return;
+        const panel = document.querySelector('.tab-panel.active');
+        if (!panel || panel.id !== 'panel-flashcards') return;
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+        if (e.code === 'Space') { e.preventDefault(); $('flashcardBox').classList.toggle('flipped'); }
+        else if (e.key === 'ArrowRight') $('fcNextBtn').click();
+        else if (e.key === 'ArrowLeft') $('fcPrevBtn').click();
+        else if (e.key === 's' || e.key === 'S') $('fcSpeakFrontNormal').click();
+        else if (e.key === '1') handleSrsRating('hard');
+        else if (e.key === '2') handleSrsRating('good');
+        else if (e.key === '3') handleSrsRating('easy');
+      });
+
+      /* ---------- INIT ---------- */
+      loadState();
+      initTheme();
+      renderGuide();
+      buildFlashcardDeck();
+
+    })();
+  </script>
+</body>
+  </html>
