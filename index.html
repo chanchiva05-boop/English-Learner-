@@ -370,8 +370,12 @@
     .card-h3 { font-size: 16px; font-weight: 800; margin-bottom: 4px; }
     .card-desc { font-size: 12px; color: var(--text-muted); margin-bottom: 16px; }
     .export-btn-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .dropzone { display: block; border: 2px dashed var(--primary-light); border-radius: var(--radius-md); padding: 20px 16px; text-align: center; background: var(--primary-soft); cursor: pointer; margin-bottom: 12px; transition: border-color .15s, background .15s; }
+    .dropzone { display: block; border: 2px dashed var(--primary-light); border-radius: var(--radius-md); padding: 20px 16px; text-align: center; background: var(--primary-soft); cursor: pointer; margin-bottom: 12px; transition: border-color .15s, background .15s, transform .15s, box-shadow .15s; position: relative; }
     .dropzone:hover { border-color: var(--primary); }
+    .dropzone.dragover { border-color: var(--primary); background: var(--primary-soft); transform: scale(1.02); box-shadow: 0 8px 24px -6px rgba(99,102,241,.4); }
+    .dropzone.dragover #dropzoneIcon { animation: bounce .6s ease infinite; }
+    @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    .dropzone.dragover .dropzone-title { color: var(--primary); font-weight: 800; }
     .dropzone input[type="file"] { display: none; }
     .dropzone-title { font-size: 13px; font-weight: 800; color: var(--primary); margin-top: 4px; }
     .dropzone-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
@@ -691,11 +695,11 @@
         <div class="bento-card">
           <h3 class="card-h3">📥 Import Vocabulary</h3>
           <p class="card-desc kh">បញ្ចូលពាក្យពីឯកសារ .json ឬ .csv របស់អ្នក</p>
-          <label class="dropzone" for="importFileInput">
+          <label class="dropzone" id="importDropzone" for="importFileInput">
             <input type="file" id="importFileInput" accept=".json,.csv" />
-            <div style="font-size:28px;">📁</div>
-            <div class="dropzone-title">Click to choose a file</div>
-            <div class="dropzone-sub">Supports .json and .csv files</div>
+            <div style="font-size:28px;" id="dropzoneIcon">📁</div>
+            <div class="dropzone-title" id="dropzoneTitle">Click or drag & drop a file here</div>
+            <div class="dropzone-sub" id="dropzoneSub">Supports .json and .csv files</div>
           </label>
           <div class="import-preview hidden" id="importPreviewBox">
             <span id="importFileLabel" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">file.json</span>
@@ -837,6 +841,7 @@
       let listFilter = 'all', listQuery = '', listFiltered = [], listRendered = 0;
       let stagedImportWords = null, guideMode = 'json';
       let deferredPrompt = null;
+      let dragCounter = 0;
 
       const $ = (id) => document.getElementById(id);
 
@@ -1504,18 +1509,30 @@
         showToast('Exported CSV successfully!', 'success');
       });
 
-      $('importFileInput').addEventListener('change', (e) => {
-        const file = e.target.files[0]; if (!file) return;
+      function processImportFile(file) {
+        if (!file) return;
+        const fileName = file.name.toLowerCase();
+        if (!fileName.endsWith('.json') && !fileName.endsWith('.csv')) {
+          showToast('Please select a .json or .csv file', 'error');
+          return;
+        }
+        if (file.size > 5 * 1024 * 1024) {
+          showToast('File is too large (max 5MB)', 'error');
+          return;
+        }
         const reader = new FileReader();
         reader.onload = (ev) => {
           try {
             const content = ev.target.result;
             let parsed = [];
-            if (file.name.toLowerCase().endsWith('.json')) parsed = JSON.parse(content);
-            else if (file.name.toLowerCase().endsWith('.csv')) {
+            if (fileName.endsWith('.json')) {
+              parsed = JSON.parse(content);
+              if (!Array.isArray(parsed)) throw new Error('JSON must be an array of word objects');
+            } else if (fileName.endsWith('.csv')) {
               const lines = content.split(/\r?\n/).filter(l => l.trim());
-              if (lines.length < 2) throw new Error('CSV is empty');
-              const headers = lines[0].split(',').map(h => h.trim().replace(/^"|"$/g,'').toLowerCase());
+              if (lines.length < 2) throw new Error('CSV is empty or missing header');
+              const headers = lines[0].split(',').map(h => h.trim().replace(/^"|"$/g, '').toLowerCase());
+              if (!headers.includes('word') || !headers.includes('meaning')) throw new Error('CSV must have "word" and "meaning" columns');
               for (let i = 1; i < lines.length; i++) {
                 const vals = [];
                 let cur = '', inQ = false;
@@ -1525,22 +1542,74 @@
                   else cur += ch;
                 }
                 vals.push(cur);
-                const clean = vals.map(v => v.replace(/^"|"$/g,'').trim());
+                const clean = vals.map(v => v.replace(/^"|"$/g, '').trim());
                 const obj = {};
                 headers.forEach((h, idx) => obj[h] = clean[idx] || '');
                 if (obj.word && obj.meaning) parsed.push({ word: obj.word, meaning: obj.meaning, example: obj.example || '' });
               }
             }
-            if (!Array.isArray(parsed) || parsed.length === 0) { showToast('No valid words found', 'error'); return; }
-            stagedImportWords = parsed.filter(w => w.word && w.meaning);
+            const validWords = parsed.filter(w => w && w.word && w.meaning);
+            if (validWords.length === 0) { showToast('No valid words found in file', 'error'); return; }
+            stagedImportWords = validWords;
             $('importPreviewBox').classList.remove('hidden');
             $('importFileLabel').textContent = file.name;
-            $('importCountLabel').textContent = `${stagedImportWords.length} words`;
-            showToast(`Loaded ${stagedImportWords.length} words from file`, 'success');
-          } catch (err) { showToast('Invalid file: ' + err.message, 'error'); }
+            $('importCountLabel').textContent = `${validWords.length} words`;
+            showToast(`Loaded ${validWords.length} words from "${file.name}"`, 'success');
+          } catch (err) {
+            console.error('Import parse error:', err);
+            showToast('Invalid file: ' + err.message, 'error');
+            stagedImportWords = null;
+            $('importPreviewBox').classList.add('hidden');
+          }
         };
+        reader.onerror = () => { showToast('Failed to read file', 'error'); };
         reader.readAsText(file);
+      }
+
+      $('importFileInput').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) processImportFile(file);
       });
+
+      const dropzone = $('importDropzone');
+      dropzone.addEventListener('dragenter', (e) => {
+        e.preventDefault(); e.stopPropagation();
+        dragCounter++;
+        dropzone.classList.add('dragover');
+        $('dropzoneIcon').textContent = '📥';
+        $('dropzoneTitle').textContent = 'Drop your file here!';
+        $('dropzoneSub').textContent = 'Release to import';
+      });
+      dropzone.addEventListener('dragover', (e) => {
+        e.preventDefault(); e.stopPropagation();
+        e.dataTransfer.dropEffect = 'copy';
+      });
+      dropzone.addEventListener('dragleave', (e) => {
+        e.preventDefault(); e.stopPropagation();
+        dragCounter--;
+        if (dragCounter <= 0) {
+          dragCounter = 0;
+          dropzone.classList.remove('dragover');
+          $('dropzoneIcon').textContent = '📁';
+          $('dropzoneTitle').textContent = 'Click or drag & drop a file here';
+          $('dropzoneSub').textContent = 'Supports .json and .csv files';
+        }
+      });
+      dropzone.addEventListener('drop', (e) => {
+        e.preventDefault(); e.stopPropagation();
+        dragCounter = 0;
+        dropzone.classList.remove('dragover');
+        $('dropzoneIcon').textContent = '📁';
+        $('dropzoneTitle').textContent = 'Click or drag & drop a file here';
+        $('dropzoneSub').textContent = 'Supports .json and .csv files';
+        const files = e.dataTransfer.files;
+        if (!files || files.length === 0) { showToast('No file detected', 'error'); return; }
+        if (files.length > 1) { showToast('Please drop only one file at a time', 'error'); return; }
+        processImportFile(files[0]);
+      });
+      document.addEventListener('dragover', (e) => e.preventDefault());
+      document.addEventListener('drop', (e) => e.preventDefault());
+
       $('importConfirmBtn').addEventListener('click', () => {
         if (!stagedImportWords || !stagedImportWords.length) { showToast('Please select a file first', 'error'); return; }
         const mode = $('importModeSelect').value;
