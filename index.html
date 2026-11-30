@@ -12,7 +12,6 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="English Learner" />
   <link rel="apple-touch-icon" href="./icons/icon-192x192.png" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./icons/icon-72x72.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192x192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -69,7 +68,7 @@
     @media (min-width: 680px) { body { padding-bottom: 48px; } }
     .kh { font-family: 'Kantumruy Pro', 'Plus Jakarta Sans', sans-serif; }
     button { font-family: inherit; cursor: pointer; user-select: none; touch-action: manipulation; border: none; background: none; color: inherit; }
-    button svg, button span, button strong, button kbd { pointer-events: none; }
+    button svg, button span, button strong, button kbd, button img { pointer-events: none; }
     button:disabled { opacity: .55; cursor: not-allowed; transform: none !important; }
     .hidden { display: none !important; }
     .app-container { max-width: 920px; margin: 0 auto; padding: 18px 16px 24px; }
@@ -78,10 +77,13 @@
     .brand { display: flex; align-items: center; gap: 12px; }
     .brand-icon {
       width: 46px; height: 46px; border-radius: 15px;
-      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 55%, #ec4899 100%);
-      display: flex; align-items: center; justify-content: center; color: #fff;
-      box-shadow: 0 10px 20px -5px rgba(99,102,241,.45); flex-shrink: 0;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 10px 20px -5px rgba(99,102,241,.25); flex-shrink: 0;
+      overflow: hidden;
     }
+    .brand-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .brand-title {
       font-size: 19px; font-weight: 800; letter-spacing: -.025em;
       background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
@@ -404,10 +406,7 @@
     <header class="topbar">
       <div class="brand">
         <div class="brand-icon" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
-            <path d="M8 7h6"/><path d="M8 11h8"/>
-          </svg>
+          <img src="./icons/icon-192x192.png" alt="English Learner" />
         </div>
         <div>
           <h1 class="brand-title">English Learner</h1>
