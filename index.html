@@ -1,91 +1,142 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="km">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>English Learner — រៀនពាក្យអង់គ្លេស</title>
-  <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#6366f1" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="application-name" content="English Learner" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="English Learner" />
-  <link rel="apple-touch-icon" href="./icons/icon-192x192.png" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192x192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    /* ===== CSS ដើមទាំងអស់ (មិនផ្លាស់ប្តូរ) ===== */
+    /* ===== Design Tokens & Theme Variables ===== */
     :root {
-      --primary: #6366f1; --primary-dark: #4f46e5; --primary-light: #818cf8;
+      --primary: #6366f1;
+      --primary-dark: #4f46e5;
+      --primary-light: #818cf8;
       --primary-soft: rgba(99, 102, 241, 0.12);
-      --accent: #ec4899; --success: #10b981; --success-soft: rgba(16, 185, 129, 0.14);
-      --danger: #ef4444; --danger-soft: rgba(239, 68, 68, 0.12);
-      --warning: #f59e0b; --warning-soft: rgba(245, 158, 11, 0.15);
-      --bg-base: #f4f6fb;
-      --bg-mesh: radial-gradient(at 10% 10%, rgba(99,102,241,.14) 0px, transparent 50%),
-                 radial-gradient(at 90% 15%, rgba(236,72,153,.11) 0px, transparent 48%),
-                 radial-gradient(at 50% 90%, rgba(16,185,129,.09) 0px, transparent 50%);
-      --surface: rgba(255,255,255,.88); --surface-solid: #fff; --surface-2: #f8fafc; --surface-3: #f1f5f9;
-      --text: #0f172a; --text-secondary: #334155; --text-muted: #64748b;
-      --border: rgba(226,232,240,.95); --border-strong: #cbd5e1;
-      --shadow-sm: 0 2px 6px rgba(15,23,42,.05);
-      --shadow-md: 0 10px 25px -5px rgba(15,23,42,.07), 0 4px 10px -2px rgba(15,23,42,.03);
-      --shadow-lg: 0 22px 45px -12px rgba(79,70,229,.16);
-      --shadow-modal: 0 25px 50px -12px rgba(15,23,42,.35);
-      --radius-sm: 12px; --radius-md: 16px; --radius-lg: 24px; --radius-full: 9999px;
+      --accent: #ec4899;
+      --accent-soft: rgba(236, 72, 153, 0.12);
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.14);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.12);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.15);
+      --bg-base: #f3f5fa;
+      --bg-mesh: radial-gradient(at 8% 8%, rgba(99, 102, 241, 0.15) 0px, transparent 52%),
+                 radial-gradient(at 92% 14%, rgba(236, 72, 153, 0.11) 0px, transparent 48%),
+                 radial-gradient(at 50% 92%, rgba(16, 185, 129, 0.09) 0px, transparent 52%);
+      --surface: rgba(255, 255, 255, 0.9);
+      --surface-solid: #ffffff;
+      --surface-2: #f8fafc;
+      --surface-3: #f1f5f9;
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border: rgba(226, 232, 240, 0.95);
+      --border-strong: #cbd5e1;
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 4px 10px -2px rgba(15, 23, 42, 0.03);
+      --shadow-lg: 0 22px 45px -12px rgba(79, 70, 229, 0.16);
+      --shadow-modal: 0 25px 55px -12px rgba(15, 23, 42, 0.35);
+      --radius-sm: 12px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-full: 9999px;
       color-scheme: light;
     }
+
     html[data-theme="dark"] {
-      --primary: #818cf8; --primary-dark: #6366f1; --primary-light: #a5b4fc;
-      --primary-soft: rgba(129,140,248,.18);
-      --accent: #f472b6; --success: #34d399; --success-soft: rgba(52,211,153,.18);
-      --danger: #f87171; --danger-soft: rgba(248,113,113,.18);
-      --warning: #fbbf24; --warning-soft: rgba(251,191,36,.18);
+      --primary: #818cf8;
+      --primary-dark: #6366f1;
+      --primary-light: #a5b4fc;
+      --primary-soft: rgba(129, 140, 248, 0.18);
+      --accent: #f472b6;
+      --accent-soft: rgba(244, 114, 182, 0.16);
+      --success: #34d399;
+      --success-soft: rgba(52, 211, 153, 0.18);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.18);
+      --warning: #fbbf24;
+      --warning-soft: rgba(251, 191, 36, 0.18);
       --bg-base: #090d16;
-      --bg-mesh: radial-gradient(at 10% 10%, rgba(99,102,241,.22) 0px, transparent 50%),
-                 radial-gradient(at 90% 15%, rgba(236,72,153,.15) 0px, transparent 48%),
-                 radial-gradient(at 50% 90%, rgba(16,185,129,.11) 0px, transparent 50%);
-      --surface: rgba(21,28,46,.88); --surface-solid: #151c2e; --surface-2: #1b243b; --surface-3: #24304d;
-      --text: #f8fafc; --text-secondary: #e2e8f0; --text-muted: #94a3b8;
-      --border: rgba(45,57,88,.9); --border-strong: #3e4d75;
-      --shadow-sm: 0 2px 8px rgba(0,0,0,.35);
-      --shadow-md: 0 12px 28px -6px rgba(0,0,0,.45);
-      --shadow-lg: 0 24px 48px -12px rgba(0,0,0,.65);
-      --shadow-modal: 0 25px 50px -12px rgba(0,0,0,.75);
+      --bg-mesh: radial-gradient(at 8% 8%, rgba(99, 102, 241, 0.24) 0px, transparent 52%),
+                 radial-gradient(at 92% 14%, rgba(236, 72, 153, 0.16) 0px, transparent 48%),
+                 radial-gradient(at 50% 92%, rgba(16, 185, 129, 0.12) 0px, transparent 52%);
+      --surface: rgba(21, 28, 46, 0.9);
+      --surface-solid: #151c2e;
+      --surface-2: #1b243b;
+      --surface-3: #24304d;
+      --text: #f8fafc;
+      --text-secondary: #e2e8f0;
+      --text-muted: #94a3b8;
+      --border: rgba(45, 57, 88, 0.9);
+      --border-strong: #3e4d75;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 12px 28px -6px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 24px 48px -12px rgba(0, 0, 0, 0.65);
+      --shadow-modal: 0 25px 55px -12px rgba(0, 0, 0, 0.8);
       color-scheme: dark;
     }
+
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
     body {
       font-family: 'Plus Jakarta Sans', 'Kantumruy Pro', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-base); background-image: var(--bg-mesh); background-attachment: fixed;
-      color: var(--text); min-height: 100vh; line-height: 1.55;
-      -webkit-font-smoothing: antialiased; transition: background-color .3s, color .3s; padding-bottom: 92px;
+      background-color: var(--bg-base);
+      background-image: var(--bg-mesh);
+      background-attachment: fixed;
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.3s, color 0.3s;
+      padding-bottom: 96px;
     }
-    @media (min-width: 680px) { body { padding-bottom: 48px; } }
+    @media (min-width: 720px) { body { padding-bottom: 48px; } }
+
     .kh { font-family: 'Kantumruy Pro', 'Plus Jakarta Sans', sans-serif; }
     button { font-family: inherit; cursor: pointer; user-select: none; touch-action: manipulation; border: none; background: none; color: inherit; }
     button svg, button span, button strong, button kbd, button img { pointer-events: none; }
-    button:disabled { opacity: .55; cursor: not-allowed; transform: none !important; }
+    button:disabled { opacity: 0.55; cursor: not-allowed; transform: none !important; }
     .hidden { display: none !important; }
-    .app-container { max-width: 920px; margin: 0 auto; padding: 18px 16px 24px; }
-    @media (min-width: 680px) { .app-container { padding: 26px 24px 36px; } }
-    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+    .app-container { max-width: 940px; margin: 0 auto; padding: 16px 14px 24px; }
+    @media (min-width: 720px) { .app-container { padding: 26px 24px 40px; } }
+
+    /* ===== Top Header Bar ===== */
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; margin-bottom: 18px;
+    }
     .brand { display: flex; align-items: center; gap: 12px; }
     .brand-icon {
-      width: 46px; height: 46px; border-radius: 15px; background: var(--surface-solid);
-      border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 10px 20px -5px rgba(99,102,241,.25); flex-shrink: 0; overflow: hidden;
-    }
-    .brand-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .brand-title {
-      font-size: 19px; font-weight: 800; letter-spacing: -.025em;
+      width: 46px; height: 46px; border-radius: 15px;
       background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
-      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; line-height: 1.2;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 10px 22px -5px rgba(99, 102, 241, 0.38);
+      flex-shrink: 0; color: #fff; font-size: 22px; font-weight: 800;
     }
-    .brand-sub { font-size: 12px; color: var(--text-muted); font-weight: 500; }
+    .brand-title {
+      font-size: 20px; font-weight: 800; letter-spacing: -0.025em;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+      line-height: 1.2;
+    }
+    .brand-sub { font-size: 12px; color: var(--text-muted); font-weight: 500; margin-top: 1px; }
+
     .topbar-metrics { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-left: auto; }
     .metric-pill {
       display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px;
@@ -93,36 +144,42 @@
       backdrop-filter: blur(12px); border: 1px solid var(--border); box-shadow: var(--shadow-sm);
       font-size: 12px; font-weight: 700; color: var(--text);
     }
-    .metric-pill.streak { border-color: rgba(245,158,11,.35); color: var(--warning); }
-    .metric-pill .lbl { font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: .04em; }
+    .metric-pill.streak { border-color: rgba(245, 158, 11, 0.35); color: var(--warning); }
+    .metric-pill .lbl { font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+
     .theme-btn {
       width: 40px; height: 40px; border-radius: var(--radius-sm); background: var(--surface);
       backdrop-filter: blur(12px); border: 1px solid var(--border); box-shadow: var(--shadow-sm);
-      display: flex; align-items: center; justify-content: center; font-size: 18px;
-      transition: transform .2s, border-color .2s;
+      display: flex; align-items: center; justify-content: center; font-size: 17px;
+      transition: transform 0.2s, border-color 0.2s, background 0.2s;
     }
     .theme-btn:hover { border-color: var(--primary); transform: translateY(-1px); }
-    .theme-btn:active { transform: scale(.94); }
+    .theme-btn:active { transform: scale(0.94); }
+
+    /* Auth Button in Topbar */
     .auth-btn {
-      height: 40px; padding: 0 14px; border-radius: var(--radius-sm);
+      height: 40px; padding: 0 15px; border-radius: var(--radius-sm);
       background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      color: #fff; font-size: 12px; font-weight: 800;
-      display: inline-flex; align-items: center; gap: 6px;
-      box-shadow: 0 6px 14px -3px rgba(99,102,241,.45);
-      transition: transform .15s, box-shadow .15s; white-space: nowrap;
+      color: #fff; font-size: 12.5px; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 7px;
+      box-shadow: 0 6px 16px -3px rgba(99, 102, 241, 0.45);
+      transition: transform 0.15s, box-shadow 0.15s; white-space: nowrap;
     }
-    .auth-btn:hover { transform: translateY(-1px); box-shadow: 0 10px 18px -3px rgba(99,102,241,.55); }
-    .auth-btn:active { transform: scale(.96); }
+    .auth-btn:hover { transform: translateY(-1px); box-shadow: 0 10px 20px -3px rgba(99, 102, 241, 0.55); }
+    .auth-btn:active { transform: scale(0.96); }
     .auth-btn.logged-in {
-      background: var(--surface); color: var(--primary); border: 1px solid var(--border);
-      box-shadow: var(--shadow-sm);
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm); padding: 0 12px 0 8px;
     }
+    .auth-btn.logged-in:hover { border-color: var(--primary); }
     .auth-btn .user-avatar {
-      width: 22px; height: 22px; border-radius: 50%;
+      width: 26px; height: 26px; border-radius: 50%;
       background: linear-gradient(135deg, var(--primary), var(--accent));
       display: flex; align-items: center; justify-content: center;
       font-size: 11px; font-weight: 800; color: #fff;
     }
+
+    /* ===== Goal / Batch Banner ===== */
     .goal-banner {
       background: var(--surface); backdrop-filter: blur(16px);
       border: 1px solid var(--border); border-radius: var(--radius-md); padding: 14px 18px;
@@ -130,39 +187,48 @@
       gap: 14px; flex-wrap: wrap; margin-bottom: 18px;
     }
     .goal-left { display: flex; align-items: center; gap: 14px; flex: 1; min-width: 220px; }
-    .goal-ring-wrap { position: relative; width: 46px; height: 46px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
-    .goal-ring-svg { width: 46px; height: 46px; transform: rotate(-90deg); }
-    .goal-ring-bg { fill: none; stroke: var(--surface-3); stroke-width: 3.6; }
-    .goal-ring-fill { fill: none; stroke: var(--primary); stroke-width: 3.6; stroke-linecap: round; stroke-dasharray: 113.1; stroke-dashoffset: 113.1; transition: stroke-dashoffset .5s cubic-bezier(.22,1,.36,1), stroke .3s; }
+    .goal-ring-wrap { position: relative; width: 48px; height: 48px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .goal-ring-svg { width: 48px; height: 48px; transform: rotate(-90deg); }
+    .goal-ring-bg { fill: none; stroke: var(--surface-3); stroke-width: 3.8; }
+    .goal-ring-fill { fill: none; stroke: var(--primary); stroke-width: 3.8; stroke-linecap: round; stroke-dasharray: 113.1; stroke-dashoffset: 113.1; transition: stroke-dashoffset 0.5s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.3s; }
     .goal-ring-fill.complete { stroke: var(--success); }
     .goal-ring-text { position: absolute; font-size: 11px; font-weight: 800; color: var(--primary); }
     .goal-info { flex: 1; min-width: 0; }
     .goal-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .goal-title { font-size: 13px; font-weight: 800; color: var(--text); }
-    .goal-done-badge { padding: 2px 8px; border-radius: var(--radius-full); background: var(--success-soft); color: var(--success); font-size: 10px; font-weight: 800; }
-    .goal-bar-row { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
-    .goal-track { flex: 1; max-width: 200px; height: 7px; background: var(--surface-3); border-radius: var(--radius-full); overflow: hidden; }
-    .goal-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary) 0%, var(--success) 100%); border-radius: var(--radius-full); transition: width .45s cubic-bezier(.22,1,.36,1); }
+    .goal-title { font-size: 13.5px; font-weight: 800; color: var(--text); }
+    .goal-done-badge { padding: 2px 9px; border-radius: var(--radius-full); background: var(--success-soft); color: var(--success); font-size: 10.5px; font-weight: 800; }
+    .batch-badge {
+      display: inline-flex; align-items: center; gap: 5px; padding: 2px 10px;
+      border-radius: var(--radius-full); background: var(--primary-soft); color: var(--primary);
+      font-size: 11px; font-weight: 800;
+    }
+    .goal-bar-row { display: flex; align-items: center; gap: 10px; margin-top: 7px; }
+    .goal-track { flex: 1; max-width: 220px; height: 7px; background: var(--surface-3); border-radius: var(--radius-full); overflow: hidden; }
+    .goal-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary) 0%, var(--success) 100%); border-radius: var(--radius-full); transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
     .goal-count-txt { font-size: 12px; font-weight: 700; color: var(--text-muted); white-space: nowrap; }
     .goal-count-txt strong { color: var(--primary); font-weight: 800; }
     .goal-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+
     .due-quick-btn {
       display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px;
       border-radius: var(--radius-sm); background: var(--warning-soft);
-      border: 1px solid rgba(245,158,11,.3); color: var(--warning);
-      font-size: 12px; font-weight: 800; transition: transform .15s;
+      border: 1px solid rgba(245, 158, 11, 0.3); color: var(--warning);
+      font-size: 12px; font-weight: 800; transition: transform 0.15s;
     }
     .due-quick-btn:hover { transform: translateY(-1px); }
-    .due-quick-btn:active { transform: scale(.96); }
+    .due-quick-btn:active { transform: scale(0.96); }
+
     .icon-btn-sm {
       width: 36px; height: 36px; border-radius: var(--radius-sm); background: var(--surface-3);
       color: var(--text-secondary); display: inline-flex; align-items: center; justify-content: center;
-      transition: background .15s, color .15s, transform .15s;
+      transition: background 0.15s, color 0.15s, transform 0.15s;
     }
     .icon-btn-sm:hover { background: var(--primary-soft); color: var(--primary); }
-    .icon-btn-sm:active { transform: scale(.94); }
+    .icon-btn-sm:active { transform: scale(0.94); }
+
+    /* ===== Desktop & Mobile Navigation ===== */
     .desktop-nav { display: none; }
-    @media (min-width: 680px) {
+    @media (min-width: 720px) {
       .desktop-nav {
         display: flex; align-items: center; gap: 6px; padding: 6px; margin-bottom: 22px;
         border-radius: var(--radius-md); background: var(--surface); backdrop-filter: blur(16px);
@@ -172,75 +238,98 @@
     }
     .nav-btn {
       flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-      padding: 10px 12px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 700;
-      color: var(--text-muted); transition: all .2s; white-space: nowrap;
+      padding: 10px 10px; border-radius: var(--radius-sm); font-size: 12.5px; font-weight: 700;
+      color: var(--text-muted); transition: all 0.2s; white-space: nowrap;
     }
     .nav-btn:hover { background: var(--surface-3); color: var(--text); }
-    .nav-btn.active { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); color: #fff; box-shadow: 0 6px 14px -3px rgba(99,102,241,.45); }
-    .nav-badge { padding: 2px 7px; border-radius: var(--radius-full); font-size: 10px; font-weight: 800; background: rgba(148,163,184,.22); color: inherit; }
-    .nav-btn.active .nav-badge { background: rgba(255,255,255,.25); color: #fff; }
+    .nav-btn.active {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #fff; box-shadow: 0 6px 14px -3px rgba(99, 102, 241, 0.45);
+    }
+    .nav-badge { padding: 2px 7px; border-radius: var(--radius-full); font-size: 10px; font-weight: 800; background: rgba(148, 163, 184, 0.22); color: inherit; }
+    .nav-btn.active .nav-badge { background: rgba(255, 255, 255, 0.25); color: #fff; }
     .nav-badge.due { background: var(--warning); color: #fff; }
+
     .mobile-nav {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
       background: var(--surface-solid); border-top: 1px solid var(--border);
-      box-shadow: 0 -6px 20px rgba(15,23,42,.08); display: flex; align-items: center;
+      box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.08); display: flex; align-items: center;
       justify-content: space-around; padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
     }
-    @media (min-width: 680px) { .mobile-nav { display: none; } }
+    @media (min-width: 720px) { .mobile-nav { display: none; } }
     .mobile-nav-btn {
       flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 3px; padding: 6px 4px; border-radius: 10px; font-size: 10px; font-weight: 700;
-      color: var(--text-muted); transition: color .15s, background .15s;
+      gap: 3px; padding: 6px 2px; border-radius: 10px; font-size: 10px; font-weight: 700;
+      color: var(--text-muted); transition: color 0.15s, background 0.15s;
     }
     .mobile-nav-btn.active { color: var(--primary); background: var(--primary-soft); }
     .mobile-nav-icon { font-size: 18px; line-height: 1; }
-    .tab-panel { display: none; animation: fadeUp .28s cubic-bezier(.16,1,.3,1) forwards; }
+
+    .tab-panel { display: none; animation: fadeUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
     .tab-panel.active { display: block; }
     @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ===== Cards & Buttons ===== */
     .bento-card {
       background: var(--surface); backdrop-filter: blur(16px);
-      border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 22px;
+      border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px;
       box-shadow: var(--shadow-md);
     }
-    @media (min-width: 680px) { .bento-card { padding: 28px; } }
+    @media (min-width: 720px) { .bento-card { padding: 26px; } }
     .bento-card + .bento-card { margin-top: 16px; }
+
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 12px 18px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 700;
-      transition: transform .15s, box-shadow .15s, background .15s;
+      padding: 11px 18px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 700;
+      transition: transform 0.15s, box-shadow 0.15s, background 0.15s, border-color 0.15s;
     }
-    .btn:active { transform: scale(.96); }
-    .btn-primary { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); color: #fff; box-shadow: 0 6px 16px -4px rgba(99,102,241,.5); }
-    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 20px -4px rgba(99,102,241,.6); }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); color: #fff; box-shadow: 0 6px 16px -4px rgba(99, 102, 241, 0.5); }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 20px -4px rgba(99, 102, 241, 0.6); }
     .btn-secondary { background: var(--surface-solid); border: 1px solid var(--border-strong); color: var(--text); box-shadow: var(--shadow-sm); }
     .btn-secondary:hover { border-color: var(--primary); color: var(--primary); }
-    .btn-success { background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: #fff; box-shadow: 0 6px 16px -4px rgba(16,185,129,.45); }
-    .btn-info { background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%); color: #fff; box-shadow: 0 6px 16px -4px rgba(14,165,233,.45); }
-    .btn-warning { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: #fff; box-shadow: 0 6px 16px -4px rgba(245,158,11,.45); }
-    .btn-danger { background: var(--danger); color: #fff; box-shadow: 0 6px 16px -4px rgba(239,68,68,.45); }
+    .btn-success { background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: #fff; box-shadow: 0 6px 16px -4px rgba(16, 185, 129, 0.45); }
+    .btn-info { background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%); color: #fff; box-shadow: 0 6px 16px -4px rgba(14, 165, 233, 0.45); }
+    .btn-warning { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: #fff; box-shadow: 0 6px 16px -4px rgba(245, 158, 11, 0.45); }
+    .btn-danger { background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); color: #fff; box-shadow: 0 6px 16px -4px rgba(239, 68, 68, 0.45); }
+    .btn-danger-outline { background: var(--danger-soft); border: 1px solid rgba(239, 68, 68, 0.3); color: var(--danger); }
+    .btn-danger-outline:hover { background: var(--danger); color: #fff; }
     .btn-ghost { background: var(--surface-3); color: var(--text-secondary); }
     .btn-ghost:hover { background: var(--border); color: var(--text); }
     .btn-full { width: 100%; }
+
+    /* ===== Batch Bar ===== */
+    .batch-footer-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 16px; border-radius: var(--radius-md); background: var(--primary-soft);
+      border: 1px solid rgba(99, 102, 241, 0.22); margin-bottom: 14px; flex-wrap: wrap;
+    }
+    .batch-footer-bar .batch-info { font-size: 12.5px; font-weight: 700; color: var(--primary); }
+    .batch-footer-bar .batch-actions { display: flex; gap: 8px; }
+
+    /* ===== Flashcards ===== */
     .fc-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
     .chip-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .chip {
       padding: 7px 14px; border-radius: var(--radius-full); background: var(--surface);
       border: 1px solid var(--border); font-size: 12px; font-weight: 700;
-      color: var(--text-muted); transition: all .15s;
+      color: var(--text-muted); transition: all 0.15s;
     }
     .chip:hover { border-color: var(--primary); color: var(--primary); }
-    .chip.active { background: var(--primary); border-color: var(--primary); color: #fff; box-shadow: 0 4px 12px -2px rgba(99,102,241,.45); }
-    .chip.shuffle-active { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 4px 12px -2px rgba(236,72,153,.45); }
+    .chip.active { background: var(--primary); border-color: var(--primary); color: #fff; box-shadow: 0 4px 12px -2px rgba(99, 102, 241, 0.45); }
+    .chip.shuffle-active { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 4px 12px -2px rgba(236, 72, 153, 0.45); }
+
     .fc-progress-wrap { max-width: 560px; margin: 0 auto 14px; }
     .fc-progress-meta { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; }
     .fc-progress-meta strong { color: var(--primary); font-weight: 800; }
     .progress-bar-bg { width: 100%; height: 6px; background: var(--surface-3); border-radius: var(--radius-full); overflow: hidden; }
-    .progress-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%); border-radius: var(--radius-full); transition: width .3s; }
-    .flashcard-stage { perspective: 1400px; max-width: 560px; height: 290px; margin: 0 auto 18px; }
-    @media (min-width: 680px) { .flashcard-stage { height: 325px; } }
+    .progress-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%); border-radius: var(--radius-full); transition: width 0.3s; }
+
+    .flashcard-stage { perspective: 1400px; max-width: 560px; height: 295px; margin: 0 auto 18px; }
+    @media (min-width: 720px) { .flashcard-stage { height: 330px; } }
     .flashcard-inner {
       position: relative; width: 100%; height: 100%; transform-style: preserve-3d;
-      transition: transform .55s cubic-bezier(.34,1.56,.64,1); cursor: pointer;
+      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1); cursor: pointer;
     }
     .flashcard-inner.flipped { transform: rotateY(180deg); }
     .card-face {
@@ -266,95 +355,110 @@
     .tts-btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 5px;
       padding: 8px 11px; border-radius: 11px; background: var(--primary-soft); color: var(--primary);
-      font-size: 12px; font-weight: 800; transition: transform .15s, background .15s;
+      font-size: 12px; font-weight: 800; transition: transform 0.15s, background 0.15s;
     }
-    .tts-btn:hover { background: rgba(99,102,241,.22); }
-    .tts-btn:active { transform: scale(.92); }
+    .tts-btn:hover { background: rgba(99, 102, 241, 0.22); }
+    .tts-btn:active { transform: scale(0.92); }
     .tts-btn.slow { background: var(--surface-3); color: var(--text-secondary); }
-    .tts-btn.back-audio { background: rgba(255,255,255,.2); color: #fff; }
-    .tts-btn.back-audio:hover { background: rgba(255,255,255,.3); }
+    .tts-btn.back-audio { background: rgba(255, 255, 255, 0.2); color: #fff; }
+    .tts-btn.back-audio:hover { background: rgba(255, 255, 255, 0.3); }
     .card-center-body { text-align: center; margin: auto 0; padding: 8px 4px; }
-    .fc-word-main { font-size: clamp(28px, 6vw, 44px); font-weight: 800; letter-spacing: -.03em; color: var(--text); line-height: 1.2; word-break: break-word; }
+    .fc-word-main { font-size: clamp(28px, 6vw, 44px); font-weight: 800; letter-spacing: -0.03em; color: var(--text); line-height: 1.2; word-break: break-word; }
     .fc-meaning-main { font-size: clamp(22px, 4.5vw, 30px); font-weight: 700; color: #fff; line-height: 1.35; margin-bottom: 12px; word-break: break-word; }
-    .fc-example-pill { display: inline-block; padding: 10px 16px; border-radius: var(--radius-md); background: rgba(0,0,0,.18); border: 1px solid rgba(255,255,255,.18); font-size: 14px; font-style: italic; color: rgba(255,255,255,.95); max-width: 100%; }
+    .fc-example-pill { display: inline-block; padding: 10px 16px; border-radius: var(--radius-md); background: rgba(0, 0, 0, 0.18); border: 1px solid rgba(255, 255, 255, 0.18); font-size: 14px; font-style: italic; color: rgba(255, 255, 255, 0.95); max-width: 100%; }
     .card-footer-hint { text-align: center; font-size: 12px; font-weight: 600; color: var(--text-muted); }
-    .card-back .card-footer-hint { color: rgba(255,255,255,.8); }
+    .card-back .card-footer-hint { color: rgba(255, 255, 255, 0.8); }
+
     .srs-section { max-width: 560px; margin: 0 auto 14px; }
-    .srs-label { text-align: center; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--text-muted); margin-bottom: 8px; }
+    .srs-label { text-align: center; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 8px; }
     .srs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .srs-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 11px 8px; border-radius: var(--radius-md); border: 1px solid transparent; transition: transform .15s; }
-    .srs-btn:active { transform: scale(.95); }
-    .srs-btn.hard { background: var(--danger-soft); border-color: rgba(239,68,68,.28); color: var(--danger); }
-    .srs-btn.good { background: var(--warning-soft); border-color: rgba(245,158,11,.3); color: var(--warning); }
-    .srs-btn.easy { background: var(--success-soft); border-color: rgba(16,185,129,.3); color: var(--success); }
+    .srs-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 11px 8px; border-radius: var(--radius-md); border: 1px solid transparent; transition: transform 0.15s; }
+    .srs-btn:active { transform: scale(0.95); }
+    .srs-btn.hard { background: var(--danger-soft); border-color: rgba(239, 68, 68, 0.28); color: var(--danger); }
+    .srs-btn.good { background: var(--warning-soft); border-color: rgba(245, 158, 11, 0.3); color: var(--warning); }
+    .srs-btn.easy { background: var(--success-soft); border-color: rgba(16, 185, 129, 0.3); color: var(--success); }
     .srs-btn-title { font-size: 12px; font-weight: 800; }
-    .srs-btn-sub { font-size: 10px; font-weight: 700; opacity: .85; margin-top: 2px; }
+    .srs-btn-sub { font-size: 10px; font-weight: 700; opacity: 0.85; margin-top: 2px; }
     .fc-nav-row { max-width: 560px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .shortcut-hint { display: none; text-align: center; font-size: 11px; color: var(--text-muted); margin-top: 12px; }
-    @media (min-width: 680px) { .shortcut-hint { display: block; } }
+    @media (min-width: 720px) { .shortcut-hint { display: block; } }
     kbd { display: inline-block; padding: 2px 6px; border-radius: 6px; background: var(--surface-solid); border: 1px solid var(--border-strong); font-family: inherit; font-size: 10px; font-weight: 700; }
+
+    /* ===== Quiz ===== */
     .quiz-wrap { max-width: 640px; margin: 0 auto; }
     .quiz-settings-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 12px 16px; margin-bottom: 16px; border-radius: var(--radius-md); background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
     .seg-group { display: inline-flex; background: var(--surface-3); padding: 4px; border-radius: 11px; gap: 4px; }
-    .seg-btn { padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; color: var(--text-muted); transition: all .15s; }
+    .seg-btn { padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; color: var(--text-muted); transition: all 0.15s; }
     .seg-btn.active { background: var(--surface-solid); color: var(--primary); box-shadow: var(--shadow-sm); }
     .quiz-top-meta { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; font-size: 12px; font-weight: 700; color: var(--text-muted); }
     .quiz-streak-badge { padding: 4px 10px; border-radius: var(--radius-full); background: var(--warning-soft); color: var(--warning); font-weight: 800; }
     .quiz-prompt-box { margin: 18px 0 20px; }
-    .quiz-prompt-lbl { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--text-muted); margin-bottom: 6px; }
+    .quiz-prompt-lbl { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 6px; }
     .quiz-question-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .quiz-question-text { font-size: clamp(22px, 4.5vw, 30px); font-weight: 800; color: var(--text); line-height: 1.3; word-break: break-word; }
     .quiz-options { display: grid; gap: 10px; margin-bottom: 18px; }
-    .quiz-opt-btn { width: 100%; padding: 14px 16px; border-radius: var(--radius-md); background: var(--surface-2); border: 2px solid var(--border); display: flex; align-items: center; gap: 12px; text-align: left; font-size: 14px; font-weight: 600; color: var(--text); transition: all .15s; }
+    .quiz-opt-btn { width: 100%; padding: 14px 16px; border-radius: var(--radius-md); background: var(--surface-2); border: 2px solid var(--border); display: flex; align-items: center; gap: 12px; text-align: left; font-size: 14px; font-weight: 600; color: var(--text); transition: all 0.15s; }
     .quiz-opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
-    .quiz-opt-btn:active:not(:disabled) { transform: scale(.99); }
+    .quiz-opt-btn:active:not(:disabled) { transform: scale(0.99); }
     .opt-num { width: 28px; height: 28px; border-radius: 8px; background: var(--surface-solid); border: 1px solid var(--border-strong); display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; color: var(--text-muted); flex-shrink: 0; }
     .quiz-opt-btn.correct { border-color: var(--success); background: var(--success-soft); color: var(--success); font-weight: 700; }
     .quiz-opt-btn.correct .opt-num { background: var(--success); border-color: var(--success); color: #fff; }
     .quiz-opt-btn.wrong { border-color: var(--danger); background: var(--danger-soft); color: var(--danger); font-weight: 700; }
     .quiz-opt-btn.wrong .opt-num { background: var(--danger); border-color: var(--danger); color: #fff; }
-    .quiz-opt-btn.dimmed { opacity: .5; }
+    .quiz-opt-btn.dimmed { opacity: 0.5; }
     .quiz-feedback { padding: 14px 16px; border-radius: var(--radius-md); margin-bottom: 16px; border: 1px solid transparent; display: flex; align-items: flex-start; gap: 10px; }
-    .quiz-feedback.correct { background: var(--success-soft); border-color: rgba(16,185,129,.3); color: var(--success); }
-    .quiz-feedback.wrong { background: var(--danger-soft); border-color: rgba(239,68,68,.3); color: var(--danger); }
+    .quiz-feedback.correct { background: var(--success-soft); border-color: rgba(16, 185, 129, 0.3); color: var(--success); }
+    .quiz-feedback.wrong { background: var(--danger-soft); border-color: rgba(239, 68, 68, 0.3); color: var(--danger); }
     .quiz-feedback-title { font-size: 13px; font-weight: 800; }
     .quiz-feedback-ex { font-size: 12px; font-style: italic; color: var(--text-secondary); margin-top: 3px; }
+
     .summary-box { text-align: center; padding: 16px 8px; }
-    .summary-trophy { width: 72px; height: 72px; margin: 0 auto 14px; border-radius: 22px; background: linear-gradient(135deg, #f59e0b 0%, #ec4899 100%); display: flex; align-items: center; justify-content: center; font-size: 36px; box-shadow: 0 12px 24px -6px rgba(245,158,11,.4); }
+    .summary-trophy { width: 72px; height: 72px; margin: 0 auto 14px; border-radius: 22px; background: linear-gradient(135deg, #f59e0b 0%, #ec4899 100%); display: flex; align-items: center; justify-content: center; font-size: 36px; box-shadow: 0 12px 24px -6px rgba(245, 158, 11, 0.4); }
     .summary-title { font-size: 24px; font-weight: 800; margin-bottom: 4px; }
     .summary-sub { font-size: 13px; color: var(--text-muted); margin-bottom: 22px; }
     .stats-3-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 22px; }
     .stat-tile { padding: 16px 10px; border-radius: var(--radius-md); background: var(--surface-2); border: 1px solid var(--border); text-align: center; }
     .stat-tile-val { font-size: 22px; font-weight: 800; color: var(--primary); line-height: 1.2; }
-    .stat-tile-lbl { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--text-muted); margin-top: 4px; }
+    .stat-tile-lbl { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-top: 4px; }
+
+    /* ===== Match Game ===== */
     .match-wrap { max-width: 640px; margin: 0 auto; }
     .match-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
     .match-hud { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .hud-chip { padding: 7px 12px; border-radius: var(--radius-sm); background: var(--surface-3); font-size: 12px; font-weight: 800; color: var(--text); }
     .hud-chip.pairs { background: var(--success-soft); color: var(--success); }
     .match-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .match-col-header { text-align: center; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--text-muted); margin-bottom: 8px; }
+    .match-col-header { text-align: center; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 8px; }
     .match-col-list { display: flex; flex-direction: column; gap: 10px; }
-    .match-tile { width: 100%; min-height: 54px; padding: 12px 14px; border-radius: var(--radius-md); background: var(--surface-2); border: 2px solid var(--border); font-size: 13px; font-weight: 700; color: var(--text); text-align: center; word-break: break-word; transition: all .15s; }
+    .match-tile { width: 100%; min-height: 54px; padding: 12px 14px; border-radius: var(--radius-md); background: var(--surface-2); border: 2px solid var(--border); font-size: 13px; font-weight: 700; color: var(--text); text-align: center; word-break: break-word; transition: all 0.15s; }
     .match-tile:hover:not(:disabled) { border-color: var(--primary); }
-    .match-tile:active:not(:disabled) { transform: scale(.96); }
-    .match-tile.selected { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); box-shadow: 0 0 0 3px rgba(99,102,241,.2); }
-    .match-tile.matched { border-color: var(--success); background: var(--success-soft); color: var(--success); opacity: .72; }
-    .match-tile.wrong-flash { border-color: var(--danger); background: var(--danger-soft); color: var(--danger); animation: shake .35s ease; }
+    .match-tile:active:not(:disabled) { transform: scale(0.96); }
+    .match-tile.selected { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2); }
+    .match-tile.matched { border-color: var(--success); background: var(--success-soft); color: var(--success); opacity: 0.72; }
+    .match-tile.wrong-flash { border-color: var(--danger); background: var(--danger-soft); color: var(--danger); animation: shake 0.35s ease; }
     @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+
+    /* ===== Words List & Inputs ===== */
     .words-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
     .section-heading { font-size: 18px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
     .count-pill { padding: 2px 10px; border-radius: var(--radius-full); background: var(--primary-soft); color: var(--primary); font-size: 12px; font-weight: 800; }
     .words-controls { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
-    @media (min-width: 680px) { .words-controls { flex-direction: row; align-items: center; } }
+    @media (min-width: 720px) { .words-controls { flex-direction: row; align-items: center; } }
     .search-box { position: relative; flex: 1; }
     .search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; font-size: 14px; }
-    .input-field { width: 100%; padding: 11px 14px; border-radius: var(--radius-sm); background: var(--surface-2); border: 1.5px solid var(--border); font-family: inherit; font-size: 14px; color: var(--text); transition: border-color .15s, box-shadow .15s; }
-    .input-field:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+
+    .input-field {
+      width: 100%; padding: 11px 14px; border-radius: var(--radius-sm);
+      background: var(--surface-2); border: 1.5px solid var(--border);
+      font-family: inherit; font-size: 14px; color: var(--text);
+      transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+    }
+    .input-field:focus { outline: none; border-color: var(--primary); background: var(--surface-solid); box-shadow: 0 0 0 3px var(--primary-soft); }
     .search-box .input-field { padding-left: 38px; padding-right: 36px; }
     .clear-search-btn { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 24px; height: 24px; border-radius: 50%; background: var(--surface-3); color: var(--text-muted); font-size: 12px; display: inline-flex; align-items: center; justify-content: center; }
+
     .word-list { display: flex; flex-direction: column; gap: 10px; max-height: 540px; overflow-y: auto; padding-right: 4px; }
-    .word-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border-radius: var(--radius-md); background: var(--surface-2); border: 1px solid var(--border); transition: border-color .15s; }
+    .word-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border-radius: var(--radius-md); background: var(--surface-2); border: 1px solid var(--border); transition: border-color 0.15s, transform 0.15s; }
     .word-item:hover { border-color: var(--primary-light); }
     .word-item-left { display: flex; align-items: flex-start; gap: 12px; flex: 1; min-width: 0; }
     .word-item-info { flex: 1; min-width: 0; }
@@ -368,134 +472,213 @@
     .word-item-kh { font-size: 13px; font-weight: 600; color: var(--primary); margin-top: 2px; }
     .word-item-ex { font-size: 12px; font-style: italic; color: var(--text-muted); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .word-item-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-    .action-icon-btn { width: 34px; height: 34px; border-radius: 10px; background: var(--surface-solid); border: 1px solid var(--border); color: var(--text-secondary); display: inline-flex; align-items: center; justify-content: center; transition: all .15s; }
+    .action-icon-btn { width: 34px; height: 34px; border-radius: 10px; background: var(--surface-solid); border: 1px solid var(--border); color: var(--text-secondary); display: inline-flex; align-items: center; justify-content: center; transition: all 0.15s; }
     .action-icon-btn:hover { border-color: var(--primary); color: var(--primary); }
     .action-icon-btn.del:hover { border-color: var(--danger); background: var(--danger-soft); color: var(--danger); }
-    .action-icon-btn:active { transform: scale(.92); }
-    .load-more-btn { width: 100%; margin-top: 14px; padding: 12px; border-radius: var(--radius-sm); border: 2px dashed var(--border-strong); font-size: 12px; font-weight: 700; color: var(--text-muted); transition: all .15s; }
+    .action-icon-btn:active { transform: scale(0.92); }
+    .load-more-btn { width: 100%; margin-top: 14px; padding: 12px; border-radius: var(--radius-sm); border: 2px dashed var(--border-strong); font-size: 12px; font-weight: 700; color: var(--text-muted); transition: all 0.15s; }
     .load-more-btn:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
     .empty-box { text-align: center; padding: 36px 16px; color: var(--text-muted); }
     .empty-box .emoji { font-size: 40px; margin-bottom: 8px; }
+
+    /* ===== Import / Export ===== */
     .io-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 16px; }
     @media (min-width: 720px) { .io-grid { grid-template-columns: 1fr 1fr; } }
     .io-grid .bento-card { margin-top: 0; }
     .card-h3 { font-size: 16px; font-weight: 800; margin-bottom: 4px; }
-    .card-desc { font-size: 12px; color: var(--text-muted); margin-bottom: 16px; }
+    .card-desc { font-size: 12.5px; color: var(--text-muted); margin-bottom: 16px; }
     .export-btn-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .dropzone { display: block; border: 2px dashed var(--primary-light); border-radius: var(--radius-md); padding: 20px 16px; text-align: center; background: var(--primary-soft); cursor: pointer; margin-bottom: 12px; transition: border-color .15s, background .15s, transform .15s, box-shadow .15s; }
+    .dropzone { display: block; border: 2px dashed var(--primary-light); border-radius: var(--radius-md); padding: 20px 16px; text-align: center; background: var(--primary-soft); cursor: pointer; margin-bottom: 12px; transition: border-color 0.15s, background 0.15s, transform 0.15s, box-shadow 0.15s; }
     .dropzone:hover { border-color: var(--primary); }
-    .dropzone.dragover { border-color: var(--primary); background: var(--primary-soft); transform: scale(1.02); box-shadow: 0 8px 24px -6px rgba(99,102,241,.4); }
+    .dropzone.dragover { border-color: var(--primary); transform: scale(1.02); box-shadow: 0 8px 24px -6px rgba(99, 102, 241, 0.4); }
     .dropzone input[type="file"] { display: none; }
     .dropzone-title { font-size: 13px; font-weight: 800; color: var(--primary); margin-top: 4px; }
     .dropzone-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
-    .import-preview { padding: 10px 12px; border-radius: var(--radius-sm); background: var(--success-soft); border: 1px solid rgba(16,185,129,.3); color: var(--success); font-size: 12px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .import-preview { padding: 10px 12px; border-radius: var(--radius-sm); background: var(--success-soft); border: 1px solid rgba(16, 185, 129, 0.3); color: var(--success); font-size: 12px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .import-row { display: flex; gap: 8px; }
     .import-row select { flex: 1; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--surface-2); border: 1.5px solid var(--border); font-family: inherit; font-size: 12px; font-weight: 700; color: var(--text); }
     .code-wrap { position: relative; margin-top: 12px; }
     .code-pre { padding: 14px; border-radius: var(--radius-md); background: var(--surface-2); border: 1px solid var(--border); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; color: var(--text-secondary); overflow-x: auto; line-height: 1.6; }
-    .copy-sample-btn { position: absolute; top: 10px; right: 10px; padding: 6px 10px; border-radius: 8px; background: var(--surface-solid); border: 1px solid var(--border-strong); font-size: 11px; font-weight: 700; color: var(--text); box-shadow: var(--shadow-sm); }
-    .modal-backdrop { display: none; position: fixed; inset: 0; z-index: 100; background: rgba(9,13,22,.65); backdrop-filter: blur(6px); align-items: center; justify-content: center; padding: 16px; }
+    .copy-sample-btn { position: absolute; top: 10px; right: 10px; padding: 6px 10px; border-radius: 8px; background: var(--surface-solid); border: 1px solid var(--border-strong); font-size: 11px; font-weight: 700; color: var(--text); box-shadow: var(--shadow-sm); transition: all 0.15s; }
+    .copy-sample-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* ===== Modals ===== */
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; z-index: 100;
+      background: rgba(9, 13, 22, 0.65); backdrop-filter: blur(8px);
+      align-items: center; justify-content: center; padding: 16px;
+    }
     .modal-backdrop.open { display: flex; }
-    .modal-card { width: 100%; max-width: 430px; border-radius: var(--radius-lg); background: var(--surface-solid); border: 1px solid var(--border); padding: 24px; box-shadow: var(--shadow-modal); animation: popScale .2s cubic-bezier(.16,1,.3,1); }
-    @keyframes popScale { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: scale(1); } }
+    .modal-card {
+      width: 100%; max-width: 440px; border-radius: var(--radius-lg);
+      background: var(--surface-solid); border: 1px solid var(--border);
+      padding: 26px; box-shadow: var(--shadow-modal);
+      animation: popScale 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+    }
+    @keyframes popScale { from { opacity: 0; transform: scale(0.94) translateY(8px); } to { opacity: 1; transform: scale(1) translateY(0); } }
     .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
-    .modal-title { font-size: 17px; font-weight: 800; }
-    .form-group { margin-bottom: 14px; }
-    .form-label { display: block; font-size: 12px; font-weight: 700; color: var(--text-secondary); margin-bottom: 6px; }
+    .modal-title { font-size: 18px; font-weight: 800; }
+    .form-group { margin-bottom: 15px; }
+    .form-label { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 700; color: var(--text-secondary); margin-bottom: 6px; }
     .req-star { color: var(--danger); }
     .goal-presets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
-    .preset-btn { padding: 10px; border-radius: var(--radius-sm); background: var(--surface-2); border: 1.5px solid var(--border); font-size: 13px; font-weight: 800; color: var(--text); }
+    .preset-btn { padding: 10px; border-radius: var(--radius-sm); background: var(--surface-2); border: 1.5px solid var(--border); font-size: 13px; font-weight: 800; color: var(--text); transition: all 0.15s; }
     .preset-btn:hover { border-color: var(--primary); color: var(--primary); }
     .modal-footer { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+
+    /* ===== Enhanced Sign In / Sign Up & Account Modals ===== */
+    .auth-hero {
+      text-align: center; margin-bottom: 18px;
+    }
+    .auth-hero-badge {
+      width: 54px; height: 54px; margin: 0 auto 12px; border-radius: 18px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px; color: #fff;
+      box-shadow: 0 12px 24px -6px rgba(99, 102, 241, 0.45);
+    }
+    .auth-hero-title { font-size: 20px; font-weight: 800; color: var(--text); }
+    .auth-hero-sub { font-size: 12.5px; color: var(--text-muted); margin-top: 3px; }
+    .modal-close-abs {
+      position: absolute; top: 18px; right: 18px;
+    }
+
+    .auth-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+      background: var(--surface-3); border-radius: var(--radius-sm);
+      padding: 4px; margin-bottom: 18px;
+    }
+    .auth-tab {
+      padding: 9px 10px; border-radius: 9px; font-size: 13px; font-weight: 800;
+      color: var(--text-muted); transition: all 0.2s;
+    }
+    .auth-tab.active {
+      background: var(--surface-solid); color: var(--primary); box-shadow: var(--shadow-sm);
+    }
+
+    .input-icon-wrap { position: relative; }
+    .input-icon-wrap .left-ico {
+      position: absolute; left: 13px; top: 50%; transform: translateY(-50%);
+      color: var(--text-muted); font-size: 15px; pointer-events: none;
+    }
+    .input-icon-wrap .input-field { padding-left: 38px; padding-right: 40px; }
+    .pw-toggle-btn {
+      position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+      width: 28px; height: 28px; border-radius: 8px;
+      color: var(--text-muted); display: flex; align-items: center; justify-content: center;
+      font-size: 14px; transition: color 0.15s, background 0.15s;
+    }
+    .pw-toggle-btn:hover { color: var(--primary); background: var(--primary-soft); }
+
+    .forgot-link {
+      font-size: 11.5px; font-weight: 700; color: var(--primary);
+      transition: opacity 0.15s;
+    }
+    .forgot-link:hover { text-decoration: underline; }
+
     .auth-error {
-      padding: 10px 12px; border-radius: var(--radius-sm); background: var(--danger-soft);
-      border: 1px solid rgba(239,68,68,.3); color: var(--danger);
-      font-size: 12px; font-weight: 700; margin-bottom: 12px;
+      padding: 10px 13px; border-radius: var(--radius-sm); background: var(--danger-soft);
+      border: 1px solid rgba(239, 68, 68, 0.3); color: var(--danger);
+      font-size: 12px; font-weight: 700; margin-bottom: 14px;
+      display: flex; align-items: center; gap: 8px;
     }
-    .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 0; background: var(--surface-3); border-radius: var(--radius-sm); padding: 4px; margin-bottom: 18px; }
-    .auth-tab { padding: 9px; border-radius: 9px; font-size: 13px; font-weight: 800; color: var(--text-muted); transition: all .15s; }
-    .auth-tab.active { background: var(--surface-solid); color: var(--primary); box-shadow: var(--shadow-sm); }
-    .auth-user-card {
-      padding: 12px 14px; border-radius: var(--radius-sm); background: var(--primary-soft);
-      border: 1px solid rgba(99,102,241,.25); display: flex; align-items: center; gap: 10px; margin-bottom: 16px;
+    .auth-success-msg {
+      padding: 10px 13px; border-radius: var(--radius-sm); background: var(--success-soft);
+      border: 1px solid rgba(16, 185, 129, 0.3); color: var(--success);
+      font-size: 12px; font-weight: 700; margin-bottom: 14px;
+      display: flex; align-items: center; gap: 8px;
     }
-    .auth-user-card .avatar {
-      width: 40px; height: 40px; border-radius: 50%;
+
+    /* Account Profile Modal */
+    .account-profile-banner {
+      padding: 18px; border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--primary-soft) 0%, var(--accent-soft) 100%);
+      border: 1px solid rgba(99, 102, 241, 0.22);
+      display: flex; align-items: center; gap: 14px; margin-bottom: 16px;
+    }
+    .account-avatar-lg {
+      width: 52px; height: 52px; border-radius: 50%;
       background: linear-gradient(135deg, var(--primary), var(--accent));
       display: flex; align-items: center; justify-content: center;
-      font-size: 16px; font-weight: 800; color: #fff; flex-shrink: 0;
+      font-size: 20px; font-weight: 800; color: #fff; flex-shrink: 0;
+      box-shadow: 0 8px 18px -4px rgba(99, 102, 241, 0.45);
     }
-    .auth-user-card .info { flex: 1; min-width: 0; }
-    .auth-user-card .email { font-size: 13px; font-weight: 800; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .auth-user-card .status { font-size: 11px; color: var(--success); font-weight: 700; display: flex; align-items: center; gap: 4px; }
-    .auth-user-card .status::before { content: '●'; font-size: 8px; }
+    .account-details { flex: 1; min-width: 0; }
+    .account-name { font-size: 16px; font-weight: 800; color: var(--text); text-transform: capitalize; }
+    .account-email-txt { font-size: 12.5px; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .cloud-badge {
+      display: inline-flex; align-items: center; gap: 5px; margin-top: 5px;
+      padding: 3px 9px; border-radius: var(--radius-full);
+      background: var(--success-soft); color: var(--success);
+      font-size: 11px; font-weight: 800;
+    }
+    .cloud-badge::before { content: '●'; font-size: 8px; }
+
+    .account-mini-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px;
+    }
+    .account-mini-tile {
+      padding: 12px 8px; border-radius: var(--radius-sm);
+      background: var(--surface-2); border: 1px solid var(--border); text-align: center;
+    }
+    .account-mini-tile .val { font-size: 17px; font-weight: 800; color: var(--primary); }
+    .account-mini-tile .lbl { font-size: 10px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-top: 2px; }
+
+    /* Spinner & Sync Indicator */
+    .spinner {
+      width: 15px; height: 15px; border: 2px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #fff; border-radius: 50%; animation: spin 0.7s linear infinite;
+      display: inline-block;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
     .sync-indicator {
       position: fixed; top: 16px; right: 16px; z-index: 300;
       padding: 8px 14px; border-radius: var(--radius-full);
       background: var(--surface-solid); border: 1px solid var(--border);
       box-shadow: var(--shadow-lg); font-size: 12px; font-weight: 800;
       display: flex; align-items: center; gap: 6px; opacity: 0;
-      transform: translateY(-10px); transition: opacity .2s, transform .2s; pointer-events: none;
+      transform: translateY(-10px); transition: opacity 0.2s, transform 0.2s; pointer-events: none;
     }
     .sync-indicator.visible { opacity: 1; transform: translateY(0); }
     .sync-indicator.syncing { color: var(--primary); border-color: var(--primary); }
     .sync-indicator.synced { color: var(--success); border-color: var(--success); }
-    .sync-indicator .dot {
-      width: 8px; height: 8px; border-radius: 50%; background: currentColor;
-      animation: pulse 1s ease infinite;
+    .sync-indicator .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; animation: pulse 1s ease infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+    .toast-box {
+      position: fixed; bottom: 82px; left: 50%; transform: translateX(-50%) translateY(30px);
+      opacity: 0; pointer-events: none; z-index: 200; padding: 11px 20px;
+      border-radius: var(--radius-full); background: var(--text); color: var(--surface-solid);
+      font-size: 13px; font-weight: 700; box-shadow: var(--shadow-lg);
+      display: flex; align-items: center; gap: 8px; max-width: 90vw;
+      transition: opacity 0.25s, transform 0.25s;
     }
-    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .4; } }
-    .toast-box { position: fixed; bottom: 78px; left: 50%; transform: translateX(-50%) translateY(30px); opacity: 0; pointer-events: none; z-index: 200; padding: 11px 20px; border-radius: var(--radius-full); background: var(--text); color: var(--surface-solid); font-size: 13px; font-weight: 700; box-shadow: var(--shadow-lg); display: flex; align-items: center; gap: 8px; max-width: 90vw; transition: opacity .25s, transform .25s; }
-    @media (min-width: 680px) { .toast-box { bottom: 24px; } }
+    @media (min-width: 720px) { .toast-box { bottom: 24px; } }
     .toast-box.visible { opacity: 1; transform: translateX(-50%) translateY(0); }
     .toast-box.success { background: #059669; color: #fff; }
     .toast-box.error { background: #dc2626; color: #fff; }
-
-    /* ===== បន្ថែមសម្រាប់ប្រព័ន្ធក្រុមរៀន ===== */
-    .batch-badge {
-      display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px;
-      border-radius: var(--radius-full); background: var(--primary-soft); color: var(--primary);
-      font-size: 12px; font-weight: 800;
-    }
-    .batch-progress-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 12px 0; }
-    .batch-step-item { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: var(--radius-sm); background: var(--surface-2); border: 1px solid var(--border); font-size: 12px; font-weight: 700; }
-    .batch-step-item .step-icon { font-size: 16px; }
-    .batch-step-item.done { border-color: var(--success); background: var(--success-soft); color: var(--success); }
-    .batch-step-item.pending { opacity: .6; }
-    .review-word-chip {
-      display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
-      border-radius: var(--radius-full); background: var(--surface-3); font-size: 11px; font-weight: 700;
-      cursor: pointer; transition: all .15s;
-    }
-    .review-word-chip:hover { background: var(--primary-soft); color: var(--primary); }
-    .review-word-chip.mastered { background: var(--success-soft); color: var(--success); }
-    .word-item.batch-locked { opacity: .5; border-style: dashed; }
-    .batch-footer-bar {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 12px 16px; border-radius: var(--radius-md); background: var(--primary-soft);
-      border: 1px solid rgba(99,102,241,.2); margin-bottom: 14px; flex-wrap: wrap;
-    }
-    .batch-footer-bar .batch-info { font-size: 12px; font-weight: 700; color: var(--primary); }
-    .batch-footer-bar .batch-actions { display: flex; gap: 8px; }
   </style>
 </head>
 <body>
+  <!-- Cloud Sync Indicator -->
   <div class="sync-indicator" id="syncIndicator">
     <span class="dot"></span>
     <span id="syncText">Syncing...</span>
   </div>
 
   <div class="app-container">
+    <!-- Top Header -->
     <header class="topbar">
       <div class="brand">
-        <div class="brand-icon" aria-hidden="true">
-          <img src="./icons/icon-192x192.png" alt="English Learner" />
-        </div>
+        <div class="brand-icon" aria-hidden="true">📘</div>
         <div>
           <h1 class="brand-title">English Learner</h1>
           <p class="brand-sub kh">រៀនវាក្យសព្ទប្រចាំថ្ងៃ • Daily Vocabulary</p>
         </div>
       </div>
+
       <div class="topbar-metrics">
         <div class="metric-pill streak" title="Daily Learning Streak">
           <span>🔥</span><span class="val" id="headerStreak">0</span><span class="lbl">Days</span>
@@ -510,7 +693,7 @@
           <span>📲</span><span>Install</span>
         </button>
         <button type="button" id="authMainBtn" class="auth-btn" title="Sign In / Account">
-          <span>👤</span><span>Sign In</span>
+          <span>👤</span><span class="kh">ចូលគណនី • Sign In</span>
         </button>
         <button type="button" id="themeToggleBtn" class="theme-btn" aria-label="Toggle Light/Dark Mode" title="Toggle Theme">
           <span id="themeIcon">🌙</span>
@@ -518,7 +701,7 @@
       </div>
     </header>
 
-    <!-- ===== ផ្ទាំងគោលដៅថ្មីសម្រាប់ក្រុមរៀន ===== -->
+    <!-- Batch Goal Progress Banner -->
     <div class="goal-banner">
       <div class="goal-left">
         <div class="goal-ring-wrap">
@@ -532,7 +715,7 @@
           <div class="goal-title-row">
             <span class="goal-title kh" id="batchTitleLabel">🎯 ក្រុមរៀន • Learning Batch</span>
             <span class="goal-done-badge hidden" id="goalDoneBadge">✓ Completed!</span>
-            <span class="batch-badge" id="batchCounterBadge">ក្រុម 1</span>
+            <span class="batch-badge kh" id="batchCounterBadge">ក្រុមទី 1</span>
           </div>
           <div class="goal-bar-row">
             <div class="goal-track"><div class="goal-fill" id="goalBarFill"></div></div>
@@ -552,6 +735,7 @@
       </div>
     </div>
 
+    <!-- Desktop Navigation -->
     <nav class="desktop-nav" aria-label="Main Navigation">
       <button type="button" class="nav-btn active" data-tab="flashcards">
         <span>🃏 Flashcards</span>
@@ -564,27 +748,32 @@
         <span class="nav-badge" id="navWordsBadge">0</span>
       </button>
       <button type="button" class="nav-btn" data-tab="review"><span>🔄 Review</span></button>
-      <button type="button" class="nav-btn" data-tab="io"><span>💾 Import / Export</span></button>
+      <button type="button" class="nav-btn" data-tab="io"><span>💾 Backup</span></button>
     </nav>
 
+    <!-- Tab 1: Flashcards -->
     <section id="panel-flashcards" class="tab-panel active">
       <div class="batch-footer-bar" id="flashcardBatchBar">
-        <div class="batch-info">
-          <span id="fcBatchInfo">📚 កំពុងរៀនក្រុមទី 1 — 0/10 ពាក្យ</span>
+        <div class="batch-info kh">
+          <span id="fcBatchInfo">📚 កំពុងរៀនក្រុមទី 1 — 0/10 ពាក្យចេះហើយ</span>
         </div>
         <div class="batch-actions">
-          <button type="button" class="chip" id="fcStartNewBatchBtn" style="display:none;">▶️ ចាប់ផ្តើមក្រុមថ្មី</button>
+          <button type="button" class="btn btn-primary" id="fcStartNewBatchBtn" style="padding:7px 14px; font-size:12px; display:none;">
+            <span>▶️ ចាប់ផ្តើមក្រុមថ្មី</span>
+          </button>
         </div>
       </div>
+
       <div class="fc-toolbar">
         <div class="chip-group">
-          <button type="button" class="chip active" data-fc-filter="batch">📖 ក្រុមបច្ចុប្បន្ន (<span id="fcCountBatch">0</span>)</button>
+          <button type="button" class="chip active kh" data-fc-filter="batch">📖 ក្រុមបច្ចុប្បន្ន (<span id="fcCountBatch">0</span>)</button>
           <button type="button" class="chip" data-fc-filter="due">⏰ Review (<span id="fcCountDue">0</span>)</button>
           <button type="button" class="chip" data-fc-filter="all">All (<span id="fcCountAll">0</span>)</button>
           <button type="button" class="chip" data-fc-filter="learned">Learned (<span id="fcCountLearned">0</span>)</button>
         </div>
         <button type="button" class="chip" id="fcShuffleBtn"><span>🔀 Shuffle</span></button>
       </div>
+
       <div class="fc-progress-wrap">
         <div class="fc-progress-meta">
           <span>Card <strong id="fcCurrentIdx">1</strong> of <strong id="fcTotalIdx">0</strong></span>
@@ -592,6 +781,7 @@
         </div>
         <div class="progress-bar-bg"><div class="progress-bar-fill" id="fcProgressFill"></div></div>
       </div>
+
       <div class="flashcard-stage">
         <div class="flashcard-inner" id="flashcardBox" role="button" tabindex="0" aria-label="Flip flashcard">
           <div class="card-face card-front">
@@ -606,6 +796,7 @@
             <div class="card-center-body"><h2 class="fc-word-main" id="fcWordDisplay">Apple</h2></div>
             <div class="card-footer-hint kh">👆 ចុចលើកាតដើម្បីមើលអត្ថន័យ • Tap card to flip</div>
           </div>
+
           <div class="card-face card-back">
             <div class="card-header-row">
               <span class="kh" style="font-size:12px; font-weight:700; opacity:0.85;">អត្ថន័យ • Meaning</span>
@@ -623,6 +814,7 @@
           </div>
         </div>
       </div>
+
       <div class="srs-section">
         <div class="srs-label kh">វាយតម្លៃការចងចាំ • Rate Memory Recall</div>
         <div class="srs-grid">
@@ -640,15 +832,18 @@
           </button>
         </div>
       </div>
+
       <div class="fc-nav-row">
         <button type="button" class="btn btn-secondary" id="fcPrevBtn"><span>← Previous</span></button>
         <button type="button" class="btn btn-primary" id="fcNextBtn"><span>Next Card →</span></button>
       </div>
+
       <p class="shortcut-hint">
         Shortcuts: <kbd>Space</kbd> Flip · <kbd>←</kbd> <kbd>→</kbd> Navigate · <kbd>S</kbd> Speak · <kbd>1</kbd> Hard · <kbd>2</kbd> Good · <kbd>3</kbd> Easy
       </p>
     </section>
 
+    <!-- Tab 2: Quiz -->
     <section id="panel-quiz" class="tab-panel">
       <div class="quiz-wrap">
         <div class="quiz-settings-bar">
@@ -658,6 +853,7 @@
           </div>
           <span class="kh" style="font-size:12px; font-weight:700; color:var(--text-muted);">+10 XP សម្រាប់ចម្លើយត្រឹមត្រូវនីមួយៗ</span>
         </div>
+
         <div class="bento-card" id="quizActiveCard">
           <div class="quiz-top-meta">
             <span>Question <strong id="quizQNum" style="color:var(--primary);">1</strong> / <span id="quizQTotal">10</span></span>
@@ -681,6 +877,7 @@
           </div>
           <button type="button" class="btn btn-primary btn-full hidden" id="quizNextBtn"><span>Next Question →</span></button>
         </div>
+
         <div class="bento-card hidden" id="quizSummaryCard">
           <div class="summary-box">
             <div class="summary-trophy">🏆</div>
@@ -697,6 +894,7 @@
       </div>
     </section>
 
+    <!-- Tab 3: Match -->
     <section id="panel-match" class="tab-panel">
       <div class="match-wrap">
         <div class="bento-card" id="matchBoardCard">
@@ -722,6 +920,7 @@
             </div>
           </div>
         </div>
+
         <div class="bento-card hidden" id="matchCompleteCard">
           <div class="summary-box">
             <div class="summary-trophy" style="background:linear-gradient(135deg, #10b981 0%, #0ea5e9 100%);">⚡</div>
@@ -737,6 +936,7 @@
       </div>
     </section>
 
+    <!-- Tab 4: My Words -->
     <section id="panel-words" class="tab-panel">
       <div class="bento-card">
         <div class="words-header">
@@ -746,9 +946,10 @@
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button type="button" class="btn btn-primary" id="openAddWordBtn"><span>➕ Add Word</span></button>
-            <button type="button" class="btn btn-danger" id="deleteAllWordsBtn"><span>🗑️ លុបទាំងអស់</span></button>
+            <button type="button" class="btn btn-danger-outline kh" id="deleteAllWordsBtn"><span>🗑️ លុបទាំងអស់</span></button>
           </div>
         </div>
+
         <div class="words-controls">
           <div class="search-box">
             <span class="search-icon">🔍</span>
@@ -762,29 +963,31 @@
             <button type="button" class="seg-btn" data-list-filter="learned">Learned</button>
           </div>
         </div>
+
         <div class="word-list" id="wordsListContainer"></div>
         <button type="button" class="load-more-btn hidden" id="loadMoreWordsBtn">Load More Words</button>
       </div>
     </section>
 
-    <!-- ===== ផ្ទាំង REVIEW ថ្មី ===== -->
+    <!-- Tab 5: Review -->
     <section id="panel-review" class="tab-panel">
       <div class="bento-card">
-        <h2 class="section-heading">🔄 Review — រំលឹកពាក្យដែលរៀនរួច</h2>
+        <h2 class="section-heading kh">🔄 Review — រំលឹកពាក្យដែលរៀនរួច</h2>
         <p class="card-desc kh">ពាក្យដែលអ្នកបានរៀនរួចហើយ ត្រូវបានរំលឹកឡើងវិញតាមកាលវិភាគ SRS</p>
         <div class="stats-3-grid" style="margin-bottom:18px;">
           <div class="stat-tile"><div class="stat-tile-val" id="reviewTotalLearned">0</div><div class="stat-tile-lbl">Learned</div></div>
           <div class="stat-tile"><div class="stat-tile-val" style="color:var(--warning);" id="reviewDueCount">0</div><div class="stat-tile-lbl">Due Now</div></div>
-          <div class="stat-tile"><div class="stat-tile-val" style="color:var(--success);" id="reviewMasteredCount">0</div><div class="stat-tile-lbl">Mastered</div></div>
+          <div class="stat-tile"><div class="stat-tile-val" style="color:var(--success);" id="reviewMasteredCount">0</div><div class="stat-tile-lbl">Batch Mastered</div></div>
         </div>
         <div class="batch-footer-bar" style="margin-bottom:14px;">
           <div class="batch-info kh">ចុច "ចាប់ផ្តើម Review" ដើម្បីរំលឹកពាក្យដែលដល់ពេល</div>
-          <button type="button" class="btn btn-primary" id="startReviewBtn"><span>▶️ ចាប់ផ្តើម Review</span></button>
+          <button type="button" class="btn btn-primary kh" id="startReviewBtn"><span>▶️ ចាប់ផ្តើម Review</span></button>
         </div>
         <div id="reviewWordList" class="word-list"></div>
       </div>
     </section>
 
+    <!-- Tab 6: Import / Export -->
     <section id="panel-io" class="tab-panel">
       <div class="bento-card">
         <h3 class="card-h3">📊 Vocabulary Overview</h3>
@@ -795,6 +998,7 @@
           <div class="stat-tile"><div class="stat-tile-val" style="color:var(--warning);" id="ioTotalXp">0</div><div class="stat-tile-lbl">Total XP</div></div>
         </div>
       </div>
+
       <div class="io-grid">
         <div class="bento-card" style="display:flex; flex-direction:column; justify-content:space-between;">
           <div>
@@ -806,6 +1010,7 @@
             <button type="button" class="btn btn-info" id="exportCsvBtn"><span>📊 Export CSV</span></button>
           </div>
         </div>
+
         <div class="bento-card">
           <h3 class="card-h3">📥 Import Vocabulary</h3>
           <p class="card-desc kh">បញ្ចូលពាក្យពីឯកសារ .json ឬ .csv របស់អ្នក</p>
@@ -824,10 +1029,11 @@
               <option value="merge">🔀 Merge (Keep existing)</option>
               <option value="replace">♻️ Replace All</option>
             </select>
-            <button type="button" class="btn btn-warning" id="importConfirmBtn"><span>📥 Import</span></button>
+            <button type="button" class="btn btn-warning" id="importConfirmBtn" disabled><span>📥 Import</span></button>
           </div>
         </div>
       </div>
+
       <div class="bento-card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
           <div>
@@ -847,6 +1053,7 @@
     </section>
   </div>
 
+  <!-- Mobile Bottom Navigation -->
   <nav class="mobile-nav" aria-label="Mobile Navigation">
     <button type="button" class="mobile-nav-btn active" data-tab="flashcards"><span class="mobile-nav-icon">🃏</span><span>Cards</span></button>
     <button type="button" class="mobile-nav-btn" data-tab="quiz"><span class="mobile-nav-icon">✏️</span><span>Quiz</span></button>
@@ -856,56 +1063,109 @@
     <button type="button" class="mobile-nav-btn" data-tab="io"><span class="mobile-nav-icon">💾</span><span>Backup</span></button>
   </nav>
 
-  <!-- ===== Modals (ដូចដើម + បន្ថែម) ===== -->
+  <!-- ===== Modal: Sign In / Sign Up ===== -->
   <div class="modal-backdrop" id="authModal">
     <div class="modal-card">
-      <div class="modal-header">
-        <h3 class="modal-title" id="authTitle">ចូលប្រើប្រាស់</h3>
-        <button type="button" class="icon-btn-sm" id="closeAuthModalBtn" aria-label="Close">✕</button>
+      <button type="button" class="icon-btn-sm modal-close-abs" id="closeAuthModalBtn" aria-label="Close">✕</button>
+
+      <div class="auth-hero">
+        <div class="auth-hero-badge" id="authHeroIcon">🔐</div>
+        <h3 class="auth-hero-title kh" id="authTitle">ស្វាគមន៍ការត្រឡប់មកវិញ</h3>
+        <p class="auth-hero-sub kh" id="authSubtitle">ចូលគណនីដើម្បីរក្សាទុកទិន្នន័យសិក្សាលើ Cloud</p>
       </div>
+
       <div class="auth-tabs" id="authTabs">
-        <button type="button" class="auth-tab active" id="authTabSignIn">Sign In</button>
-        <button type="button" class="auth-tab" id="authTabSignUp">Sign Up</button>
+        <button type="button" class="auth-tab active kh" id="authTabSignIn">ចូលគណនី • Sign In</button>
+        <button type="button" class="auth-tab kh" id="authTabSignUp">បង្កើតគណនី • Sign Up</button>
       </div>
-      <div class="auth-error hidden" id="authError"></div>
+
+      <div class="auth-error hidden" id="authError">
+        <span>⚠️</span><span id="authErrorText">Error message</span>
+      </div>
+      <div class="auth-success-msg hidden" id="authSuccess">
+        <span>✅</span><span id="authSuccessText">Success message</span>
+      </div>
+
       <form id="authForm">
         <div class="form-group">
-          <label class="form-label" for="authEmail">អ៊ីមែល • Email</label>
-          <input type="email" class="input-field" id="authEmail" placeholder="you@example.com" autocomplete="email" required />
+          <label class="form-label kh" for="authEmail">អ៊ីមែល • Email Address</label>
+          <div class="input-icon-wrap">
+            <span class="left-ico">✉️</span>
+            <input type="email" class="input-field" id="authEmail" placeholder="name@example.com" autocomplete="email" required />
+          </div>
         </div>
+
         <div class="form-group">
-          <label class="form-label" for="authPassword">ពាក្យសម្ងាត់ • Password</label>
-          <input type="password" class="input-field" id="authPassword" placeholder="យ៉ាងតិច 6 តួអក្សរ" autocomplete="current-password" required minlength="6" />
+          <label class="form-label kh" for="authPassword">
+            <span>ពាក្យសម្ងាត់ • Password</span>
+            <button type="button" class="forgot-link kh" id="authForgotBtn">ភ្លេចពាក្យសម្ងាត់?</button>
+          </label>
+          <div class="input-icon-wrap">
+            <span class="left-ico">🔑</span>
+            <input type="password" class="input-field" id="authPassword" placeholder="យ៉ាងតិច 6 តួអក្សរ" autocomplete="current-password" required minlength="6" />
+            <button type="button" class="pw-toggle-btn" id="togglePasswordBtn" aria-label="Show password" title="Show/Hide Password">👁️</button>
+          </div>
         </div>
-        <button type="submit" class="btn btn-primary btn-full" id="authSubmitBtn"><span>ចូល</span></button>
+
+        <div class="form-group hidden" id="authConfirmGroup">
+          <label class="form-label kh" for="authConfirmPassword">បញ្ជាក់ពាក្យសម្ងាត់ • Confirm Password</label>
+          <div class="input-icon-wrap">
+            <span class="left-ico">🛡️</span>
+            <input type="password" class="input-field" id="authConfirmPassword" placeholder="វាយពាក្យសម្ងាត់ម្តងទៀត" autocomplete="new-password" minlength="6" />
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full kh" id="authSubmitBtn" style="padding:13px 18px; font-size:14px;">
+          <span>ចូលប្រើប្រាស់ • Sign In</span>
+        </button>
       </form>
-      <div class="modal-footer" style="margin-top:14px;">
-        <button type="button" class="btn btn-ghost" id="authCancelBtn">Cancel</button>
-        <button type="button" class="btn btn-ghost" id="authForgotBtn">Forgot?</button>
-      </div>
     </div>
   </div>
 
+  <!-- ===== Modal: User Account & Logout ===== -->
   <div class="modal-backdrop" id="accountModal">
     <div class="modal-card">
       <div class="modal-header">
-        <h3 class="modal-title">គណនីរបស់អ្នក</h3>
+        <h3 class="modal-title kh">👤 គណនីរបស់អ្នក • Account</h3>
         <button type="button" class="icon-btn-sm" id="closeAccountModalBtn" aria-label="Close">✕</button>
       </div>
-      <div class="auth-user-card">
-        <div class="avatar" id="accountAvatar">U</div>
-        <div class="info">
-          <div class="email" id="accountEmail">user@example.com</div>
-          <div class="status">Synced with Cloud</div>
+
+      <div class="account-profile-banner">
+        <div class="account-avatar-lg" id="accountAvatar">U</div>
+        <div class="account-details">
+          <div class="account-name" id="accountDisplayName">Learner</div>
+          <div class="account-email-txt" id="accountEmail">user@example.com</div>
+          <div class="cloud-badge">Cloud Sync Active</div>
         </div>
       </div>
-      <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:18px;">
-        <button type="button" class="btn btn-secondary btn-full" id="accountSyncBtn"><span>🔄 Sync Now</span></button>
-        <button type="button" class="btn btn-danger btn-full" id="accountSignOutBtn"><span>🚪 ចាកចេញ</span></button>
+
+      <div class="account-mini-stats">
+        <div class="account-mini-tile">
+          <div class="val" id="accStatXp">0</div>
+          <div class="lbl">Total XP</div>
+        </div>
+        <div class="account-mini-tile">
+          <div class="val" style="color:var(--success);" id="accStatLearned">0</div>
+          <div class="lbl">Learned</div>
+        </div>
+        <div class="account-mini-tile">
+          <div class="val" style="color:var(--warning);" id="accStatStreak">0</div>
+          <div class="lbl">Day Streak</div>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <button type="button" class="btn btn-secondary btn-full kh" id="accountSyncBtn">
+          <span>🔄 ធ្វើសមកាលកម្មឥឡូវនេះ • Sync Now</span>
+        </button>
+        <button type="button" class="btn btn-danger btn-full kh" id="accountSignOutBtn">
+          <span>🚪 ចាកចេញពីគណនី • Sign Out</span>
+        </button>
       </div>
     </div>
   </div>
 
+  <!-- ===== Modal: Add / Edit Word ===== -->
   <div class="modal-backdrop" id="wordModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -934,7 +1194,7 @@
     </div>
   </div>
 
-  <!-- ===== Modal កំណត់ទំហំក្រុម ===== -->
+  <!-- ===== Modal: Batch Size Settings ===== -->
   <div class="modal-backdrop" id="goalModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -959,10 +1219,11 @@
     </div>
   </div>
 
+  <!-- ===== Modal: Custom Confirm Dialog ===== -->
   <div class="modal-backdrop" id="confirmModal">
-    <div class="modal-card" style="max-width:380px;">
-      <h3 class="modal-title" id="confirmTitle" style="margin-bottom:8px;">Are you sure?</h3>
-      <p class="card-desc" id="confirmMessage" style="font-size:13px; line-height:1.55;"></p>
+    <div class="modal-card" style="max-width:390px;">
+      <h3 class="modal-title kh" id="confirmTitle" style="margin-bottom:8px;">តើអ្នកប្រាកដឬទេ?</h3>
+      <p class="card-desc kh" id="confirmMessage" style="font-size:13px; line-height:1.6;"></p>
       <div class="modal-footer">
         <button type="button" class="btn btn-ghost" id="confirmCancelBtn">Cancel</button>
         <button type="button" class="btn btn-danger" id="confirmAcceptBtn">Confirm</button>
@@ -970,11 +1231,12 @@
     </div>
   </div>
 
+  <!-- Toast Notification -->
   <div class="toast-box" id="toastBox" role="status" aria-live="polite">
     <span id="toastIcon">✨</span><span id="toastMsg">Message</span>
   </div>
 
-  <!-- Firebase SDK ដូចដើម -->
+  <!-- Firebase SDK -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
     import {
@@ -994,6 +1256,7 @@
       appId: "1:233666015817:web:1aebf9450bec35c7950598",
       measurementId: "G-WXC6ML3M2S"
     };
+
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
@@ -1012,7 +1275,7 @@
     (function () {
       'use strict';
 
-      // ============ ទិន្នន័យដើម ============
+      // ============ Default Vocabulary & Sample Formats ============
       const DEFAULT_WORDS = [
         { word: 'Apple', meaning: 'ផ្លែប៉ោម', example: 'I eat an apple every day.' },
         { word: 'Beautiful', meaning: 'ស្រស់ស្អាត', example: 'She is a beautiful girl.' },
@@ -1030,31 +1293,38 @@
         { word: 'Nature', meaning: 'ធម្មជាតិ', example: 'I love nature.' },
         { word: 'Ocean', meaning: 'មហាសមុទ្រ', example: 'The ocean is deep.' }
       ];
-      const SAMPLE_JSON = `[\n  {\n    "word": "Apple",\n    "meaning": "ផ្លែប៉ោម",\n    "example": "I eat an apple every day."\n  }\n]`;
-      const SAMPLE_CSV = `word,meaning,example\nApple,ផ្លែប៉ោម,I eat an apple every day.`;
+
+      const SAMPLE_JSON = `[\n  {\n    "word": "Apple",\n    "meaning": "ផ្លែប៉ោម",\n    "example": "I eat an apple every day."\n  },\n  {\n    "word": "Knowledge",\n    "meaning": "ចំណេះដឹង",\n    "example": "Knowledge is power."\n  }\n]`;
+      const SAMPLE_CSV = `word,meaning,example\nApple,ផ្លែប៉ោម,I eat an apple every day.\nKnowledge,ចំណេះដឹង,Knowledge is power.`;
+
       const DAY_MS = 24 * 60 * 60 * 1000;
       const PAGE_SIZE = 25;
 
-      // ============ ស្ថានភាពកម្មវិធី ============
+      // ============ Application State ============
       let words = [];
       let score = 0;
+      let streak = 0;
+      let lastStudyDate = '';
       let learnedWords = new Set();
       let srsMap = {};
-      
-      // ==== ប្រព័ន្ធក្រុមរៀន (Batch Learning) ====
-      let batchSize = 10;          // ចំនួនពាក្យក្នុងមួយក្រុម (អាចកំណត់បាន)
-      let currentBatchWords = [];  // ពាក្យក្នុងក្រុមបច្ចុប្បន្ន
-      let currentBatchIndex = 0;   // លេខក្រុមបច្ចុប្បន្ន (ចាប់ពី 0)
-      let batchMastery = {};       // { wordStr: { flashcard: bool, quiz: bool, masteredAt: number } }
-      let batchCompleted = false;  // តើក្រុមបច្ចុប្បន្នចប់ហើយឬនៅ
-      
+
+      // Batch Learning State
+      let batchSize = 10;
+      let currentBatchWords = [];
+      let currentBatchIndex = 0;
+      let batchMastery = {};
+      let batchCompleted = false;
+
+      // Feature States
       let fcDeck = [], fcIndex = 0, fcFilter = 'batch', fcShuffled = false;
       let quizDir = 'en-kh', quizList = [], quizIdx = 0, quizStreak = 0, quizBestStreak = 0, quizCorrect = 0, quizEarnedXp = 0;
-      let quizSource = 'batch'; // 'batch' ឬ 'review'
+      let quizSource = 'batch';
       let matchSet = [], matchSelLeft = null, matchSelRight = null, matchDoneSet = new Set(), matchTimerId = null, matchStartMs = 0, matchErrors = 0;
       let listFilter = 'all', listQuery = '', listFiltered = [], listRendered = 0;
       let stagedImportWords = null, guideMode = 'json';
       let deferredPrompt = null;
+
+      // Firebase Auth State
       let currentUser = null;
       let firebaseReady = false;
       let saveTimeout = null;
@@ -1063,32 +1333,60 @@
 
       const $ = (id) => document.getElementById(id);
 
+      // ============ Helper Functions ============
       function getDateStr(offsetDays = 0) {
         const d = new Date(Date.now() + offsetDays * DAY_MS);
-        return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
       }
+
       function escapeHtml(str) {
         const div = document.createElement('div');
         div.textContent = str == null ? '' : String(str);
         return div.innerHTML;
       }
 
-      // ============ មុខងារជំនួយ ============
+      function recordDailyActivity() {
+        const today = getDateStr(0);
+        const yesterday = getDateStr(-1);
+        if (lastStudyDate === today) return;
+        if (lastStudyDate === yesterday) {
+          streak = (streak || 0) + 1;
+        } else {
+          streak = 1;
+        }
+        lastStudyDate = today;
+        saveToLocalStorage();
+        updateAllCounters();
+      }
+
+      function validateStreakOnLoad() {
+        if (!lastStudyDate) return;
+        const today = getDateStr(0);
+        const yesterday = getDateStr(-1);
+        if (lastStudyDate !== today && lastStudyDate !== yesterday) {
+          streak = 0;
+        }
+      }
+
+      // ============ Theme Management ============
       function applyTheme(theme) {
         document.documentElement.setAttribute('data-theme', theme);
         localStorage.setItem('theme', theme);
         $('themeIcon').textContent = theme === 'dark' ? '☀️' : '🌙';
       }
+
       function initTheme() {
         const saved = localStorage.getItem('theme');
         if (saved === 'dark' || saved === 'light') applyTheme(saved);
         else applyTheme(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
       }
+
       $('themeToggleBtn').addEventListener('click', () => {
         const cur = document.documentElement.getAttribute('data-theme') || 'light';
         applyTheme(cur === 'dark' ? 'light' : 'dark');
       });
 
+      // ============ Toast, Sync & Confirm UI ============
       function showToast(msg, type = 'default') {
         const box = $('toastBox'), icon = $('toastIcon'), text = $('toastMsg');
         box.className = 'toast-box';
@@ -1107,7 +1405,7 @@
         $('syncText').textContent = text;
         clearTimeout(ind._timer);
         if (status === 'synced') {
-          ind._timer = setTimeout(() => ind.classList.remove('visible'), 1500);
+          ind._timer = setTimeout(() => ind.classList.remove('visible'), 1600);
         }
       }
 
@@ -1123,28 +1421,35 @@
             modal.classList.remove('open');
             okBtn.removeEventListener('click', onOk);
             cancelBtn.removeEventListener('click', onCancel);
+            modal.removeEventListener('click', onBackdrop);
             resolve(a);
           };
           const onOk = () => finish(true);
           const onCancel = () => finish(false);
+          const onBackdrop = (e) => { if (e.target === modal) finish(false); };
           okBtn.addEventListener('click', onOk);
           cancelBtn.addEventListener('click', onCancel);
+          modal.addEventListener('click', onBackdrop);
         });
       }
 
       function speakText(text, rate = 1.0) {
         if (!text) return;
-        if (!('speechSynthesis' in window)) { showToast('Audio not supported', 'error'); return; }
+        if (!('speechSynthesis' in window)) { showToast('Audio not supported on this device', 'error'); return; }
         window.speechSynthesis.cancel();
         const u = new SpeechSynthesisUtterance(text);
-        u.lang = 'en-US'; u.rate = rate;
+        u.lang = 'en-US';
+        u.rate = rate;
         window.speechSynthesis.speak(u);
       }
 
-      // ============ Serialization ============
+      // ============ Data Persistence (Local & Firebase Cloud) ============
       function serializeState() {
         return {
-          words, score,
+          words,
+          score,
+          streak,
+          lastStudyDate,
           learnedWords: Array.from(learnedWords),
           srsMap,
           batchSize,
@@ -1158,8 +1463,10 @@
 
       function applyState(data) {
         if (!data) return;
-        if (Array.isArray(data.words)) words = data.words;
+        if (Array.isArray(data.words) && data.words.length > 0) words = data.words;
         if (typeof data.score === 'number') score = data.score;
+        if (typeof data.streak === 'number') streak = data.streak;
+        if (typeof data.lastStudyDate === 'string') lastStudyDate = data.lastStudyDate;
         if (Array.isArray(data.learnedWords)) learnedWords = new Set(data.learnedWords);
         if (data.srsMap && typeof data.srsMap === 'object') srsMap = data.srsMap;
         if (typeof data.batchSize === 'number') batchSize = Math.max(1, data.batchSize);
@@ -1167,6 +1474,9 @@
         if (typeof data.currentBatchIndex === 'number') currentBatchIndex = data.currentBatchIndex;
         if (data.batchMastery && typeof data.batchMastery === 'object') batchMastery = data.batchMastery;
         if (typeof data.batchCompleted === 'boolean') batchCompleted = data.batchCompleted;
+
+        validateStreakOnLoad();
+        ensureValidBatch();
         updateAllCounters();
         buildFlashcardDeck();
         refreshWordList(true);
@@ -1178,6 +1488,7 @@
           const state = serializeState();
           localStorage.setItem('englishWords', JSON.stringify(state.words));
           localStorage.setItem('englishScore', String(state.score));
+          localStorage.setItem('englishStreak', JSON.stringify({ streak: state.streak, lastStudyDate: state.lastStudyDate }));
           localStorage.setItem('englishLearned', JSON.stringify(state.learnedWords));
           localStorage.setItem('englishSRS', JSON.stringify(state.srsMap));
           localStorage.setItem('englishBatchData', JSON.stringify({
@@ -1192,17 +1503,26 @@
           if (rawWords) {
             const parsed = JSON.parse(rawWords);
             words = Array.isArray(parsed) && parsed.length ? parsed : [...DEFAULT_WORDS];
-          } else { words = [...DEFAULT_WORDS]; }
-          
+          } else {
+            words = [...DEFAULT_WORDS];
+          }
+
           const rawScore = localStorage.getItem('englishScore');
           score = rawScore ? (parseInt(rawScore, 10) || 0) : 0;
-          
+
+          const rawStreak = localStorage.getItem('englishStreak');
+          if (rawStreak) {
+            const st = JSON.parse(rawStreak);
+            streak = st.streak || 0;
+            lastStudyDate = st.lastStudyDate || '';
+          }
+
           const rawLearned = localStorage.getItem('englishLearned');
           learnedWords = rawLearned ? new Set(JSON.parse(rawLearned)) : new Set();
-          
+
           const rawSrs = localStorage.getItem('englishSRS');
           srsMap = rawSrs ? JSON.parse(rawSrs) : {};
-          
+
           const rawBatch = localStorage.getItem('englishBatchData');
           if (rawBatch) {
             const bd = JSON.parse(rawBatch);
@@ -1233,58 +1553,286 @@
             showSync('synced', 'Synced');
           } catch (e) {
             console.error('Cloud save failed:', e);
-            showSync('synced', 'Sync failed');
+            showSync('synced', 'Sync error');
           }
         }, 800);
       }
 
       async function loadFromCloud(uid) {
         try {
-          showSync('syncing', 'Loading...');
+          showSync('syncing', 'Loading Cloud...');
           const fb = window._fb;
           const snap = await fb.getDoc(fb.doc(fb.db, 'users', uid));
           if (snap.exists()) {
             applyState(snap.data());
             saveToLocalStorage();
-            showSync('synced', 'Loaded from Cloud');
+            showSync('synced', 'Cloud Loaded');
             return true;
-          } else { showSync('synced', 'New account'); return false; }
+          } else {
+            // New cloud user: upload current local progress
+            scheduleCloudSave();
+            showSync('synced', 'Cloud Ready');
+            return false;
+          }
         } catch (e) {
           console.error('Cloud load failed:', e);
-          showSync('synced', 'Load failed');
+          showSync('synced', 'Offline Mode');
           return false;
         }
       }
 
       async function syncNow() {
-        if (!currentUser) { showToast('Please sign in first', 'error'); return; }
+        if (!currentUser) { showToast('សូមចូលគណនីជាមុនសិន • Please sign in first', 'error'); return; }
         if (isSyncing) return;
         isSyncing = true;
         try {
-          await loadFromCloud(currentUser.uid);
-          await new Promise(r => setTimeout(r, 300));
-          scheduleCloudSave();
-          showToast('Synced with cloud!', 'success');
-        } catch (e) { showToast('Sync failed', 'error'); }
-        finally { isSyncing = false; }
+          showSync('syncing', 'Syncing...');
+          const fb = window._fb;
+          await fb.setDoc(fb.doc(fb.db, 'users', currentUser.uid), {
+            ...serializeState(),
+            email: currentUser.email,
+            updatedAt: fb.serverTimestamp()
+          }, { merge: true });
+          showSync('synced', 'Synced!');
+          showToast('ធ្វើសមកាលកម្មទិន្នន័យជោគជ័យ! • Cloud Synced!', 'success');
+        } catch (e) {
+          showToast('ការធ្វើសមកាលកម្មបរាជ័យ • Sync failed', 'error');
+        } finally {
+          isSyncing = false;
+        }
       }
 
-      // ============ មុខងារក្រុមរៀន ============
-      
-      /**
-       * ពិនិត្យថាតើពាក្យមួយ "ចេះ" ហើយឬនៅ
-       * លក្ខខណ្ឌ: ត្រូវឆ្លងកាត់ Flashcard (Good/Easy) និង Quiz (ត្រូវ)
-       */
+      // ============ Authentication UI & Firebase Auth Logic ============
+      function openAuthModal(signUp = false) {
+        isSignUpMode = signUp;
+        updateAuthModalUI();
+        $('authError').classList.add('hidden');
+        $('authSuccess').classList.add('hidden');
+        $('authModal').classList.add('open');
+        setTimeout(() => $('authEmail').focus(), 60);
+      }
+
+      function closeAuthModal() {
+        $('authModal').classList.remove('open');
+      }
+
+      function updateAuthModalUI() {
+        $('authTabSignIn').classList.toggle('active', !isSignUpMode);
+        $('authTabSignUp').classList.toggle('active', isSignUpMode);
+
+        if (isSignUpMode) {
+          $('authHeroIcon').textContent = '✨';
+          $('authTitle').textContent = 'បង្កើតគណនីថ្មី • Create Account';
+          $('authSubtitle').textContent = 'ចុះឈ្មោះដើម្បីរក្សាទុកវឌ្ឍនភាពសិក្សារបស់អ្នកជារៀងរហូត';
+          $('authConfirmGroup').classList.remove('hidden');
+          $('authConfirmPassword').required = true;
+          $('authForgotBtn').classList.add('hidden');
+          $('authPassword').setAttribute('autocomplete', 'new-password');
+          $('authSubmitBtn').innerHTML = '<span>🚀 បង្កើតគណនី • Sign Up</span>';
+        } else {
+          $('authHeroIcon').textContent = '🔐';
+          $('authTitle').textContent = 'ស្វាគមន៍ការត្រឡប់មកវិញ';
+          $('authSubtitle').textContent = 'ចូលគណនីដើម្បីភ្ជាប់ទិន្នន័យសិក្សាលើ Cloud';
+          $('authConfirmGroup').classList.add('hidden');
+          $('authConfirmPassword').required = false;
+          $('authForgotBtn').classList.remove('hidden');
+          $('authPassword').setAttribute('autocomplete', 'current-password');
+          $('authSubmitBtn').innerHTML = '<span>🔓 ចូលប្រើប្រាស់ • Sign In</span>';
+        }
+      }
+
+      function showAuthError(msg) {
+        $('authSuccess').classList.add('hidden');
+        $('authErrorText').textContent = msg;
+        $('authError').classList.remove('hidden');
+      }
+
+      function showAuthSuccess(msg) {
+        $('authError').classList.add('hidden');
+        $('authSuccessText').textContent = msg;
+        $('authSuccess').classList.remove('hidden');
+      }
+
+      function formatFirebaseError(err) {
+        const code = err?.code || '';
+        if (code.includes('invalid-credential') || code.includes('wrong-password') || code.includes('user-not-found')) {
+          return 'អ៊ីមែល ឬពាក្យសម្ងាត់មិនត្រឹមត្រូវទេ • Invalid email or password';
+        }
+        if (code.includes('email-already-in-use')) {
+          return 'អ៊ីមែលនេះត្រូវបានប្រើប្រាស់រួចហើយ • Email already registered';
+        }
+        if (code.includes('weak-password')) {
+          return 'ពាក្យសម្ងាត់ត្រូវមានយ៉ាងតិច 6 តួអក្សរ • Password too weak';
+        }
+        if (code.includes('invalid-email')) {
+          return 'ទម្រង់អ៊ីមែលមិនត្រឹមត្រូវទេ • Invalid email format';
+        }
+        if (code.includes('too-many-requests')) {
+          return 'ព្យាយាមច្រើនដងពេក សូមរង់ចាំបន្តិច • Too many attempts';
+        }
+        if (code.includes('network-request-failed')) {
+          return 'គ្មានការតភ្ជាប់អ៊ីនធឺណិត • Network error';
+        }
+        return err?.message || 'មានបញ្ហាកើតឡើង សូមព្យាយាមម្តងទៀត';
+      }
+
+      function openAccountModal() {
+        if (!currentUser) { openAuthModal(false); return; }
+        const email = currentUser.email || 'user@example.com';
+        const name = email.split('@')[0];
+        $('accountAvatar').textContent = email[0].toUpperCase();
+        $('accountDisplayName').textContent = name;
+        $('accountEmail').textContent = email;
+        $('accStatXp').textContent = score;
+        $('accStatLearned').textContent = learnedWords.size;
+        $('accStatStreak').textContent = streak;
+        $('accountModal').classList.add('open');
+      }
+
+      function closeAccountModal() {
+        $('accountModal').classList.remove('open');
+      }
+
+      // Auth Button Click Handler (Opens Account Modal if logged in, otherwise Sign In Modal)
+      $('authMainBtn').addEventListener('click', () => {
+        if (currentUser) openAccountModal();
+        else openAuthModal(false);
+      });
+
+      $('authTabSignIn').addEventListener('click', () => {
+        isSignUpMode = false;
+        $('authError').classList.add('hidden');
+        $('authSuccess').classList.add('hidden');
+        updateAuthModalUI();
+      });
+
+      $('authTabSignUp').addEventListener('click', () => {
+        isSignUpMode = true;
+        $('authError').classList.add('hidden');
+        $('authSuccess').classList.add('hidden');
+        updateAuthModalUI();
+      });
+
+      $('closeAuthModalBtn').addEventListener('click', closeAuthModal);
+      $('authModal').addEventListener('click', (e) => { if (e.target === $('authModal')) closeAuthModal(); });
+
+      $('closeAccountModalBtn').addEventListener('click', closeAccountModal);
+      $('accountModal').addEventListener('click', (e) => { if (e.target === $('accountModal')) closeAccountModal(); });
+
+      // Password Visibility Toggle
+      $('togglePasswordBtn').addEventListener('click', () => {
+        const pwInput = $('authPassword');
+        const confirmInput = $('authConfirmPassword');
+        const isHidden = pwInput.type === 'password';
+        pwInput.type = isHidden ? 'text' : 'password';
+        confirmInput.type = isHidden ? 'text' : 'password';
+        $('togglePasswordBtn').textContent = isHidden ? '🙈' : '👁️';
+      });
+
+      // Sign In / Sign Up Form Submit
+      $('authForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!firebaseReady) {
+          showAuthError('ប្រព័ន្ធ Cloud កំពុងដំណើរការ សូមរង់ចាំបន្តិច...');
+          return;
+        }
+
+        const email = $('authEmail').value.trim();
+        const password = $('authPassword').value;
+        const confirmPw = $('authConfirmPassword').value;
+
+        $('authError').classList.add('hidden');
+        $('authSuccess').classList.add('hidden');
+
+        if (!email || !password) {
+          showAuthError('សូមបំពេញអ៊ីមែល និងពាក្យសម្ងាត់');
+          return;
+        }
+
+        if (isSignUpMode && password !== confirmPw) {
+          showAuthError('ពាក្យសម្ងាត់ទាំងពីរមិនដូចគ្នាទេ • Passwords do not match');
+          return;
+        }
+
+        const submitBtn = $('authSubmitBtn');
+        const originalHtml = submitBtn.innerHTML;
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = `<span class="spinner"></span><span>${isSignUpMode ? 'កំពុងបង្កើតគណនី...' : 'កំពុងចូល...'}</span>`;
+
+        try {
+          const fb = window._fb;
+          if (isSignUpMode) {
+            await fb.createUserWithEmailAndPassword(fb.auth, email, password);
+            closeAuthModal();
+            showToast('🎉 បង្កើតគណនីជោគជ័យ! ស្វាគមន៍មកកាន់ English Learner', 'success');
+          } else {
+            await fb.signInWithEmailAndPassword(fb.auth, email, password);
+            closeAuthModal();
+            showToast('👋 ចូលគណនីជោគជ័យ! • Welcome back!', 'success');
+          }
+          $('authForm').reset();
+        } catch (err) {
+          showAuthError(formatFirebaseError(err));
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalHtml;
+        }
+      });
+
+      // Forgot Password Handler
+      $('authForgotBtn').addEventListener('click', async () => {
+        if (!firebaseReady) return;
+        const email = $('authEmail').value.trim();
+        if (!email) {
+          showAuthError('សូមវាយបញ្ចូលអ៊ីមែលរបស់អ្នកជាមុនសិន ដើម្បីកំណត់ពាក្យសម្ងាត់ឡើងវិញ');
+          $('authEmail').focus();
+          return;
+        }
+        try {
+          const fb = window._fb;
+          await fb.sendPasswordResetEmail(fb.auth, email);
+          showAuthSuccess(`តំណភ្ជាប់កំណត់ពាក្យសម្ងាត់ឡើងវិញត្រូវបានផ្ញើទៅ ${email}`);
+        } catch (err) {
+          showAuthError(formatFirebaseError(err));
+        }
+      });
+
+      // Sync Now & Sign Out Handlers
+      $('accountSyncBtn').addEventListener('click', async () => {
+        const btn = $('accountSyncBtn');
+        const orig = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner" style="border-color:rgba(99,102,241,0.3); border-top-color:var(--primary);"></span><span>កំពុងធ្វើសមកាលកម្ម...</span>';
+        await syncNow();
+        btn.disabled = false;
+        btn.innerHTML = orig;
+      });
+
+      $('accountSignOutBtn').addEventListener('click', async () => {
+        const yes = await confirmDialog(
+          'ចាកចេញពីគណនី? • Sign Out?',
+          'ទិន្នន័យរបស់អ្នកត្រូវបានរក្សាទុកលើ Cloud រួចរាល់ហើយ។ តើអ្នកពិតជាចង់ចាកចេញមែនទេ?',
+          'ចាកចេញ • Sign Out'
+        );
+        if (!yes) return;
+        try {
+          const fb = window._fb;
+          await fb.signOut(fb.auth);
+          closeAccountModal();
+          showToast('បានចាកចេញពីគណនីរួចរាល់ • Signed out', 'default');
+        } catch (err) {
+          showToast('មានបញ្ហាក្នុងការចាកចេញ', 'error');
+        }
+      });
+
+      // ============ Batch Learning Logic ============
       function isWordMastered(wordStr) {
         const m = batchMastery[wordStr];
-        if (!m) return false;
-        return m.flashcard && m.quiz;
+        return !!(m && m.flashcard && m.quiz);
       }
 
-      /**
-       * សម្គាល់ថាពាក្យត្រូវបានឆ្លងកាត់ជំហានណាមួយ
-       */
       function markWordProgress(wordStr, step) {
+        recordDailyActivity();
         if (!batchMastery[wordStr]) {
           batchMastery[wordStr] = { flashcard: false, quiz: false, masteredAt: null };
         }
@@ -1294,11 +1842,9 @@
         if (step === 'quiz' && !batchMastery[wordStr].quiz) {
           batchMastery[wordStr].quiz = true;
         }
-        // ពិនិត្យថាតើចេះពេញលេញហើយឬនៅ
         if (batchMastery[wordStr].flashcard && batchMastery[wordStr].quiz && !batchMastery[wordStr].masteredAt) {
           batchMastery[wordStr].masteredAt = Date.now();
           learnedWords.add(wordStr);
-          // កំណត់ SRS ថាជា mastered
           srsMap[wordStr] = { interval: 7, ease: 2.5, nextReview: Date.now() + 7 * DAY_MS, level: 'easy' };
         }
         saveToLocalStorage();
@@ -1306,60 +1852,52 @@
         updateBatchProgress();
       }
 
-      /**
-       * រាប់ចំនួនពាក្យដែលចេះក្នុងក្រុមបច្ចុប្បន្ន
-       */
       function countMasteredInBatch() {
         return currentBatchWords.filter(w => isWordMastered(w)).length;
       }
 
-      /**
-       * ពិនិត្យថាតើក្រុមទាំងមូលចប់ហើយឬនៅ
-       */
       function isBatchComplete() {
-        return currentBatchWords.length > 0 && 
-               currentBatchWords.every(w => isWordMastered(w));
+        return currentBatchWords.length > 0 && currentBatchWords.every(w => isWordMastered(w));
       }
 
-      /**
-       * ទាញយកពាក្យថ្មីៗសម្រាប់ក្រុមបន្ទាប់ (ពាក្យដែលមិនទាន់រៀន)
-       */
       function getNextBatchWords() {
-        // យកពាក្យដែលមិនទាន់ចេះ និងមិននៅក្នុងក្រុមបច្ចុប្បន្ន
-        const available = words.filter(w => 
-          !learnedWords.has(w.word) && 
-          !currentBatchWords.includes(w.word)
-        );
-        // បើអស់ហើយ យកពាក្យដែលចេះហើយតែដល់ពេល review
+        const available = words.filter(w => !learnedWords.has(w.word) && !currentBatchWords.includes(w.word));
         if (available.length === 0) {
           const due = words.filter(w => isDueForReview(w));
-          return due.slice(0, batchSize).map(w => w.word);
+          if (due.length > 0) return due.slice(0, batchSize).map(w => w.word);
+          return words.slice(0, batchSize).map(w => w.word);
         }
         return available.slice(0, batchSize).map(w => w.word);
       }
 
-      /**
-       * ចាប់ផ្តើមក្រុមថ្មី
-       */
+      function ensureValidBatch() {
+        // Keep only words that still exist in `words`
+        const wordSet = new Set(words.map(w => w.word));
+        currentBatchWords = currentBatchWords.filter(w => wordSet.has(w));
+        if (currentBatchWords.length === 0 && words.length > 0) {
+          currentBatchWords = getNextBatchWords();
+          batchMastery = {};
+          batchCompleted = false;
+        }
+      }
+
       function startNewBatch() {
-        // បើក្រុមបច្ចុប្បន្នមិនទាន់ចប់ មិនអនុញ្ញាតឲ្យចាប់ផ្តើមថ្មីទេ
         if (currentBatchWords.length > 0 && !isBatchComplete()) {
           const unmastered = currentBatchWords.filter(w => !isWordMastered(w));
           showToast(`សូមបញ្ចប់ពាក្យ ${unmastered.length} ដែលនៅសល់ជាមុនសិន`, 'error');
           return;
         }
-        
         const nextBatch = getNextBatchWords();
         if (nextBatch.length === 0) {
-          showToast('🎉 គ្មានពាក្យថ្មីទៀតទេ! អ្នករៀនចប់អស់ហើយ', 'success');
+          showToast('🎉 គ្មានពាក្យថ្មីទៀតទេ! សូមបន្ថែមពាក្យថ្មី', 'success');
           return;
         }
-        
         currentBatchWords = nextBatch;
         currentBatchIndex++;
-        batchMastery = {}; // Reset mastery សម្រាប់ក្រុមថ្មី
+        batchMastery = {};
         batchCompleted = false;
-        
+        fcIndex = 0;
+
         saveToLocalStorage();
         scheduleCloudSave();
         updateAllCounters();
@@ -1368,24 +1906,29 @@
         showToast(`📚 ចាប់ផ្តើមក្រុមទី ${currentBatchIndex + 1} ជាមួយ ${nextBatch.length} ពាក្យ!`, 'success');
       }
 
-      /**
-       * ធ្វើបច្ចុប្បន្នភាពរបារក្រុម
-       */
       function updateBatchProgress() {
-        if (!currentBatchWords.length) return;
-        
-        const mastered = countMasteredInBatch();
         const total = currentBatchWords.length;
-        const pct = Math.round((mastered / total) * 100);
-        
+        if (total === 0) {
+          $('fcBatchInfo').textContent = '📚 គ្មានពាក្យក្នុងក្រុមទេ សូមបន្ថែមពាក្យថ្មី';
+          $('goalTodayCount').textContent = '0';
+          $('goalTargetNum').textContent = batchSize;
+          $('goalBarFill').style.width = '0%';
+          $('goalRingCircle').style.strokeDashoffset = '113.1';
+          $('goalRingLabel').textContent = '0%';
+          $('goalDoneBadge').classList.add('hidden');
+          $('fcStartNewBatchBtn').style.display = 'none';
+          return;
+        }
+
+        const mastered = countMasteredInBatch();
+        const pct = Math.min(100, Math.round((mastered / total) * 100));
+
         $('fcBatchInfo').textContent = `📚 ក្រុមទី ${currentBatchIndex + 1} — ${mastered}/${total} ពាក្យចេះហើយ`;
-        
-        // ធ្វើបច្ចុប្បន្នភាព goal banner
         $('goalTodayCount').textContent = mastered;
         $('goalTargetNum').textContent = total;
         $('goalBarFill').style.width = `${pct}%`;
-        $('batchCounterBadge').textContent = `ក្រុម ${currentBatchIndex + 1}`;
-        
+        $('batchCounterBadge').textContent = `ក្រុមទី ${currentBatchIndex + 1}`;
+
         const ring = $('goalRingCircle');
         ring.style.strokeDashoffset = 113.1 - (pct / 100) * 113.1;
         if (pct >= 100) {
@@ -1401,58 +1944,47 @@
         }
       }
 
-      /**
-       * ពិនិត្យថាតើពាក្យដល់ពេល review ឬនៅ (សម្រាប់ពាក្យដែលចេះរួច)
-       */
       function isDueForReview(wordObj) {
         const entry = srsMap[wordObj.word];
-        if (!entry) return false; // ពាក្យដែលមិនធ្លាប់រៀន មិនរាប់ជា due
+        if (!entry) return false;
         return Date.now() >= entry.nextReview;
       }
 
-      /**
-       * រាប់ចំនួនពាក្យ due សម្រាប់ review (មិនរាប់ពាក្យក្នុងក្រុមបច្ចុប្បន្ន)
-       */
       function countDueForReview() {
-        return words.filter(w => 
-          isDueForReview(w) && 
-          learnedWords.has(w.word)
-        ).length;
+        return words.filter(w => isDueForReview(w) && learnedWords.has(w.word)).length;
       }
 
-      // ============ ធ្វើបច្ចុប្បន្នភាព UI ============
+      // ============ Update All Counters ============
       function updateAllCounters() {
         const total = words.length;
         const learned = learnedWords.size;
         const dueCount = countDueForReview();
-        
+
+        $('headerStreak').textContent = streak;
         $('headerScore').textContent = score;
         $('headerLearned').textContent = learned;
         $('headerTotal').textContent = total;
         $('headerDueCount').textContent = dueCount;
         $('navWordsBadge').textContent = total;
         $('wordsCountPill').textContent = total;
-        
-        // Batch counts
-        const masteredInBatch = countMasteredInBatch();
+
         $('fcCountBatch').textContent = currentBatchWords.length;
         $('fcCountDue').textContent = dueCount;
         $('fcCountAll').textContent = total;
         $('fcCountLearned').textContent = learned;
-        
+
         const navDue = $('navDueBadge');
         if (dueCount > 0) { navDue.textContent = dueCount; navDue.classList.remove('hidden'); }
         else navDue.classList.add('hidden');
-        
+
         $('ioTotalWords').textContent = total;
         $('ioLearnedWords').textContent = learned;
         $('ioTotalXp').textContent = score;
-        
-        // Review panel
+
         $('reviewTotalLearned').textContent = learned;
         $('reviewDueCount').textContent = dueCount;
-        $('reviewMasteredCount').textContent = Object.values(batchMastery).filter(m => m.flashcard && m.quiz).length;
-        
+        $('reviewMasteredCount').textContent = countMasteredInBatch();
+
         updateBatchProgress();
       }
 
@@ -1461,7 +1993,7 @@
       function saveLearned() { saveToLocalStorage(); updateAllCounters(); scheduleCloudSave(); }
       function saveSrs() { saveToLocalStorage(); updateAllCounters(); scheduleCloudSave(); }
 
-      // ============ SRS ============
+      // ============ SRS Calculation ============
       function calcSrsSchedule(wordStr, rating) {
         const prev = srsMap[wordStr] || { interval: 0, ease: 2.5 };
         let interval = prev.interval, ease = prev.ease;
@@ -1487,41 +2019,42 @@
         document.querySelectorAll('.nav-btn, .mobile-nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
         document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `panel-${tabId}`));
         if (tabId === 'flashcards') buildFlashcardDeck();
-        if (tabId === 'quiz') startQuizSession(quizSource);
+        if (tabId === 'quiz') startQuizSession('batch');
         if (tabId === 'match') startMatchRound();
         if (tabId === 'words') refreshWordList(true);
         if (tabId === 'review') refreshReviewPanel();
         if (tabId === 'io') updateAllCounters();
       }
-      document.querySelectorAll('.nav-btn, .mobile-nav-btn').forEach(b => 
+
+      document.querySelectorAll('.nav-btn, .mobile-nav-btn').forEach(b =>
         b.addEventListener('click', () => switchTab(b.dataset.tab))
       );
-      $('quickDueBtn').addEventListener('click', () => { 
-        fcFilter = 'due'; 
-        fcIndex = 0; 
-        switchTab('flashcards'); 
+
+      $('quickDueBtn').addEventListener('click', () => {
+        fcFilter = 'due';
+        fcIndex = 0;
+        switchTab('flashcards');
       });
 
-      // ============ Flashcard Deck (ប្រើក្រុមបច្ចុប្បន្ន) ============
+      // ============ Flashcards ============
       function buildFlashcardDeck() {
-        document.querySelectorAll('[data-fc-filter]').forEach(c => 
+        document.querySelectorAll('[data-fc-filter]').forEach(c =>
           c.classList.toggle('active', c.dataset.fcFilter === fcFilter)
         );
         $('fcShuffleBtn').classList.toggle('shuffle-active', fcShuffled);
-        
+
         let list = [];
         if (fcFilter === 'batch') {
-          // បង្ហាញតែពាក្យក្នុងក្រុមបច្ចុប្បន្ន
           list = words.filter(w => currentBatchWords.includes(w.word));
         } else if (fcFilter === 'due') {
           list = words.filter(w => isDueForReview(w) && learnedWords.has(w.word));
-          list.sort((a,b) => (srsMap[a.word]?.nextReview || 0) - (srsMap[b.word]?.nextReview || 0));
+          list.sort((a, b) => (srsMap[a.word]?.nextReview || 0) - (srsMap[b.word]?.nextReview || 0));
         } else if (fcFilter === 'all') {
           list = [...words];
         } else if (fcFilter === 'learned') {
           list = words.filter(w => learnedWords.has(w.word));
         }
-        
+
         fcDeck = [...list];
         if (fcShuffled) {
           for (let i = fcDeck.length - 1; i > 0; i--) {
@@ -1530,7 +2063,7 @@
           }
         }
         if (fcIndex >= fcDeck.length) fcIndex = 0;
-        
+
         const labels = {
           batch: 'ក្រុមបច្ចុប្បន្ន • Current Batch',
           due: 'ដល់ពេលរំលឹក • Due for Review',
@@ -1546,7 +2079,7 @@
         const total = fcDeck.length;
         $('fcTotalIdx').textContent = total;
         const srsBtns = [$('srsHardBtn'), $('srsGoodBtn'), $('srsEasyBtn')];
-        
+
         if (total === 0) {
           $('fcCurrentIdx').textContent = '0';
           $('fcProgressFill').style.width = '0%';
@@ -1568,18 +2101,18 @@
           srsBtns.forEach(b => (b.disabled = true));
           return;
         }
-        
+
         srsBtns.forEach(b => (b.disabled = false));
         const item = fcDeck[fcIndex];
         const srs = srsMap[item.word];
         const isMastered = isWordMastered(item.word);
         const inBatch = currentBatchWords.includes(item.word);
-        
+
         $('fcCurrentIdx').textContent = fcIndex + 1;
         $('fcProgressFill').style.width = `${((fcIndex + 1) / total) * 100}%`;
         $('fcWordDisplay').textContent = item.word;
         $('fcMeaningDisplay').textContent = item.meaning;
-        
+
         if (item.example && item.example.trim()) {
           $('fcExamplePill').classList.remove('hidden');
           $('fcExampleDisplay').textContent = `"${item.example}"`;
@@ -1588,8 +2121,7 @@
           $('fcExamplePill').classList.add('hidden');
           $('fcSpeakExampleBtn').classList.add('hidden');
         }
-        
-        // Status tag បង្ហាញស្ថានភាពក្នុងក្រុម
+
         if (inBatch) {
           const m = batchMastery[item.word];
           if (isMastered) {
@@ -1606,23 +2138,22 @@
         } else {
           $('fcStatusTag').innerHTML = `<span class="status-dot"></span><span class="kh">ថ្មី • New</span>`;
         }
-        
+
         $('srsHardSub').textContent = calcSrsSchedule(item.word, 'hard').label;
         $('srsGoodSub').textContent = calcSrsSchedule(item.word, 'good').label;
         $('srsEasySub').textContent = calcSrsSchedule(item.word, 'easy').label;
       }
 
-      // ============ SRS Rating (បន្ថែមការសម្គាល់ batch) ============
       function handleSrsRating(rating) {
         if (!fcDeck.length) return;
+        recordDailyActivity();
         const item = fcDeck[fcIndex];
         const sched = calcSrsSchedule(item.word, rating);
         srsMap[item.word] = { interval: sched.interval, ease: sched.ease, nextReview: sched.nextReview, level: sched.level };
-        
+
         const inBatch = currentBatchWords.includes(item.word);
-        
+
         if (rating === 'good' || rating === 'easy') {
-          // សម្គាល់ flashcard ជា done សម្រាប់ batch
           if (inBatch) {
             markWordProgress(item.word, 'flashcard');
           }
@@ -1631,20 +2162,19 @@
           }
         } else if (rating === 'hard') {
           learnedWords.delete(item.word);
-          // មិន mark flashcard ទេ ដែលមានន័យថាត្រូវរៀនម្តងទៀត
         }
-        
-        saveSrs(); saveLearned();
+
+        saveSrs();
+        saveLearned();
         updateAllCounters();
-        
+
         const toastMap = {
           hard: `Marked Hard — review in ${sched.label}`,
           good: `Good! ${inBatch ? '(Flashcard ✓, រង់ចាំ Quiz)' : `Next in ${sched.label} 👍`}`,
           easy: `Mastered! ${inBatch ? '(Flashcard ✓, រង់ចាំ Quiz)' : `Next in ${sched.label} 🌟`}`
         };
         showToast(toastMap[rating], rating === 'hard' ? 'default' : 'success');
-        
-        // បន្តទៅកាតបន្ទាប់
+
         if (fcFilter === 'due') {
           buildFlashcardDeck();
         } else if (fcIndex < fcDeck.length - 1) {
@@ -1654,8 +2184,7 @@
           fcIndex = 0;
           renderFlashcard();
         }
-        
-        // ពិនិត្យថាតើក្រុមចប់ហើយឬនៅ
+
         if (isBatchComplete() && !batchCompleted) {
           batchCompleted = true;
           saveToLocalStorage();
@@ -1664,7 +2193,6 @@
         }
       }
 
-      // ============ Flashcard Events ============
       $('flashcardBox').addEventListener('click', (e) => {
         if (e.target.closest('button')) return;
         if (fcDeck.length > 0) $('flashcardBox').classList.toggle('flipped');
@@ -1677,34 +2205,34 @@
       $('srsHardBtn').addEventListener('click', () => handleSrsRating('hard'));
       $('srsGoodBtn').addEventListener('click', () => handleSrsRating('good'));
       $('srsEasyBtn').addEventListener('click', () => handleSrsRating('easy'));
-      
-      $('fcPrevBtn').addEventListener('click', () => { 
-        if (!fcDeck.length) return; 
-        fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length; 
-        renderFlashcard(); 
+
+      $('fcPrevBtn').addEventListener('click', () => {
+        if (!fcDeck.length) return;
+        fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length;
+        renderFlashcard();
       });
       $('fcNextBtn').addEventListener('click', () => {
         if (!fcDeck.length) return;
         if (fcIndex < fcDeck.length - 1) { fcIndex++; renderFlashcard(); }
         else { fcIndex = 0; renderFlashcard(); showToast('Restarted deck', 'default'); }
       });
-      
-      document.querySelectorAll('[data-fc-filter]').forEach(c => 
-        c.addEventListener('click', () => { 
-          fcFilter = c.dataset.fcFilter; 
-          fcIndex = 0; 
-          buildFlashcardDeck(); 
+
+      document.querySelectorAll('[data-fc-filter]').forEach(c =>
+        c.addEventListener('click', () => {
+          fcFilter = c.dataset.fcFilter;
+          fcIndex = 0;
+          buildFlashcardDeck();
         })
       );
-      $('fcShuffleBtn').addEventListener('click', () => { 
-        fcShuffled = !fcShuffled; 
-        fcIndex = 0; 
-        buildFlashcardDeck(); 
-        showToast(fcShuffled ? 'Deck shuffled 🔀' : 'Original order', 'default'); 
+      $('fcShuffleBtn').addEventListener('click', () => {
+        fcShuffled = !fcShuffled;
+        fcIndex = 0;
+        buildFlashcardDeck();
+        showToast(fcShuffled ? 'Deck shuffled 🔀' : 'Original order', 'default');
       });
       $('fcStartNewBatchBtn').addEventListener('click', startNewBatch);
 
-      // ============ Quiz (ប្រើក្រុមបច្ចុប្បន្ន) ============
+      // ============ Quiz ============
       function startQuizSession(source = 'batch') {
         quizSource = source;
         $('quizDirEnKh').classList.toggle('active', quizDir === 'en-kh');
@@ -1712,29 +2240,27 @@
         $('quizActiveCard').classList.remove('hidden');
         $('quizSummaryCard').classList.add('hidden');
         quizIdx = 0; quizStreak = 0; quizBestStreak = 0; quizCorrect = 0; quizEarnedXp = 0; quizList = [];
-        
-        // ជ្រើសរើសពាក្យសម្រាប់ Quiz
+
         let pool = [];
         if (source === 'batch') {
           pool = words.filter(w => currentBatchWords.includes(w.word));
         } else if (source === 'review') {
           pool = words.filter(w => learnedWords.has(w.word) && isDueForReview(w));
         }
-        
-        if (pool.length < 4) {
+
+        if (pool.length < 4 || words.length < 4) {
           $('quizQNum').textContent = '0'; $('quizQTotal').textContent = '0';
           $('quizProgressFill').style.width = '0%';
           $('quizPromptLbl').textContent = source === 'batch' ? 'Not enough words in batch' : 'No review words due';
-          $('quizQuestionText').textContent = pool.length === 0 ? 'No words available. Switch to another mode.' : 'Need at least 4 words to play Quiz.';
+          $('quizQuestionText').textContent = pool.length === 0 ? 'No words available in this mode.' : 'Need at least 4 words to play Quiz.';
           $('quizSpeakBtn').classList.add('hidden');
           $('quizOptionsList').innerHTML = '';
           return;
         }
-        
-        // ជ្រើសរើសពាក្យ ១២ សម្រាប់ quiz
+
         const quizLength = Math.min(12, pool.length);
         const chosen = [...pool].sort(() => Math.random() - 0.5).slice(0, quizLength);
-        
+
         chosen.forEach(target => {
           const distractors = words.filter(w => w.word !== target.word).sort(() => Math.random() - 0.5).slice(0, 3);
           const isEnKh = quizDir === 'en-kh';
@@ -1743,14 +2269,14 @@
           const opts = [answer, ...distractors.map(d => isEnKh ? d.meaning : d.word)].sort(() => Math.random() - 0.5);
           quizList.push({ wordObj: target, prompt, options: opts, correctIdx: opts.indexOf(answer), isEnKh });
         });
-        
+
         renderQuizQuestion();
       }
 
       function renderQuizQuestion() {
         const optContainer = $('quizOptionsList'), feedback = $('quizFeedbackBox'), nextBtn = $('quizNextBtn');
         optContainer.innerHTML = ''; feedback.classList.add('hidden'); nextBtn.classList.add('hidden');
-        
+
         if (quizIdx >= quizList.length) {
           $('quizActiveCard').classList.add('hidden');
           $('quizSummaryCard').classList.remove('hidden');
@@ -1758,8 +2284,7 @@
           $('sumAccuracy').textContent = `${acc}%`;
           $('sumXp').textContent = `+${quizEarnedXp}`;
           $('sumBestStreak').textContent = quizBestStreak;
-          
-          // បន្ថែម info អំពី batch
+
           if (quizSource === 'batch') {
             const batchMastered = countMasteredInBatch();
             const batchTotal = currentBatchWords.length;
@@ -1769,7 +2294,7 @@
           }
           return;
         }
-        
+
         const q = quizList[quizIdx];
         $('quizQNum').textContent = quizIdx + 1;
         $('quizQTotal').textContent = quizList.length;
@@ -1778,7 +2303,7 @@
         $('quizPromptLbl').textContent = q.isEnKh ? 'ជ្រើសរើសអត្ថន័យជាភាសាខ្មែរ • Select Khmer Meaning' : 'ជ្រើសរើសពាក្យអង់គ្លេស • Select English Word';
         $('quizQuestionText').textContent = q.prompt;
         $('quizSpeakBtn').classList.toggle('hidden', !q.isEnKh);
-        
+
         q.options.forEach((optText, idx) => {
           const btn = document.createElement('button');
           btn.type = 'button'; btn.className = 'quiz-opt-btn kh';
@@ -1793,40 +2318,38 @@
         const allBtns = Array.from(document.querySelectorAll('.quiz-opt-btn'));
         if (allBtns[0]?.disabled) return;
         allBtns.forEach(b => (b.disabled = true));
-        
+
+        recordDailyActivity();
         const isRight = chosenIdx === q.correctIdx;
         const feedback = $('quizFeedbackBox');
         feedback.className = 'quiz-feedback ' + (isRight ? 'correct' : 'wrong');
-        
+
         allBtns.forEach((btn, i) => {
           if (i === q.correctIdx) btn.classList.add('correct');
           else if (i === chosenIdx && !isRight) btn.classList.add('wrong');
           else btn.classList.add('dimmed');
         });
-        
+
         if (isRight) {
           quizStreak++;
           if (quizStreak > quizBestStreak) quizBestStreak = quizStreak;
           quizCorrect++; score += 10; quizEarnedXp += 10;
           saveScore();
-          
-          // សម្គាល់ quiz ជា done ប្រសិនបើនៅក្នុង batch
+
           if (quizSource === 'batch' && currentBatchWords.includes(q.wordObj.word)) {
             markWordProgress(q.wordObj.word, 'quiz');
           }
-          
-          // សម្រាប់ review ពាក្យដែលឆ្លើយត្រូវ
+
           if (quizSource === 'review') {
             const sched = calcSrsSchedule(q.wordObj.word, 'good');
             srsMap[q.wordObj.word] = { interval: sched.interval, ease: sched.ease, nextReview: sched.nextReview, level: 'good' };
             saveSrs();
           }
-          
+
           $('quizFeedbackIcon').textContent = '🎉';
           $('quizFeedbackTitle').textContent = 'ត្រឹមត្រូវ! Correct (+10 XP)';
         } else {
           quizStreak = 0;
-          // សម្រាប់ review ពាក្យដែលឆ្លើយខុស
           if (quizSource === 'review') {
             const sched = calcSrsSchedule(q.wordObj.word, 'hard');
             srsMap[q.wordObj.word] = { interval: sched.interval, ease: sched.ease, nextReview: sched.nextReview, level: 'hard' };
@@ -1835,15 +2358,15 @@
           $('quizFeedbackIcon').textContent = '💡';
           $('quizFeedbackTitle').textContent = `ចម្លើយត្រឹមត្រូវគឺ: ${q.options[q.correctIdx]}`;
         }
-        
+
         $('quizStreakNum').textContent = quizStreak;
         $('quizProgressFill').style.width = `${((quizIdx + 1) / quizList.length) * 100}%`;
-        
+
         if (q.wordObj.example) {
           $('quizFeedbackEx').textContent = `Example: "${q.wordObj.example}"`;
           $('quizFeedbackEx').classList.remove('hidden');
         } else $('quizFeedbackEx').classList.add('hidden');
-        
+
         $('quizNextBtn').classList.remove('hidden');
         updateAllCounters();
       }
@@ -1854,33 +2377,32 @@
       $('quizDirEnKh').addEventListener('click', () => { quizDir = 'en-kh'; startQuizSession(quizSource); });
       $('quizDirKhEn').addEventListener('click', () => { quizDir = 'kh-en'; startQuizSession(quizSource); });
 
-      // ============ Match (ប្រើក្រុមបច្ចុប្បន្ន) ============
+      // ============ Match Game ============
       function startMatchRound() {
         if (matchTimerId) { clearInterval(matchTimerId); matchTimerId = null; }
         $('matchBoardCard').classList.remove('hidden');
         $('matchCompleteCard').classList.add('hidden');
         matchSelLeft = null; matchSelRight = null; matchDoneSet = new Set(); matchErrors = 0;
-        
+
         const leftList = $('matchLeftList'), rightList = $('matchRightList');
         leftList.innerHTML = ''; rightList.innerHTML = '';
-        
-        // ប្រើពាក្យក្នុងក្រុមបច្ចុប្បន្ន
+
         const pool = words.filter(w => currentBatchWords.includes(w.word));
-        
+
         if (pool.length < 3) {
           leftList.innerHTML = `<p style="font-size:12px; color:var(--text-muted); text-align:center; padding:16px;">Need at least 3 words in batch to play Match!</p>`;
           $('matchPairsChip').textContent = '✓ 0/0'; $('matchTimerChip').textContent = '⏱️ 0.0s';
           return;
         }
-        
+
         const count = Math.min(5, pool.length);
         matchSet = [...pool].sort(() => Math.random() - 0.5).slice(0, count);
         const leftShuffled = [...matchSet].sort(() => Math.random() - 0.5);
         const rightShuffled = [...matchSet].sort(() => Math.random() - 0.5);
-        
+
         $('matchPairsChip').textContent = `✓ 0/${count}`;
         $('matchTimerChip').textContent = '⏱️ 0.0s';
-        
+
         leftShuffled.forEach(item => {
           const b = document.createElement('button');
           b.type = 'button'; b.className = 'match-tile'; b.dataset.side = 'left'; b.dataset.key = item.word; b.textContent = item.word;
@@ -1893,7 +2415,7 @@
           b.addEventListener('click', () => onMatchTileClick('right', item.word, b));
           rightList.appendChild(b);
         });
-        
+
         matchStartMs = performance.now();
         matchTimerId = setInterval(() => {
           const sec = ((performance.now() - matchStartMs) / 1000).toFixed(1);
@@ -1913,29 +2435,29 @@
           matchSelRight = { key: wordKey, el: btnEl };
           btnEl.classList.add('selected');
         }
-        
+
         if (matchSelLeft && matchSelRight) {
           const L = matchSelLeft, R = matchSelRight;
           matchSelLeft = null; matchSelRight = null;
-          
+
           if (L.key === R.key) {
             matchDoneSet.add(L.key);
             [L.el, R.el].forEach(el => { el.classList.remove('selected'); el.classList.add('matched'); el.disabled = true; });
             $('matchPairsChip').textContent = `✓ ${matchDoneSet.size}/${matchSet.length}`;
-            
+
             if (matchDoneSet.size === matchSet.length) {
               clearInterval(matchTimerId); matchTimerId = null;
+              recordDailyActivity();
               const elapsed = ((performance.now() - matchStartMs) / 1000).toFixed(1);
               const xp = Math.max(10, 25 - matchErrors * 3);
               score += xp; saveScore();
-              
-              // សម្គាល់ quiz progress សម្រាប់ពាក្យដែលផ្គូផ្គងត្រូវ
+
               matchSet.forEach(item => {
                 if (currentBatchWords.includes(item.word)) {
                   markWordProgress(item.word, 'quiz');
                 }
               });
-              
+
               setTimeout(() => {
                 $('matchBoardCard').classList.add('hidden');
                 $('matchCompleteCard').classList.remove('hidden');
@@ -1953,6 +2475,7 @@
           }
         }
       }
+
       $('matchNewRoundBtn').addEventListener('click', startMatchRound);
       $('matchNextRoundBtn').addEventListener('click', startMatchRound);
 
@@ -1960,7 +2483,7 @@
       function refreshReviewPanel() {
         const dueWords = words.filter(w => isDueForReview(w) && learnedWords.has(w.word));
         const container = $('reviewWordList');
-        
+
         if (dueWords.length === 0) {
           container.innerHTML = `
             <div class="empty-box">
@@ -1970,7 +2493,7 @@
             </div>`;
           return;
         }
-        
+
         container.innerHTML = '';
         dueWords.forEach(w => {
           const srs = srsMap[w.word];
@@ -1991,13 +2514,13 @@
           `;
           container.appendChild(row);
         });
-        
+
         container.onclick = (e) => {
           const btn = e.target.closest('button[data-review-act="speak"]');
           if (btn) speakText(btn.dataset.word, 1.0);
         };
       }
-      
+
       $('startReviewBtn').addEventListener('click', () => {
         const dueCount = words.filter(w => isDueForReview(w) && learnedWords.has(w.word)).length;
         if (dueCount === 0) {
@@ -2008,13 +2531,14 @@
           showToast(`ត្រូវការយ៉ាងតិច 4 ពាក្យសម្រាប់ Review (មាន ${dueCount})`, 'error');
           return;
         }
-        switchTab('quiz');
+        document.querySelectorAll('.nav-btn, .mobile-nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === 'quiz'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'panel-quiz'));
         startQuizSession('review');
       });
 
       // ============ Word List ============
       function refreshWordList(reset = true) {
-        document.querySelectorAll('[data-list-filter]').forEach(b => 
+        document.querySelectorAll('[data-list-filter]').forEach(b =>
           b.classList.toggle('active', b.dataset.listFilter === listFilter)
         );
         const q = listQuery.toLowerCase().trim();
@@ -2022,11 +2546,11 @@
           const isLearned = learnedWords.has(item.word);
           const isDue = isDueForReview(item);
           const inBatch = currentBatchWords.includes(item.word);
-          
+
           if (listFilter === 'batch' && !inBatch) return false;
           if (listFilter === 'due' && !(isDue && isLearned)) return false;
           if (listFilter === 'learned' && !isLearned) return false;
-          
+
           if (!q) return true;
           return item.word.toLowerCase().includes(q) ||
                  item.meaning.toLowerCase().includes(q) ||
@@ -2038,7 +2562,7 @@
       function renderWordRows(reset = false) {
         const container = $('wordsListContainer'), loadBtn = $('loadMoreWordsBtn');
         if (reset) { container.innerHTML = ''; listRendered = 0; }
-        
+
         if (listFiltered.length === 0) {
           container.innerHTML = `
             <div class="empty-box">
@@ -2053,10 +2577,10 @@
           loadBtn.classList.add('hidden');
           return;
         }
-        
+
         const end = Math.min(listRendered + PAGE_SIZE, listFiltered.length);
         const frag = document.createDocumentFragment();
-        
+
         for (let i = listRendered; i < end; i++) {
           const w = listFiltered[i];
           const isLearned = learnedWords.has(w.word);
@@ -2064,16 +2588,16 @@
           const due = isDueForReview(w);
           const inBatch = currentBatchWords.includes(w.word);
           const masteredInBatch = isWordMastered(w.word);
-          
+
           let srsTag = '';
           if (inBatch) {
             if (masteredInBatch) srsTag = `<span class="badge-srs" style="background:var(--success-soft); color:var(--success);">✓ Mastered</span>`;
             else srsTag = `<span class="badge-srs" style="background:var(--primary-soft); color:var(--primary);">📖 In Batch</span>`;
           } else if (srs?.level === 'hard') srsTag = `<span class="badge-srs hard">😓 Hard</span>`;
           else if (due && isLearned) srsTag = `<span class="badge-srs due">⏰ Due</span>`;
-          
+
           const row = document.createElement('div');
-          row.className = 'word-item' + (inBatch ? '' : '');
+          row.className = 'word-item';
           row.innerHTML = `
             <div class="word-item-left">
               <button type="button" class="action-icon-btn" data-row-act="speak" data-word="${escapeHtml(w.word)}" title="Listen"><span>🔊</span></button>
@@ -2095,7 +2619,7 @@
             </div>`;
           frag.appendChild(row);
         }
-        
+
         container.appendChild(frag);
         listRendered = end;
         const left = listFiltered.length - listRendered;
@@ -2106,7 +2630,7 @@
       $('wordsListContainer').addEventListener('click', async (e) => {
         const btn = e.target.closest('button[data-row-act]'); if (!btn) return;
         const act = btn.dataset.rowAct, wordStr = btn.dataset.word;
-        
+
         if (act === 'speak') speakText(wordStr, 1.0);
         else if (act === 'toggle') {
           if (learnedWords.has(wordStr)) learnedWords.delete(wordStr);
@@ -2120,14 +2644,15 @@
           words = words.filter(w => w.word !== wordStr);
           learnedWords.delete(wordStr); delete srsMap[wordStr]; delete batchMastery[wordStr];
           currentBatchWords = currentBatchWords.filter(w => w !== wordStr);
+          ensureValidBatch();
           saveWords(); saveLearned(); saveSrs();
           refreshWordList(true); updateAllCounters();
           showToast(`Deleted "${wordStr}"`, 'default');
         }
       });
-      
+
       $('loadMoreWordsBtn').addEventListener('click', () => renderWordRows(false));
-      
+
       $('wordSearchInput').addEventListener('input', (e) => {
         listQuery = e.target.value;
         $('clearSearchBtn').classList.toggle('hidden', !listQuery);
@@ -2138,11 +2663,10 @@
         listQuery = ''; $('wordSearchInput').value = '';
         $('clearSearchBtn').classList.add('hidden'); refreshWordList(true);
       });
-      document.querySelectorAll('[data-list-filter]').forEach(b => 
+      document.querySelectorAll('[data-list-filter]').forEach(b =>
         b.addEventListener('click', () => { listFilter = b.dataset.listFilter; refreshWordList(true); })
       );
 
-      // ============ Delete All Words ============
       $('deleteAllWordsBtn').addEventListener('click', async () => {
         if (words.length === 0) { showToast('គ្មានពាក្យសម្រាប់លុបទេ', 'default'); return; }
         const yes = await confirmDialog(
@@ -2151,7 +2675,7 @@
           'លុបទាំងអស់'
         );
         if (!yes) return;
-        
+
         words = [];
         learnedWords = new Set();
         srsMap = {};
@@ -2159,7 +2683,7 @@
         currentBatchWords = [];
         currentBatchIndex = 0;
         batchCompleted = false;
-        
+
         saveWords(); saveLearned(); saveSrs();
         updateAllCounters();
         buildFlashcardDeck();
@@ -2188,7 +2712,7 @@
         $('wordModal').classList.add('open');
         setTimeout(() => $('wordInputEn').focus(), 50);
       }
-      
+
       function closeWordModal() { $('wordModal').classList.remove('open'); }
       $('openAddWordBtn').addEventListener('click', () => openWordModal(null));
       $('closeWordModalBtn').addEventListener('click', closeWordModal);
@@ -2201,9 +2725,9 @@
         const en = $('wordInputEn').value.trim();
         const kh = $('wordInputKh').value.trim();
         const ex = $('wordInputEx').value.trim();
-        
+
         if (!en || !kh) { showToast('សូមបំពេញពាក្យ និងអត្ថន័យ', 'error'); return; }
-        
+
         if (orig) {
           const idx = words.findIndex(w => w.word === orig);
           if (idx >= 0) {
@@ -2220,8 +2744,11 @@
             showToast('ពាក្យនេះមានរួចហើយ', 'error'); return;
           }
           words.push({ word: en, meaning: kh, example: ex });
+          if (currentBatchWords.length < batchSize) {
+            currentBatchWords.push(en);
+          }
         }
-        
+
         saveWords();
         closeWordModal();
         updateAllCounters();
@@ -2242,7 +2769,7 @@
       $('cancelGoalModalBtn').addEventListener('click', closeGoalModal);
       $('goalModal').addEventListener('click', (e) => { if (e.target === $('goalModal')) closeGoalModal(); });
 
-      document.querySelectorAll('.preset-btn').forEach(b => 
+      document.querySelectorAll('.preset-btn').forEach(b =>
         b.addEventListener('click', () => { $('goalCustomInput').value = b.dataset.preset; })
       );
 
@@ -2250,59 +2777,278 @@
         const val = parseInt($('goalCustomInput').value, 10);
         if (isNaN(val) || val < 1 || val > 500) { showToast('សូមបញ្ចូលលេខ 1-500', 'error'); return; }
         batchSize = val;
+        // Adjust current batch if smaller than new batchSize
+        if (currentBatchWords.length < batchSize) {
+          const needed = batchSize - currentBatchWords.length;
+          const extra = words.filter(w => !learnedWords.has(w.word) && !currentBatchWords.includes(w.word))
+            .slice(0, needed).map(w => w.word);
+          currentBatchWords = [...currentBatchWords, ...extra];
+        }
         saveToLocalStorage(); scheduleCloudSave();
         closeGoalModal();
         updateAllCounters();
+        buildFlashcardDeck();
         showToast(`ទំហំក្រុមថ្មី: ${batchSize} ពាក្យ`, 'success');
       });
 
-      // ============ Import/Export ============
-      // (ដូចដើម មិនផ្លាស់ប្តូរ)
-      
-      // ============ Init ============
+      // ============ Complete Import / Export & Format Guide ============
+      function downloadFile(content, filename, mimeType) {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      $('exportJsonBtn').addEventListener('click', () => {
+        if (words.length === 0) { showToast('គ្មានពាក្យសម្រាប់ Export ទេ', 'error'); return; }
+        const json = JSON.stringify(words, null, 2);
+        downloadFile(json, `english-learner-words-${getDateStr(0)}.json`, 'application/json');
+        showToast(`បានទាញយក ${words.length} ពាក្យជា JSON`, 'success');
+      });
+
+      $('exportCsvBtn').addEventListener('click', () => {
+        if (words.length === 0) { showToast('គ្មានពាក្យសម្រាប់ Export ទេ', 'error'); return; }
+        const escapeCsv = (val) => `"${String(val || '').replace(/"/g, '""')}"`;
+        const rows = ['word,meaning,example'];
+        words.forEach(w => {
+          rows.push([escapeCsv(w.word), escapeCsv(w.meaning), escapeCsv(w.example)].join(','));
+        });
+        // Add UTF-8 BOM so Khmer displays properly in Excel
+        downloadFile('\uFEFF' + rows.join('\n'), `english-learner-words-${getDateStr(0)}.csv`, 'text/csv;charset=utf-8;');
+        showToast(`បានទាញយក ${words.length} ពាក្យជា CSV`, 'success');
+      });
+
+      function parseCsvLine(line) {
+        const result = [];
+        let cur = '';
+        let inQuotes = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '"') {
+            if (inQuotes && line[i + 1] === '"') { cur += '"'; i++; }
+            else inQuotes = !inQuotes;
+          } else if (ch === ',' && !inQuotes) {
+            result.push(cur.trim());
+            cur = '';
+          } else {
+            cur += ch;
+          }
+        }
+        result.push(cur.trim());
+        return result;
+      }
+
+      function handleImportFile(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const text = ev.target.result;
+            let parsed = [];
+            if (file.name.toLowerCase().endsWith('.json')) {
+              const raw = JSON.parse(text);
+              const arr = Array.isArray(raw) ? raw : (Array.isArray(raw.words) ? raw.words : []);
+              parsed = arr.filter(x => x && x.word && x.meaning).map(x => ({
+                word: String(x.word).trim(),
+                meaning: String(x.meaning).trim(),
+                example: x.example ? String(x.example).trim() : ''
+              }));
+            } else {
+              const lines = text.split(/\r?\n/).filter(l => l.trim());
+              const startIdx = lines[0]?.toLowerCase().startsWith('word,') ? 1 : 0;
+              for (let i = startIdx; i < lines.length; i++) {
+                const cols = parseCsvLine(lines[i]);
+                if (cols[0] && cols[1]) {
+                  parsed.push({ word: cols[0], meaning: cols[1], example: cols[2] || '' });
+                }
+              }
+            }
+
+            if (parsed.length === 0) {
+              showToast('រកមិនឃើញពាក្យត្រឹមត្រូវក្នុងឯកសារទេ', 'error');
+              return;
+            }
+
+            stagedImportWords = parsed;
+            $('importPreviewBox').classList.remove('hidden');
+            $('importFileLabel').textContent = file.name;
+            $('importCountLabel').textContent = `${parsed.length} words ready`;
+            $('importConfirmBtn').disabled = false;
+            showToast(`រកឃើញ ${parsed.length} ពាក្យ រួចរាល់សម្រាប់ Import`, 'success');
+          } catch (err) {
+            console.error(err);
+            showToast('ទម្រង់ឯកសារមិនត្រឹមត្រូវទេ • Invalid file format', 'error');
+          }
+        };
+        reader.readAsText(file);
+      }
+
+      $('importFileInput').addEventListener('change', (e) => handleImportFile(e.target.files[0]));
+
+      const dropzone = $('importDropzone');
+      ['dragenter', 'dragover'].forEach(evt => {
+        dropzone.addEventListener(evt, (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
+      });
+      ['dragleave', 'drop'].forEach(evt => {
+        dropzone.addEventListener(evt, (e) => { e.preventDefault(); dropzone.classList.remove('dragover'); });
+      });
+      dropzone.addEventListener('drop', (e) => {
+        const file = e.dataTransfer?.files?.[0];
+        if (file) handleImportFile(file);
+      });
+
+      $('importConfirmBtn').addEventListener('click', async () => {
+        if (!stagedImportWords || stagedImportWords.length === 0) return;
+        const mode = $('importModeSelect').value;
+
+        if (mode === 'replace') {
+          const yes = await confirmDialog(
+            'ជំនួសពាក្យទាំងអស់? • Replace All?',
+            `ពាក្យចាស់ទាំង ${words.length} នឹងត្រូវលុប ហើយជំនួសដោយ ${stagedImportWords.length} ពាក្យថ្មី។ តើអ្នកយល់ព្រមទេ?`,
+            'ជំនួស • Replace'
+          );
+          if (!yes) return;
+          words = [...stagedImportWords];
+          learnedWords = new Set();
+          srsMap = {};
+          batchMastery = {};
+          currentBatchWords = [];
+          currentBatchIndex = 0;
+        } else {
+          const existingMap = new Map(words.map(w => [w.word.toLowerCase(), w]));
+          let addedCount = 0;
+          stagedImportWords.forEach(item => {
+            if (!existingMap.has(item.word.toLowerCase())) {
+              words.push(item);
+              existingMap.set(item.word.toLowerCase(), item);
+              addedCount++;
+            }
+          });
+          showToast(`បានបន្ថែម ${addedCount} ពាក្យថ្មី (រំលងពាក្យស្ទួន)`, 'success');
+        }
+
+        ensureValidBatch();
+        saveWords();
+        updateAllCounters();
+        buildFlashcardDeck();
+        refreshWordList(true);
+
+        stagedImportWords = null;
+        $('importFileInput').value = '';
+        $('importPreviewBox').classList.add('hidden');
+        $('importConfirmBtn').disabled = true;
+        if (mode === 'replace') showToast(`បានជំនួសដោយ ${words.length} ពាក្យរួចរាល់`, 'success');
+      });
+
+      // Format Guide Tabs & Copy
+      function renderFormatGuide() {
+        $('guideTabJson').classList.toggle('active', guideMode === 'json');
+        $('guideTabCsv').classList.toggle('active', guideMode === 'csv');
+        $('guideCodePre').textContent = guideMode === 'json' ? SAMPLE_JSON : SAMPLE_CSV;
+      }
+
+      $('guideTabJson').addEventListener('click', () => { guideMode = 'json'; renderFormatGuide(); });
+      $('guideTabCsv').addEventListener('click', () => { guideMode = 'csv'; renderFormatGuide(); });
+
+      $('copyGuideBtn').addEventListener('click', () => {
+        const text = guideMode === 'json' ? SAMPLE_JSON : SAMPLE_CSV;
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('បានចម្លងគំរូទម្រង់ឯកសារ • Copied!', 'success');
+      });
+
+      // ============ Keyboard Shortcuts ============
+      document.addEventListener('keydown', (e) => {
+        const tag = document.activeElement?.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        if (document.querySelector('.modal-backdrop.open')) {
+          if (e.key === 'Escape') {
+            document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+          }
+          return;
+        }
+
+        const activePanel = document.querySelector('.tab-panel.active')?.id;
+        if (activePanel === 'panel-flashcards') {
+          if (e.code === 'Space') {
+            e.preventDefault();
+            if (fcDeck.length > 0) $('flashcardBox').classList.toggle('flipped');
+          } else if (e.key === 'ArrowRight') {
+            $('fcNextBtn').click();
+          } else if (e.key === 'ArrowLeft') {
+            $('fcPrevBtn').click();
+          } else if (e.key.toLowerCase() === 's') {
+            if (fcDeck[fcIndex]) speakText(fcDeck[fcIndex].word, 1.0);
+          } else if (e.key === '1') {
+            handleSrsRating('hard');
+          } else if (e.key === '2') {
+            handleSrsRating('good');
+          } else if (e.key === '3') {
+            handleSrsRating('easy');
+          }
+        } else if (activePanel === 'panel-quiz') {
+          if (['1', '2', '3', '4'].includes(e.key)) {
+            const idx = parseInt(e.key, 10) - 1;
+            const btns = document.querySelectorAll('.quiz-opt-btn');
+            if (btns[idx] && !btns[idx].disabled) btns[idx].click();
+          } else if (e.key === 'Enter' && !$('quizNextBtn').classList.contains('hidden')) {
+            $('quizNextBtn').click();
+          }
+        }
+      });
+
+      // ============ Initialization ============
       function init() {
         initTheme();
         loadFromLocalStorage();
+        validateStreakOnLoad();
+        ensureValidBatch();
+        saveToLocalStorage();
+
         updateAllCounters();
         buildFlashcardDeck();
         refreshWordList(true);
         refreshReviewPanel();
-        
-        // បើគ្មានក្រុមបច្ចុប្បន្ន ហើយមានពាក្យ → ចាប់ផ្តើមក្រុមដំបូង
-        if (currentBatchWords.length === 0 && words.length > 0) {
-          const nextBatch = getNextBatchWords();
-          if (nextBatch.length > 0) {
-            currentBatchWords = nextBatch;
-            currentBatchIndex = 0;
-            batchMastery = {};
-            saveToLocalStorage();
-          }
-        }
-        
-        // Firebase auth
-        window.addEventListener('firebase-ready', () => {
+        renderFormatGuide();
+
+        // Firebase Auth State Listener
+        const setupFirebaseAuth = () => {
+          if (!window._fb) return;
           firebaseReady = true;
           const fb = window._fb;
           fb.onAuthStateChanged(fb.auth, (user) => {
             currentUser = user;
             if (user) {
-              $('authMainBtn').innerHTML = `<span class="user-avatar">${user.email[0].toUpperCase()}</span><span>${user.email.split('@')[0]}</span>`;
+              const displayName = user.email ? user.email.split('@')[0] : 'User';
+              $('authMainBtn').innerHTML = `<span class="user-avatar">${displayName[0].toUpperCase()}</span><span>${escapeHtml(displayName)}</span>`;
               $('authMainBtn').classList.add('logged-in');
               loadFromCloud(user.uid);
             } else {
-              $('authMainBtn').innerHTML = '<span>👤</span><span>Sign In</span>';
+              $('authMainBtn').innerHTML = '<span>👤</span><span class="kh">ចូលគណនី • Sign In</span>';
               $('authMainBtn').classList.remove('logged-in');
             }
           });
-        });
-        
-        // PWA install
+        };
+
+        if (window._fb) setupFirebaseAuth();
+        else window.addEventListener('firebase-ready', setupFirebaseAuth);
+
+        // PWA Install Prompt
         window.addEventListener('beforeinstallprompt', (e) => {
           e.preventDefault();
           deferredPrompt = e;
           $('pwaInstallBtn').classList.remove('hidden');
         });
-        
+
         $('pwaInstallBtn').addEventListener('click', async () => {
           if (!deferredPrompt) return;
           deferredPrompt.prompt();
@@ -2310,7 +3056,7 @@
           if (outcome === 'accepted') $('pwaInstallBtn').classList.add('hidden');
           deferredPrompt = null;
         });
-        
+
         window.addEventListener('appinstalled', () => {
           $('pwaInstallBtn').classList.add('hidden');
           showToast('App installed! 🎉', 'success');
