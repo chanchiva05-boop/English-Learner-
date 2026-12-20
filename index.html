@@ -2239,7 +2239,9 @@
           localStorage.setItem('englishBatchData', JSON.stringify({
             batchSize, currentBatchWords, currentBatchIndex, batchMastery, batchCompleted
           }));
-          localStorage.setItem('englishUpdatedAt', state.updatedAt);
+          if (currentUser) {
+            localStorage.setItem('englishUpdatedAt', state.updatedAt);
+          }
         } catch (e) { console.error('localStorage save error:', e); }
       }
 
@@ -2282,6 +2284,18 @@
           console.error('localStorage load error:', err);
           words = [...DEFAULT_WORDS];
         }
+      }
+
+      function clearLocalUserData() {
+        try {
+          localStorage.removeItem('englishWords');
+          localStorage.removeItem('englishScore');
+          localStorage.removeItem('englishStreak');
+          localStorage.removeItem('englishLearned');
+          localStorage.removeItem('englishSRS');
+          localStorage.removeItem('englishBatchData');
+          localStorage.removeItem('englishUpdatedAt');
+        } catch (e) {}
       }
 
       function getLocalUpdatedAt() {
@@ -2345,6 +2359,15 @@
           const cloudData = snap.data();
           const cloudTime = getCloudUpdatedAt(cloudData);
           const localTime = getLocalUpdatedAt();
+
+          if (localTime === 0) {
+            applyState(cloudData);
+            saveToLocalStorage();
+            localStorage.setItem('englishUpdatedAt', cloudData.updatedAtIso || new Date(cloudTime).toISOString());
+            pendingSync = false;
+            showSync('synced', 'Cloud Loaded');
+            return true;
+          }
 
           if (localTime > cloudTime) {
             pendingSync = true;
@@ -2598,6 +2621,7 @@
           const fb = window._fb;
           await fb.signOut(fb.auth);
           closeAccountModal();
+          clearLocalUserData();
           showToast('បានចាកចេញពីគណនីរួចរាល់ • Signed out', 'default');
         } catch (err) {
           showToast('មានបញ្ហាក្នុងការចាកចេញ', 'error');
@@ -3249,6 +3273,10 @@
       }
 
       $('deleteAllWordsBtn').addEventListener('click', async () => {
+        if (!currentUser) {
+          showToast('សូមចូលគណនីជាមុនសិន ដើម្បីលុបពាក្យ', 'error');
+          return;
+        }
         const yes = await confirmDialog('លុបពាក្យទាំងអស់?', 'តើអ្នកប្រាកដជាចង់លុបពាក្យទាំងអស់មែនទេ? សកម្មភាពនេះមិនអាចត្រឡប់វិញបានទេ។', 'លុបទាំងអស់');
         if (!yes) return;
         words = [...DEFAULT_WORDS];
