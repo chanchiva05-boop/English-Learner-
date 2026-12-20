@@ -18,7 +18,6 @@
        DESIGN SYSTEM — English Learner v2.0
        ============================================================ */
     :root {
-      /* Brand */
       --brand-50:  #eef2ff;
       --brand-100: #e0e7ff;
       --brand-200: #c7d2fe;
@@ -44,7 +43,6 @@
       --danger-500: #ef4444;
       --danger-600: #dc2626;
 
-      /* Semantic (light) */
       --primary: var(--brand-500);
       --primary-dark: var(--brand-600);
       --primary-light: var(--brand-400);
@@ -63,7 +61,6 @@
       --danger: var(--danger-500);
       --danger-soft: rgba(239, 68, 68, 0.10);
 
-      /* Surface */
       --bg-base: #f6f7fb;
       --bg-mesh:
         radial-gradient(at 12% 8%, rgba(99, 102, 241, 0.18) 0px, transparent 55%),
@@ -84,7 +81,6 @@
       --border-strong: #cbd5e1;
       --border-focus: var(--brand-500);
 
-      /* Elevation */
       --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
       --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
       --shadow-md: 0 8px 24px -6px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
@@ -93,7 +89,6 @@
       --shadow-modal: 0 32px 64px -16px rgba(15, 23, 42, 0.35);
       --shadow-glow: 0 0 0 4px rgba(99, 102, 241, 0.14);
 
-      /* Radius */
       --r-xs: 8px;
       --r-sm: 12px;
       --r-md: 16px;
@@ -101,7 +96,6 @@
       --r-xl: 28px;
       --r-full: 9999px;
 
-      /* Motion */
       --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
       --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
       --dur-fast: 0.15s;
@@ -160,7 +154,6 @@
       color-scheme: dark;
     }
 
-    /* Reset */
     *, *::before, *::after {
       box-sizing: border-box; margin: 0; padding: 0;
       -webkit-tap-highlight-color: transparent;
@@ -200,7 +193,6 @@
 
     .hidden { display: none !important; }
 
-    /* Scrollbar */
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb {
@@ -209,7 +201,6 @@
     }
     ::-webkit-scrollbar-thumb:hover { background: var(--text-faint); background-clip: padding-box; }
 
-    /* Container */
     .app-container {
       max-width: 980px; margin: 0 auto;
       padding: 16px 14px 28px;
@@ -482,9 +473,6 @@
     }
     .mobile-nav-icon { font-size: 19px; line-height: 1; }
 
-    /* ============================================================
-       TAB PANELS
-       ============================================================ */
     .tab-panel { display: none; animation: fadeUp var(--dur-med) var(--ease-out) forwards; }
     .tab-panel.active { display: block; }
     @keyframes fadeUp {
@@ -492,9 +480,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* ============================================================
-       CARDS & BUTTONS
-       ============================================================ */
     .bento-card {
       background: var(--surface); backdrop-filter: blur(18px);
       border: 1px solid var(--border); border-radius: var(--r-lg);
@@ -563,9 +548,6 @@
     .btn-ghost:hover { background: var(--border); color: var(--text); }
     .btn-full { width: 100%; }
 
-    /* ============================================================
-       BATCH BAR
-       ============================================================ */
     .batch-footer-bar {
       display: flex; align-items: center; justify-content: space-between;
       gap: 12px; padding: 13px 18px; border-radius: var(--r-md);
@@ -1303,7 +1285,6 @@
       display: flex; align-items: center; gap: 8px;
     }
 
-    /* Account */
     .account-profile-banner {
       padding: 20px; border-radius: var(--r-md);
       background: linear-gradient(135deg, var(--primary-soft) 0%, var(--accent-soft) 100%);
@@ -1403,9 +1384,6 @@
     .toast-box.success { background: var(--success-600); color: #fff; }
     .toast-box.error { background: var(--danger-600); color: #fff; }
 
-    /* ============================================================
-       REDUCED MOTION
-       ============================================================ */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -1416,7 +1394,6 @@
   </style>
 </head>
 <body>
-  <!-- SVG Gradient Definition for Goal Ring -->
   <svg width="0" height="0" style="position:absolute">
     <defs>
       <linearGradient id="goalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -1427,14 +1404,12 @@
     </defs>
   </svg>
 
-  <!-- Cloud Sync Indicator -->
   <div class="sync-indicator" id="syncIndicator">
     <span class="dot"></span>
     <span id="syncText">Syncing...</span>
   </div>
 
   <div class="app-container">
-    <!-- Top Header -->
     <header class="topbar">
       <div class="brand">
         <div class="brand-icon" aria-hidden="true">📘</div>
@@ -1466,7 +1441,6 @@
       </div>
     </header>
 
-    <!-- Batch Goal Progress Banner -->
     <div class="goal-banner">
       <div class="goal-left">
         <div class="goal-ring-wrap">
@@ -1500,7 +1474,6 @@
       </div>
     </div>
 
-    <!-- Desktop Navigation -->
     <nav class="desktop-nav" aria-label="Main Navigation">
       <button type="button" class="nav-btn active" data-tab="flashcards">
         <span>🃏 Flashcards</span>
@@ -1516,7 +1489,6 @@
       <button type="button" class="nav-btn" data-tab="io"><span>💾 Backup</span></button>
     </nav>
 
-    <!-- Tab 1: Flashcards -->
     <section id="panel-flashcards" class="tab-panel active">
       <div class="batch-footer-bar" id="flashcardBatchBar">
         <div class="batch-info kh">
@@ -1608,7 +1580,6 @@
       </p>
     </section>
 
-    <!-- Tab 2: Quiz -->
     <section id="panel-quiz" class="tab-panel">
       <div class="quiz-wrap">
         <div class="quiz-settings-bar">
@@ -1659,7 +1630,6 @@
       </div>
     </section>
 
-    <!-- Tab 3: Match -->
     <section id="panel-match" class="tab-panel">
       <div class="match-wrap">
         <div class="bento-card" id="matchBoardCard">
@@ -1701,7 +1671,6 @@
       </div>
     </section>
 
-    <!-- Tab 4: My Words -->
     <section id="panel-words" class="tab-panel">
       <div class="bento-card">
         <div class="words-header">
@@ -1734,7 +1703,6 @@
       </div>
     </section>
 
-    <!-- Tab 5: Review -->
     <section id="panel-review" class="tab-panel">
       <div class="bento-card">
         <h2 class="section-heading kh">🔄 Review — រំលឹកពាក្យដែលរៀនរួច</h2>
@@ -1752,7 +1720,6 @@
       </div>
     </section>
 
-    <!-- Tab 6: Import / Export -->
     <section id="panel-io" class="tab-panel">
       <div class="bento-card">
         <h3 class="card-h3">📊 Vocabulary Overview</h3>
@@ -1818,7 +1785,6 @@
     </section>
   </div>
 
-  <!-- Mobile Bottom Navigation -->
   <nav class="mobile-nav" aria-label="Mobile Navigation">
     <button type="button" class="mobile-nav-btn active" data-tab="flashcards"><span class="mobile-nav-icon">🃏</span><span>Cards</span></button>
     <button type="button" class="mobile-nav-btn" data-tab="quiz"><span class="mobile-nav-icon">✏️</span><span>Quiz</span></button>
@@ -1828,29 +1794,24 @@
     <button type="button" class="mobile-nav-btn" data-tab="io"><span class="mobile-nav-icon">💾</span><span>Backup</span></button>
   </nav>
 
-  <!-- ===== Modal: Sign In / Sign Up ===== -->
   <div class="modal-backdrop" id="authModal">
     <div class="modal-card">
       <button type="button" class="icon-btn-sm modal-close-abs" id="closeAuthModalBtn" aria-label="Close">✕</button>
-
       <div class="auth-hero">
         <div class="auth-hero-badge" id="authHeroIcon">🔐</div>
         <h3 class="auth-hero-title kh" id="authTitle">ស្វាគមន៍ការត្រឡប់មកវិញ</h3>
         <p class="auth-hero-sub kh" id="authSubtitle">ចូលគណនីដើម្បីរក្សាទុកទិន្នន័យសិក្សាលើ Cloud</p>
       </div>
-
       <div class="auth-tabs" id="authTabs">
         <button type="button" class="auth-tab active kh" id="authTabSignIn">ចូលគណនី • Sign In</button>
         <button type="button" class="auth-tab kh" id="authTabSignUp">បង្កើតគណនី • Sign Up</button>
       </div>
-
       <div class="auth-error hidden" id="authError">
         <span>⚠️</span><span id="authErrorText">Error message</span>
       </div>
       <div class="auth-success-msg hidden" id="authSuccess">
         <span>✅</span><span id="authSuccessText">Success message</span>
       </div>
-
       <form id="authForm">
         <div class="form-group">
           <label class="form-label kh" for="authEmail">អ៊ីមែល • Email Address</label>
@@ -1859,7 +1820,6 @@
             <input type="email" class="input-field" id="authEmail" placeholder="name@example.com" autocomplete="email" required />
           </div>
         </div>
-
         <div class="form-group">
           <label class="form-label kh" for="authPassword">
             <span>ពាក្យសម្ងាត់ • Password</span>
@@ -1871,7 +1831,6 @@
             <button type="button" class="pw-toggle-btn" id="togglePasswordBtn" aria-label="Show password" title="Show/Hide Password">👁️</button>
           </div>
         </div>
-
         <div class="form-group hidden" id="authConfirmGroup">
           <label class="form-label kh" for="authConfirmPassword">បញ្ជាក់ពាក្យសម្ងាត់ • Confirm Password</label>
           <div class="input-icon-wrap">
@@ -1879,7 +1838,6 @@
             <input type="password" class="input-field" id="authConfirmPassword" placeholder="វាយពាក្យសម្ងាត់ម្តងទៀត" autocomplete="new-password" minlength="6" />
           </div>
         </div>
-
         <button type="submit" class="btn btn-primary btn-full kh" id="authSubmitBtn" style="padding:14px 20px; font-size:14px;">
           <span>ចូលប្រើប្រាស់ • Sign In</span>
         </button>
@@ -1887,14 +1845,12 @@
     </div>
   </div>
 
-  <!-- ===== Modal: User Account & Logout ===== -->
   <div class="modal-backdrop" id="accountModal">
     <div class="modal-card">
       <div class="modal-header">
         <h3 class="modal-title kh">👤 គណនីរបស់អ្នក • Account</h3>
         <button type="button" class="icon-btn-sm" id="closeAccountModalBtn" aria-label="Close">✕</button>
       </div>
-
       <div class="account-profile-banner">
         <div class="account-avatar-lg" id="accountAvatar">U</div>
         <div class="account-details">
@@ -1903,22 +1859,11 @@
           <div class="cloud-badge">Cloud Sync Active</div>
         </div>
       </div>
-
       <div class="account-mini-stats">
-        <div class="account-mini-tile">
-          <div class="val" id="accStatXp">0</div>
-          <div class="lbl">Total XP</div>
-        </div>
-        <div class="account-mini-tile">
-          <div class="val" style="color:var(--success);" id="accStatLearned">0</div>
-          <div class="lbl">Learned</div>
-        </div>
-        <div class="account-mini-tile">
-          <div class="val" style="color:var(--warning);" id="accStatStreak">0</div>
-          <div class="lbl">Day Streak</div>
-        </div>
+        <div class="account-mini-tile"><div class="val" id="accStatXp">0</div><div class="lbl">Total XP</div></div>
+        <div class="account-mini-tile"><div class="val" style="color:var(--success);" id="accStatLearned">0</div><div class="lbl">Learned</div></div>
+        <div class="account-mini-tile"><div class="val" style="color:var(--warning);" id="accStatStreak">0</div><div class="lbl">Day Streak</div></div>
       </div>
-
       <div style="display:flex; flex-direction:column; gap:10px;">
         <button type="button" class="btn btn-secondary btn-full kh" id="accountSyncBtn">
           <span>🔄 ធ្វើសមកាលកម្មឥឡូវនេះ • Sync Now</span>
@@ -1930,7 +1875,6 @@
     </div>
   </div>
 
-  <!-- ===== Modal: Add / Edit Word ===== -->
   <div class="modal-backdrop" id="wordModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -1959,7 +1903,6 @@
     </div>
   </div>
 
-  <!-- ===== Modal: Batch Size Settings ===== -->
   <div class="modal-backdrop" id="goalModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -1984,7 +1927,6 @@
     </div>
   </div>
 
-  <!-- ===== Modal: Custom Confirm Dialog ===== -->
   <div class="modal-backdrop" id="confirmModal">
     <div class="modal-card" style="max-width:400px;">
       <h3 class="modal-title kh" id="confirmTitle" style="margin-bottom:10px;">តើអ្នកប្រាកដឬទេ?</h3>
@@ -1996,12 +1938,10 @@
     </div>
   </div>
 
-  <!-- Toast Notification -->
   <div class="toast-box" id="toastBox" role="status" aria-live="polite">
     <span id="toastIcon">✨</span><span id="toastMsg">Message</span>
   </div>
 
-  <!-- Firebase SDK -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
     import {
@@ -2040,7 +1980,6 @@
     (function () {
       'use strict';
 
-      // ============ Default Vocabulary & Sample Formats ============
       const DEFAULT_WORDS = [
         { word: 'Apple', meaning: 'ផ្លែប៉ោម', example: 'I eat an apple every day.' },
         { word: 'Beautiful', meaning: 'ស្រស់ស្អាត', example: 'She is a beautiful girl.' },
@@ -2065,7 +2004,6 @@
       const DAY_MS = 24 * 60 * 60 * 1000;
       const PAGE_SIZE = 25;
 
-      // ============ Application State ============
       let words = [];
       let score = 0;
       let streak = 0;
@@ -2095,7 +2033,6 @@
 
       const $ = (id) => document.getElementById(id);
 
-      // ============ Helpers ============
       function getDateStr(offsetDays = 0) {
         const d = new Date(Date.now() + offsetDays * DAY_MS);
         return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -2139,7 +2076,6 @@
         }
       }
 
-      // ============ Theme ============
       function applyTheme(theme) {
         document.documentElement.setAttribute('data-theme', theme);
         localStorage.setItem('theme', theme);
@@ -2159,7 +2095,6 @@
         applyTheme(cur === 'dark' ? 'light' : 'dark');
       });
 
-      // ============ Toast / Sync / Confirm ============
       function showToast(msg, type = 'default') {
         const box = $('toastBox'), icon = $('toastIcon'), text = $('toastMsg');
         box.className = 'toast-box';
@@ -2216,7 +2151,6 @@
         window.speechSynthesis.speak(u);
       }
 
-      // ============ Persistence ============
       function serializeState() {
         return {
           words, score, streak, lastStudyDate,
@@ -2367,7 +2301,6 @@
         }
       }
 
-      // ============ Auth ============
       function openAuthModal(signUp = false) {
         isSignUpMode = signUp;
         updateAuthModalUI();
@@ -2581,7 +2514,6 @@
         }
       });
 
-      // ============ Batch Logic ============
       function isWordMastered(wordStr) {
         const m = batchMastery[wordStr];
         return !!(m && m.flashcard && m.quiz);
@@ -2738,7 +2670,6 @@
         return Date.now() >= (srs.nextReview || 0);
       }
 
-      // ============ Flashcards ============
       function buildFlashcardDeck() {
         let pool = [];
         if (fcFilter === 'batch') {
@@ -2789,7 +2720,9 @@
         }
       }
 
-      // ============ Quiz ============
+      // ============================================================
+      // QUIZ — ជម្រើសខុសមកពី batch បច្ចុប្លន្នតែប៉ុណ្ណោះ
+      // ============================================================
       function startQuiz() {
         let pool = [];
         if (quizSource === 'batch') {
@@ -2797,8 +2730,15 @@
         } else {
           pool = words.slice();
         }
+
         if (pool.length === 0) {
           showToast('គ្មានពាក្យសម្រាប់ Quiz ទេ', 'error');
+          return;
+        }
+
+        // ត្រូវការយ៉ាងតិច 2 ពាក្យដើម្បីមានជម្រើស
+        if (pool.length < 2) {
+          showToast('ត្រូវការពាក្យយ៉ាងតិច 2 ក្នុង batch សម្រាប់ Quiz', 'error');
           return;
         }
 
@@ -2834,8 +2774,13 @@
         $('quizQuestionText').classList.toggle('kh', !isEnKh);
 
         const correctAnswer = isEnKh ? q.meaning : q.word;
-        const otherPool = words.filter(w => w.word !== q.word);
-        const distractors = shuffleArray(otherPool).slice(0, 3).map(w => isEnKh ? w.meaning : w.word);
+
+        // ✅ យកជម្រើសខុសចេញពីពាក្យក្នុង batch (quizList) តែប៉ុណ្ណោះ
+        const batchPool = quizList.filter(w => w.word !== q.word);
+        const distractors = shuffleArray(batchPool)
+          .slice(0, 3)
+          .map(w => isEnKh ? w.meaning : w.word);
+
         const options = shuffleArray([correctAnswer, ...distractors]);
 
         const listEl = $('quizOptionsList');
@@ -2844,6 +2789,8 @@
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'quiz-opt-btn';
+          btn.dataset.answer = opt;
+          btn.dataset.correct = String(opt === correctAnswer);
           btn.innerHTML = `<span class="opt-num">${i + 1}</span><span>${escapeHtml(opt)}</span>`;
           btn.addEventListener('click', () => handleQuizAnswer(btn, opt === correctAnswer, q));
           listEl.appendChild(btn);
@@ -2855,7 +2802,10 @@
 
       function handleQuizAnswer(btn, isCorrect, q) {
         const allBtns = $('quizOptionsList').querySelectorAll('.quiz-opt-btn');
-        allBtns.forEach(b => { b.disabled = true; if (b !== btn) b.classList.add('dimmed'); });
+        allBtns.forEach(b => {
+          b.disabled = true;
+          if (b !== btn) b.classList.add('dimmed');
+        });
 
         if (isCorrect) {
           btn.classList.add('correct');
@@ -2876,10 +2826,9 @@
           $('quizFeedbackEx').textContent = q.example ? `"${q.example}"` : '';
         } else {
           btn.classList.add('wrong');
+          // ✅ ប្រើ dataset.correct ជំនួស textContent.includes()
           allBtns.forEach(b => {
-            if (b.textContent.includes(quizDir === 'en-kh' ? q.meaning : q.word)) {
-              b.classList.add('correct');
-            }
+            if (b.dataset.correct === 'true') b.classList.add('correct');
           });
           quizStreak = 0;
           $('quizFeedbackBox').className = 'quiz-feedback wrong';
@@ -2902,7 +2851,6 @@
         $('sumBestStreak').textContent = quizBestStreak;
       }
 
-      // ============ Match ============
       function startMatchRound() {
         const pool = currentBatchWords.length > 0
           ? currentBatchWords.map(w => words.find(x => x.word === w)).filter(Boolean)
@@ -3044,7 +2992,6 @@
         $('matchFinalXp').textContent = '+' + xp;
       }
 
-      // ============ Word List ============
       function refreshWordList(reset = true) {
         if (reset) listRendered = 0;
         const q = listQuery.trim().toLowerCase();
@@ -3108,7 +3055,6 @@
         }
       }
 
-      // ============ Review ============
       function refreshReviewPanel() {
         $('reviewTotalLearned').textContent = learnedWords.size;
         const dueWords = words.filter(w => isDueForReview(w));
@@ -3140,7 +3086,6 @@
         });
       }
 
-      // ============ Word CRUD ============
       function openWordModal(wordObj = null) {
         if (wordObj) {
           $('wordModalHeading').textContent = '✏️ កែប្រែពាក្យ • Edit Word';
@@ -3241,7 +3186,6 @@
         showToast('បានលុបទាំងអស់ ហើយស្តារពាក្យលំនាំដើមវិញ', 'success');
       });
 
-      // ============ Search & Filter ============
       $('wordSearchInput').addEventListener('input', (e) => {
         listQuery = e.target.value;
         $('clearSearchBtn').classList.toggle('hidden', !listQuery);
@@ -3266,7 +3210,6 @@
 
       $('loadMoreWordsBtn').addEventListener('click', () => renderWordBatch());
 
-      // ============ Flashcard Controls ============
       document.querySelectorAll('[data-fc-filter]').forEach(btn => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('[data-fc-filter]').forEach(b => b.classList.remove('active'));
@@ -3337,7 +3280,6 @@
 
       $('fcStartNewBatchBtn').addEventListener('click', startNewBatch);
 
-      // ============ Quiz Controls ============
       $('quizDirEnKh').addEventListener('click', () => {
         quizDir = 'en-kh';
         $('quizDirEnKh').classList.add('active');
@@ -3363,11 +3305,9 @@
 
       $('quizReplayBtn').addEventListener('click', startQuiz);
 
-      // ============ Match Controls ============
       $('matchNewRoundBtn').addEventListener('click', startMatchRound);
       $('matchNextRoundBtn').addEventListener('click', startMatchRound);
 
-      // ============ Review Start ============
       $('startReviewBtn').addEventListener('click', () => {
         const dueWords = words.filter(w => isDueForReview(w));
         if (dueWords.length === 0) {
@@ -3383,7 +3323,6 @@
         showToast(`🔄 ចាប់ផ្តើម Review ${dueWords.length} ពាក្យ`, 'success');
       });
 
-      // ============ Goal Modal ============
       $('openGoalModalBtn').addEventListener('click', () => {
         $('goalCustomInput').value = batchSize;
         $('goalModal').classList.add('open');
@@ -3424,7 +3363,6 @@
         switchTab('flashcards');
       });
 
-      // ============ Tab Switching ============
       function switchTab(tab) {
         document.querySelectorAll('.nav-btn, .mobile-nav-btn').forEach(b => {
           b.classList.toggle('active', b.dataset.tab === tab);
@@ -3442,7 +3380,6 @@
         btn.addEventListener('click', () => switchTab(btn.dataset.tab));
       });
 
-      // ============ Import / Export ============
       function downloadFile(filename, content, mime) {
         const blob = new Blob([content], { type: mime });
         const url = URL.createObjectURL(blob);
@@ -3619,7 +3556,6 @@
         navigator.clipboard.writeText(text).then(() => showToast('📋 បានចម្លង', 'success'));
       });
 
-      // ============ Keyboard Shortcuts ============
       document.addEventListener('keydown', (e) => {
         if (e.target.matches('input, textarea, select')) return;
         const fcPanel = $('panel-flashcards');
@@ -3634,7 +3570,6 @@
         else if (e.key === '3') { e.preventDefault(); $('srsEasyBtn').click(); }
       });
 
-      // ============ Firebase Init ============
       window.addEventListener('firebase-ready', () => {
         firebaseReady = true;
         const fb = window._fb;
@@ -3656,7 +3591,6 @@
         });
       });
 
-      // ============ PWA ============
       window.addEventListener('beforeinstallprompt', (e) => {
         e.preventDefault();
         deferredPrompt = e;
@@ -3671,7 +3605,6 @@
         $('pwaInstallBtn').classList.add('hidden');
       });
 
-      // ============ Init ============
       function init() {
         initTheme();
         loadFromLocalStorage();
