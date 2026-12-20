@@ -2030,6 +2030,7 @@
       let isSignUpMode = false;
       let isSyncing = false;
       let lastCloudSaveAt = 0;
+      let pendingSync = false;
 
       let syncHideTimer = null;
       let lastSyncShownAt = 0;
@@ -2238,6 +2239,7 @@
           localStorage.setItem('englishBatchData', JSON.stringify({
             batchSize, currentBatchWords, currentBatchIndex, batchMastery, batchCompleted
           }));
+          localStorage.setItem('englishUpdatedAt', state.updatedAt);
         } catch (e) { console.error('localStorage save error:', e); }
       }
 
@@ -2282,6 +2284,22 @@
         }
       }
 
+      function getLocalUpdatedAt() {
+        const raw = localStorage.getItem('englishUpdatedAt');
+        if (!raw) return 0;
+        const t = new Date(raw).getTime();
+        return isNaN(t) ? 0 : t;
+      }
+
+      function getCloudUpdatedAt(data) {
+        if (!data) return 0;
+        const raw = data.updatedAtIso || data.updatedAt;
+        if (!raw) return 0;
+        if (typeof raw === 'object' && raw.toDate) return raw.toDate().getTime();
+        const t = new Date(raw).getTime();
+        return isNaN(t) ? 0 : t;
+      }
+
       function scheduleCloudSave() {
         if (!currentUser || !firebaseReady) return;
         clearTimeout(saveTimeout);
@@ -2295,14 +2313,18 @@
           try {
             showSync('syncing', 'Syncing...');
             const fb = window._fb;
+            const state = serializeState();
             await fb.setDoc(fb.doc(fb.db, 'users', currentUser.uid), {
-              ...serializeState(),
+              ...state,
               email: currentUser.email,
+              updatedAtIso: state.updatedAt,
               updatedAt: fb.serverTimestamp()
             }, { merge: true });
+            pendingSync = false;
             showSync('synced', 'Synced');
           } catch (e) {
             console.error('Cloud save failed:', e);
+            pendingSync = true;
             showSync('error', 'Sync failed');
           }
         }, 1500);
@@ -2313,16 +2335,30 @@
           showSync('syncing', 'Loading Cloud...');
           const fb = window._fb;
           const snap = await fb.getDoc(fb.doc(fb.db, 'users', uid));
-          if (snap.exists()) {
-            applyState(snap.data());
-            saveToLocalStorage();
-            showSync('synced', 'Cloud Loaded');
-            return true;
-          } else {
+
+          if (!snap.exists()) {
             scheduleCloudSave();
             showSync('synced', 'Cloud Ready');
             return false;
           }
+
+          const cloudData = snap.data();
+          const cloudTime = getCloudUpdatedAt(cloudData);
+          const localTime = getLocalUpdatedAt();
+
+          if (localTime > cloudTime) {
+            pendingSync = true;
+            scheduleCloudSave();
+            showSync('synced', 'Local is newer');
+            return false;
+          }
+
+          applyState(cloudData);
+          saveToLocalStorage();
+          localStorage.setItem('englishUpdatedAt', cloudData.updatedAtIso || new Date(cloudTime).toISOString());
+          pendingSync = false;
+          showSync('synced', 'Cloud Loaded');
+          return true;
         } catch (e) {
           console.error('Cloud load failed:', e);
           showSync('error', 'Offline Mode');
@@ -2337,15 +2373,21 @@
         try {
           showSync('syncing', 'Syncing...');
           const fb = window._fb;
+          const state = serializeState();
           await fb.setDoc(fb.doc(fb.db, 'users', currentUser.uid), {
-            ...serializeState(),
+            ...state,
             email: currentUser.email,
+            updatedAtIso: state.updatedAt,
             updatedAt: fb.serverTimestamp()
           }, { merge: true });
+          pendingSync = false;
+          lastCloudSaveAt = Date.now();
           showSync('synced', 'Synced!');
           showToast('ធ្វើសមកាលកម្មទិន្នន័យជោគជ័យ! • Cloud Synced!', 'success');
         } catch (e) {
+          pendingSync = true;
           showToast('ការធ្វើសមកាលកម្មបរាជ័យ • Sync failed', 'error');
+          showSync('error', 'Sync failed');
         } finally {
           isSyncing = false;
         }
@@ -3642,13 +3684,26 @@
         $('pwaInstallBtn').classList.add('hidden');
       });
 
+      window.addEventListener('online', () => {
+        showSync('synced', 'Back online');
+        if (currentUser && firebaseReady && pendingSync) {
+          syncNow();
+        }
+      });
+
+      window.addEventListener('offline', () => {
+        showSync('error', 'Offline');
+      });
+
       window.addEventListener('beforeunload', () => {
         if (currentUser && firebaseReady) {
           try {
             const fb = window._fb;
+            const state = serializeState();
             fb.setDoc(fb.doc(fb.db, 'users', currentUser.uid), {
-              ...serializeState(),
+              ...state,
               email: currentUser.email,
+              updatedAtIso: state.updatedAt,
               updatedAt: fb.serverTimestamp()
             }, { merge: true });
           } catch (e) {}
