@@ -227,11 +227,52 @@
       background: linear-gradient(135deg, var(--brand-500) 0%, var(--accent-500) 100%);
       -webkit-background-clip: text; background-clip: text;
       -webkit-text-fill-color: transparent; line-height: 1.15;
+      display: flex; align-items: center; gap: 8px;
     }
     .brand-sub {
       font-size: 11.5px; color: var(--text-muted); font-weight: 600;
       margin-top: 2px; letter-spacing: 0.01em;
     }
+
+    .sync-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--text-faint);
+      display: inline-block; flex-shrink: 0;
+      transition: background 0.3s, box-shadow 0.3s, transform 0.3s;
+      position: relative;
+      -webkit-text-fill-color: initial;
+    }
+    .sync-dot.syncing {
+      background: var(--primary);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18);
+      animation: syncPulse 1.1s ease-in-out infinite;
+    }
+    .sync-dot.synced {
+      background: var(--success);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
+    }
+    .sync-dot.error {
+      background: var(--danger);
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.18);
+    }
+    @keyframes syncPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.15); opacity: 0.75; }
+    }
+    .sync-dot::after {
+      content: attr(data-tip);
+      position: absolute; top: calc(100% + 8px); left: 50%;
+      transform: translateX(-50%) translateY(-4px);
+      background: var(--text); color: var(--surface-solid);
+      font-size: 11px; font-weight: 700; padding: 5px 10px;
+      border-radius: 8px; white-space: nowrap;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      box-shadow: var(--shadow-md);
+      z-index: 50;
+      -webkit-text-fill-color: initial;
+    }
+    .sync-dot:hover::after { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     .topbar-metrics {
       display: flex; align-items: center; gap: 8px;
@@ -1315,43 +1356,29 @@
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    .sync-indicator {
-      position: fixed; top: 16px; right: 16px; z-index: 300;
-      padding: 9px 15px; border-radius: var(--r-full);
-      background: var(--surface-solid); border: 1px solid var(--border);
-      box-shadow: var(--shadow-lg); font-size: 12px; font-weight: 800;
-      display: flex; align-items: center; gap: 7px; opacity: 0;
-      transform: translateY(-10px);
-      transition: opacity 0.25s, transform 0.25s;
-      pointer-events: none;
-    }
-    .sync-indicator.visible { opacity: 1; transform: translateY(0); }
-    .sync-indicator.syncing { color: var(--primary); border-color: var(--primary); }
-    .sync-indicator.synced { color: var(--success); border-color: var(--success); }
-    .sync-indicator .dot {
-      width: 8px; height: 8px; border-radius: 50%;
-      background: currentColor; animation: pulse 1s ease infinite;
-    }
-    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
-
     .toast-box {
-      position: fixed; bottom: 86px; left: 50%;
-      transform: translateX(-50%) translateY(30px);
+      position: fixed; bottom: 90px; left: 50%;
+      transform: translateX(-50%) translateY(16px);
       opacity: 0; pointer-events: none; z-index: 200;
-      padding: 12px 22px; border-radius: var(--r-full);
+      padding: 8px 14px; border-radius: var(--r-full);
       background: var(--text); color: var(--surface-solid);
-      font-size: 13px; font-weight: 700;
-      box-shadow: var(--shadow-xl);
-      display: flex; align-items: center; gap: 9px;
-      max-width: 90vw;
-      transition: opacity 0.25s, transform 0.25s;
+      font-size: 12px; font-weight: 700;
+      box-shadow: var(--shadow-lg);
+      display: flex; align-items: center; gap: 7px;
+      max-width: min(80vw, 320px);
+      transition: opacity 0.2s, transform 0.2s;
     }
-    @media (min-width: 720px) { .toast-box { bottom: 28px; } }
+    @media (min-width: 720px) { .toast-box { bottom: 24px; } }
     .toast-box.visible {
       opacity: 1; transform: translateX(-50%) translateY(0);
     }
     .toast-box.success { background: var(--success-600); color: #fff; }
     .toast-box.error { background: var(--danger-600); color: #fff; }
+    .toast-box #toastIcon { font-size: 13px; }
+    .toast-box #toastMsg {
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .toast-box.compact { padding: 6px 12px; font-size: 11.5px; }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -1373,11 +1400,6 @@
     </defs>
   </svg>
 
-  <div class="sync-indicator" id="syncIndicator">
-    <span class="dot"></span>
-    <span id="syncText">Syncing...</span>
-  </div>
-
   <div class="app-container">
     <header class="topbar">
       <div class="brand">
@@ -1385,7 +1407,10 @@
           <img src="icon-192x192.png" alt="English Learner" />
         </div>
         <div>
-          <h1 class="brand-title">English Learner</h1>
+          <h1 class="brand-title">
+            English Learner
+            <span class="sync-dot" id="syncDot" data-tip="Cloud sync ready"></span>
+          </h1>
           <p class="brand-sub kh">រៀនវាក្យសព្ទប្រចាំថ្ងៃ • Daily Vocabulary</p>
         </div>
       </div>
@@ -1976,6 +2001,7 @@
 
       const DAY_MS = 24 * 60 * 60 * 1000;
       const PAGE_SIZE = 25;
+      const CLOUD_SAVE_MIN_INTERVAL = 15000;
 
       let words = [];
       let score = 0;
@@ -2003,6 +2029,14 @@
       let saveTimeout = null;
       let isSignUpMode = false;
       let isSyncing = false;
+      let lastCloudSaveAt = 0;
+
+      let syncHideTimer = null;
+      let lastSyncShownAt = 0;
+
+      let toastLastMsg = '';
+      let toastLastAt = 0;
+      let toastTimer = null;
 
       const $ = (id) => document.getElementById(id);
 
@@ -2068,26 +2102,63 @@
         applyTheme(cur === 'dark' ? 'light' : 'dark');
       });
 
-      function showToast(msg, type = 'default') {
+      function showToast(msg, type = 'default', compact = false) {
+        const now = Date.now();
+        if (msg === toastLastMsg && now - toastLastAt < 3000) return;
+        toastLastMsg = msg;
+        toastLastAt = now;
+
         const box = $('toastBox'), icon = $('toastIcon'), text = $('toastMsg');
-        box.className = 'toast-box';
+        box.className = 'toast-box' + (compact ? ' compact' : '');
         if (type === 'success') { box.classList.add('success'); icon.textContent = '✅'; }
         else if (type === 'error') { box.classList.add('error'); icon.textContent = '⚠️'; }
         else icon.textContent = '✨';
         text.textContent = msg;
         requestAnimationFrame(() => box.classList.add('visible'));
-        clearTimeout(box._timer);
-        box._timer = setTimeout(() => box.classList.remove('visible'), 2800);
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => box.classList.remove('visible'), 2000);
       }
 
       function showSync(status, text) {
-        const ind = $('syncIndicator');
-        ind.className = 'sync-indicator visible ' + status;
-        $('syncText').textContent = text;
-        clearTimeout(ind._timer);
-        if (status === 'synced') {
-          ind._timer = setTimeout(() => ind.classList.remove('visible'), 1600);
+        const dot = $('syncDot');
+        if (!dot) return;
+        clearTimeout(syncHideTimer);
+
+        if (status === 'syncing') {
+          const now = Date.now();
+          if (now - lastSyncShownAt < 5000) {
+            dot.className = 'sync-dot';
+            dot.dataset.tip = text || 'Syncing...';
+            return;
+          }
+          lastSyncShownAt = now;
+          dot.className = 'sync-dot syncing';
+          dot.dataset.tip = text || 'Syncing...';
+          return;
         }
+
+        if (status === 'error') {
+          dot.className = 'sync-dot error';
+          dot.dataset.tip = text || 'Sync failed';
+          syncHideTimer = setTimeout(() => {
+            dot.className = 'sync-dot';
+            dot.dataset.tip = 'Cloud sync ready';
+          }, 3000);
+          return;
+        }
+
+        if (status === 'synced') {
+          dot.className = 'sync-dot synced';
+          dot.dataset.tip = text || 'Synced';
+          syncHideTimer = setTimeout(() => {
+            dot.className = 'sync-dot';
+            dot.dataset.tip = 'Cloud sync ready';
+          }, 1800);
+          return;
+        }
+
+        dot.className = 'sync-dot';
+        dot.dataset.tip = text || 'Cloud sync ready';
       }
 
       function confirmDialog(title, message, okLabel = 'Confirm') {
@@ -2215,6 +2286,12 @@
         if (!currentUser || !firebaseReady) return;
         clearTimeout(saveTimeout);
         saveTimeout = setTimeout(async () => {
+          const now = Date.now();
+          if (now - lastCloudSaveAt < CLOUD_SAVE_MIN_INTERVAL) {
+            scheduleCloudSave();
+            return;
+          }
+          lastCloudSaveAt = now;
           try {
             showSync('syncing', 'Syncing...');
             const fb = window._fb;
@@ -2226,9 +2303,9 @@
             showSync('synced', 'Synced');
           } catch (e) {
             console.error('Cloud save failed:', e);
-            showSync('synced', 'Sync error');
+            showSync('error', 'Sync failed');
           }
-        }, 800);
+        }, 1500);
       }
 
       async function loadFromCloud(uid) {
@@ -2248,7 +2325,7 @@
           }
         } catch (e) {
           console.error('Cloud load failed:', e);
-          showSync('synced', 'Offline Mode');
+          showSync('error', 'Offline Mode');
           return false;
         }
       }
@@ -3093,14 +3170,13 @@
             }
             words[idx] = { word: en, meaning: kh, example: ex };
           }
-          showToast('បានកែប្រែពាក្យរួចរាល់', 'success');
         } else {
           if (words.some(w => w.word.toLowerCase() === en.toLowerCase())) {
             showToast('ពាក្យនេះមានរួចហើយ', 'error');
             return;
           }
           words.push({ word: en, meaning: kh, example: ex });
-          showToast('បានបន្ថែមពាក្យថ្មី', 'success');
+          showToast('បានបន្ថែមពាក្យថ្មី', 'success', true);
         }
 
         saveToLocalStorage();
@@ -3127,7 +3203,7 @@
         buildFlashcardDeck();
         refreshWordList(true);
         refreshReviewPanel();
-        showToast('បានលុបពាក្យរួចរាល់', 'success');
+        showToast('បានលុបពាក្យរួចរាល់', 'success', true);
       }
 
       $('deleteAllWordsBtn').addEventListener('click', async () => {
@@ -3188,7 +3264,6 @@
         fcShuffled = !fcShuffled;
         $('fcShuffleBtn').classList.toggle('shuffle-active', fcShuffled);
         buildFlashcardDeck();
-        showToast(fcShuffled ? '🔀 បានលាយលំដាប់កាត' : '📖 លំដាប់ដើម', 'default');
       });
 
       $('flashcardBox').addEventListener('click', (e) => {
@@ -3235,8 +3310,6 @@
         saveToLocalStorage();
         scheduleCloudSave();
         updateAllCounters();
-
-        showToast(level === 'hard' ? '😓 នឹងរំលឹកម្តងទៀតក្នុង 10 នាទី' : level === 'good' ? '🤔 នឹងរំលឹកម្តងទៀតថ្ងៃស្អែក' : '😎 នឹងរំលឹកម្តងទៀតក្នុង 4 ថ្ងៃ', 'success');
 
         fcIndex++;
         if (fcIndex >= fcDeck.length) fcIndex = 0;
@@ -3314,7 +3387,6 @@
         scheduleCloudSave();
         $('goalModal').classList.remove('open');
         updateAllCounters();
-        showToast(`🎯 ទំហំក្រុមថ្មី: ${batchSize} ពាក្យ`, 'success');
       });
 
       $('quickDueBtn').addEventListener('click', () => {
@@ -3357,7 +3429,7 @@
 
       $('exportJsonBtn').addEventListener('click', () => {
         downloadFile('vocabulary.json', JSON.stringify(words, null, 2), 'application/json');
-        showToast('📄 បានទាញយក JSON', 'success');
+        showToast('📄 បានទាញយក JSON', 'success', true);
       });
 
       $('exportCsvBtn').addEventListener('click', () => {
@@ -3367,7 +3439,7 @@
           return `${esc(w.word)},${esc(w.meaning)},${esc(w.example || '')}`;
         }).join('\n');
         downloadFile('vocabulary.csv', header + rows, 'text/csv;charset=utf-8');
-        showToast('📊 បានទាញយក CSV', 'success');
+        showToast('📊 បានទាញយក CSV', 'success', true);
       });
 
       $('importFileInput').addEventListener('change', (e) => {
@@ -3518,7 +3590,7 @@
       });
       $('copyGuideBtn').addEventListener('click', () => {
         const text = guideMode === 'json' ? SAMPLE_JSON : SAMPLE_CSV;
-        navigator.clipboard.writeText(text).then(() => showToast('📋 បានចម្លង', 'success'));
+        navigator.clipboard.writeText(text).then(() => showToast('📋 បានចម្លង', 'success', true));
       });
 
       document.addEventListener('keydown', (e) => {
@@ -3570,6 +3642,19 @@
         $('pwaInstallBtn').classList.add('hidden');
       });
 
+      window.addEventListener('beforeunload', () => {
+        if (currentUser && firebaseReady) {
+          try {
+            const fb = window._fb;
+            fb.setDoc(fb.doc(fb.db, 'users', currentUser.uid), {
+              ...serializeState(),
+              email: currentUser.email,
+              updatedAt: fb.serverTimestamp()
+            }, { merge: true });
+          } catch (e) {}
+        }
+      });
+
       function init() {
         initTheme();
         loadFromLocalStorage();
@@ -3584,6 +3669,11 @@
         if (currentBatchWords.length > 0 && !batchCompleted) {
           const mastered = countMasteredInBatch();
           $('fcBatchInfo').textContent = `📚 ក្រុមទី ${currentBatchIndex + 1} — ${mastered}/${currentBatchWords.length} ពាក្យចេះហើយ`;
+        }
+
+        const urlTab = new URLSearchParams(location.search).get('tab');
+        if (urlTab && ['flashcards','quiz','match','words','review','io'].includes(urlTab)) {
+          switchTab(urlTab);
         }
       }
 
