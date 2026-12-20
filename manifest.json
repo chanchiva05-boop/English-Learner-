@@ -1,19 +1,58 @@
 {
+  "id": "./",
   "name": "English Learner",
   "short_name": "English Learner",
   "description": "រៀនវាក្យសព្ទអង់គ្លេសជាមួយ Flashcards, Quiz, និងហ្គេមផ្គូផ្គងពាក្យ",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait-primary",
-  "background_color": "#f4f6fb",
+  "orientation": "any",
+  "background_color": "#f6f7fb",
   "theme_color": "#6366f1",
-  "lang": "en",
+  "lang": "km",
   "dir": "ltr",
   "categories": ["education", "productivity"],
   "icons": [
-    { "src": "icons/icon-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Flashcards",
+      "short_name": "Cards",
+      "description": "រៀនពាក្យថ្មីជាមួយ Flashcards",
+      "url": "./index.html?tab=flashcards",
+      "icons": [{ "src": "icon-192x192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Quiz",
+      "short_name": "Quiz",
+      "description": "សាកល្បងចំណេះដឹងជាមួយ Quiz",
+      "url": "./index.html?tab=quiz",
+      "icons": [{ "src": "icon-192x192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Review",
+      "short_name": "Review",
+      "description": "រំលឹកពាក្យដែលដល់ពេល",
+      "url": "./index.html?tab=review",
+      "icons": [{ "src": "icon-192x192.png", "sizes": "192x192", "type": "image/png" }]
+    }
   ]
 }
