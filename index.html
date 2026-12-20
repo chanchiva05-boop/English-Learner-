@@ -1169,6 +1169,30 @@
       border-color: var(--primary); color: var(--primary);
     }
 
+    .reset-grid {
+      display: grid; grid-template-columns: 1fr; gap: 12px;
+    }
+    @media (min-width: 720px) {
+      .reset-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .reset-tile {
+      display: flex; align-items: center; gap: 13px;
+      padding: 14px 16px; border-radius: var(--r-md);
+      background: var(--surface-2); border: 1px solid var(--border);
+      transition: border-color var(--dur-fast) var(--ease-out);
+    }
+    .reset-tile:hover { border-color: var(--danger); }
+    .reset-tile-icon {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: var(--danger-soft); color: var(--danger);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 19px; flex-shrink: 0;
+    }
+    .reset-tile-info { flex: 1; min-width: 0; }
+    .reset-tile-title { font-size: 13.5px; font-weight: 800; color: var(--text); }
+    .reset-tile-desc { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
+    .reset-tile .btn { padding: 8px 13px; font-size: 11.5px; flex-shrink: 0; }
+
     .modal-backdrop {
       display: none; position: fixed; inset: 0; z-index: 100;
       background: rgba(9, 13, 22, 0.7);
@@ -1776,6 +1800,33 @@
         <div class="code-wrap">
           <pre class="code-pre" id="guideCodePre"></pre>
           <button type="button" class="copy-sample-btn" id="copyGuideBtn">📋 Copy</button>
+        </div>
+      </div>
+
+      <div class="bento-card">
+        <h3 class="card-h3">🧹 Reset Progress</h3>
+        <p class="card-desc kh">សម្អាតទិន្នន័យមួយចំនួនដោយមិនប៉ះពាល់ដល់ពាក្យ ឬវឌ្ឍនភាពផ្សេងទៀត</p>
+        <div class="reset-grid">
+          <div class="reset-tile">
+            <div class="reset-tile-icon">⭐</div>
+            <div class="reset-tile-info">
+              <div class="reset-tile-title">Clear XP</div>
+              <div class="reset-tile-desc kh">កំណត់ XP ត្រឡប់ទៅ 0 វិញ</div>
+            </div>
+            <button type="button" class="btn btn-danger-outline" id="clearXpBtn">
+              <span>🧹 Clear XP</span>
+            </button>
+          </div>
+          <div class="reset-tile">
+            <div class="reset-tile-icon">🔥</div>
+            <div class="reset-tile-info">
+              <div class="reset-tile-title">Clear Streak</div>
+              <div class="reset-tile-desc kh">កំណត់ថ្ងៃរៀនត្រឡប់ទៅ 0 វិញ</div>
+            </div>
+            <button type="button" class="btn btn-danger-outline" id="clearStreakBtn">
+              <span>🧹 Clear Days</span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -3295,6 +3346,35 @@
         refreshWordList(true);
         refreshReviewPanel();
         showToast('បានលុបទាំងអស់ ហើយស្តារពាក្យលំនាំដើមវិញ', 'success');
+      });
+
+      $('clearXpBtn').addEventListener('click', async () => {
+        const yes = await confirmDialog(
+          'សម្អាត XP? • Clear XP?',
+          'តើអ្នកប្រាកដជាចង់កំណត់ XP ត្រឡប់ទៅ 0 វិញមែនទេ? សកម្មភាពនេះមិនអាចត្រឡប់វិញបានទេ។',
+          'សម្អាត XP'
+        );
+        if (!yes) return;
+        score = 0;
+        saveToLocalStorage();
+        scheduleCloudSave();
+        updateAllCounters();
+        showToast('⭐ បានសម្អាត XP រួចរាល់', 'success', true);
+      });
+
+      $('clearStreakBtn').addEventListener('click', async () => {
+        const yes = await confirmDialog(
+          'សម្អាតថ្ងៃរៀន? • Clear Streak?',
+          'តើអ្នកប្រាកដជាចង់កំណត់ថ្ងៃរៀនត្រឡប់ទៅ 0 វិញមែនទេ? សកម្មភាពនេះមិនអាចត្រឡប់វិញបានទេ។',
+          'សម្អាតថ្ងៃរៀន'
+        );
+        if (!yes) return;
+        streak = 0;
+        lastStudyDate = '';
+        saveToLocalStorage();
+        scheduleCloudSave();
+        updateAllCounters();
+        showToast('🔥 បានសម្អាតថ្ងៃរៀនរួចរាល់', 'success', true);
       });
 
       $('wordSearchInput').addEventListener('input', (e) => {
