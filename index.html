@@ -10,13 +10,13 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="English Learner" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192x192.png" />
+  <link rel="apple-touch-icon" href="icon-192x192.png" />
+  <link rel="manifest" href="manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    /* ============================================================
-       DESIGN SYSTEM — English Learner v2.0
-       ============================================================ */
     :root {
       --brand-50:  #eef2ff;
       --brand-100: #e0e7ff;
@@ -207,9 +207,6 @@
     }
     @media (min-width: 720px) { .app-container { padding: 28px 24px 44px; } }
 
-    /* ============================================================
-       TOP HEADER
-       ============================================================ */
     .topbar {
       display: flex; align-items: center; justify-content: space-between;
       gap: 14px; flex-wrap: wrap; margin-bottom: 22px;
@@ -220,12 +217,10 @@
       background: linear-gradient(135deg, var(--brand-500) 0%, var(--accent-500) 100%);
       display: flex; align-items: center; justify-content: center;
       box-shadow: 0 12px 24px -6px rgba(99, 102, 241, 0.45);
-      flex-shrink: 0; color: #fff; font-size: 23px; font-weight: 800;
-      position: relative; overflow: hidden;
+      flex-shrink: 0; overflow: hidden;
     }
-    .brand-icon::after {
-      content: ''; position: absolute; inset: 0;
-      background: linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.25) 100%);
+    .brand-icon img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
     }
     .brand-title {
       font-size: 20px; font-weight: 800; letter-spacing: -0.03em;
@@ -307,9 +302,6 @@
       font-size: 11px; font-weight: 800; color: #fff;
     }
 
-    /* ============================================================
-       GOAL / BATCH BANNER
-       ============================================================ */
     .goal-banner {
       background: var(--surface); backdrop-filter: blur(18px);
       border: 1px solid var(--border); border-radius: var(--r-lg);
@@ -409,9 +401,6 @@
     }
     .icon-btn-sm:active { transform: scale(0.94); }
 
-    /* ============================================================
-       NAVIGATION
-       ============================================================ */
     .desktop-nav { display: none; }
     @media (min-width: 720px) {
       .desktop-nav {
@@ -560,9 +549,6 @@
     }
     .batch-footer-bar .batch-actions { display: flex; gap: 8px; }
 
-    /* ============================================================
-       FLASHCARDS
-       ============================================================ */
     .fc-toolbar {
       display: flex; align-items: center; justify-content: space-between;
       gap: 10px; flex-wrap: wrap; margin-bottom: 16px;
@@ -755,9 +741,6 @@
       box-shadow: 0 1px 0 var(--border-strong);
     }
 
-    /* ============================================================
-       QUIZ
-       ============================================================ */
     .quiz-wrap { max-width: 640px; margin: 0 auto; }
     .quiz-settings-bar {
       display: flex; align-items: center; justify-content: space-between;
@@ -895,9 +878,6 @@
       letter-spacing: 0.06em; color: var(--text-muted); margin-top: 5px;
     }
 
-    /* ============================================================
-       MATCH GAME
-       ============================================================ */
     .match-wrap { max-width: 640px; margin: 0 auto; }
     .match-header {
       display: flex; align-items: center; justify-content: space-between;
@@ -949,9 +929,6 @@
       75% { transform: translateX(6px); }
     }
 
-    /* ============================================================
-       WORDS LIST & INPUTS
-       ============================================================ */
     .words-header {
       display: flex; align-items: center; justify-content: space-between;
       gap: 12px; flex-wrap: wrap; margin-bottom: 18px;
@@ -1083,9 +1060,6 @@
     }
     .empty-box .emoji { font-size: 44px; margin-bottom: 10px; }
 
-    /* ============================================================
-       IMPORT / EXPORT
-       ============================================================ */
     .io-grid {
       display: grid; grid-template-columns: 1fr;
       gap: 16px; margin-top: 16px;
@@ -1154,9 +1128,6 @@
       border-color: var(--primary); color: var(--primary);
     }
 
-    /* ============================================================
-       MODALS
-       ============================================================ */
     .modal-backdrop {
       display: none; position: fixed; inset: 0; z-index: 100;
       background: rgba(9, 13, 22, 0.7);
@@ -1209,9 +1180,6 @@
       gap: 10px; margin-top: 20px;
     }
 
-    /* ============================================================
-       AUTH MODALS
-       ============================================================ */
     .auth-hero { text-align: center; margin-bottom: 20px; }
     .auth-hero-badge {
       width: 58px; height: 58px; margin: 0 auto 14px;
@@ -1220,6 +1188,10 @@
       display: flex; align-items: center; justify-content: center;
       font-size: 26px; color: #fff;
       box-shadow: 0 14px 28px -6px rgba(99, 102, 241, 0.5);
+      overflow: hidden;
+    }
+    .auth-hero-badge img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
     }
     .auth-hero-title { font-size: 21px; font-weight: 800; color: var(--text); }
     .auth-hero-sub {
@@ -1334,9 +1306,6 @@
       text-transform: uppercase; margin-top: 3px;
     }
 
-    /* ============================================================
-       SYNC & TOAST
-       ============================================================ */
     .spinner {
       width: 15px; height: 15px;
       border: 2px solid rgba(255, 255, 255, 0.35);
@@ -1412,7 +1381,9 @@
   <div class="app-container">
     <header class="topbar">
       <div class="brand">
-        <div class="brand-icon" aria-hidden="true">📘</div>
+        <div class="brand-icon" aria-hidden="true">
+          <img src="icon-192x192.png" alt="English Learner" />
+        </div>
         <div>
           <h1 class="brand-title">English Learner</h1>
           <p class="brand-sub kh">រៀនវាក្យសព្ទប្រចាំថ្ងៃ • Daily Vocabulary</p>
@@ -1798,7 +1769,9 @@
     <div class="modal-card">
       <button type="button" class="icon-btn-sm modal-close-abs" id="closeAuthModalBtn" aria-label="Close">✕</button>
       <div class="auth-hero">
-        <div class="auth-hero-badge" id="authHeroIcon">🔐</div>
+        <div class="auth-hero-badge" id="authHeroIcon">
+          <img src="icon-192x192.png" alt="English Learner" />
+        </div>
         <h3 class="auth-hero-title kh" id="authTitle">ស្វាគមន៍ការត្រឡប់មកវិញ</h3>
         <p class="auth-hero-sub kh" id="authSubtitle">ចូលគណនីដើម្បីរក្សាទុកទិន្នន័យសិក្សាលើ Cloud</p>
       </div>
@@ -2317,7 +2290,6 @@
         $('authTabSignUp').classList.toggle('active', isSignUpMode);
 
         if (isSignUpMode) {
-          $('authHeroIcon').textContent = '✨';
           $('authTitle').textContent = 'បង្កើតគណនីថ្មី • Create Account';
           $('authSubtitle').textContent = 'ចុះឈ្មោះដើម្បីរក្សាទុកវឌ្ឍនភាពសិក្សារបស់អ្នកជារៀងរហូត';
           $('authConfirmGroup').classList.remove('hidden');
@@ -2326,7 +2298,6 @@
           $('authPassword').setAttribute('autocomplete', 'new-password');
           $('authSubmitBtn').innerHTML = '<span>🚀 បង្កើតគណនី • Sign Up</span>';
         } else {
-          $('authHeroIcon').textContent = '🔐';
           $('authTitle').textContent = 'ស្វាគមន៍ការត្រឡប់មកវិញ';
           $('authSubtitle').textContent = 'ចូលគណនីដើម្បីភ្ជាប់ទិន្នន័យសិក្សាលើ Cloud';
           $('authConfirmGroup').classList.add('hidden');
@@ -2720,9 +2691,6 @@
         }
       }
 
-      // ============================================================
-      // QUIZ — ជម្រើសខុសមកពី batch បច្ចុប្លន្នតែប៉ុណ្ណោះ
-      // ============================================================
       function startQuiz() {
         let pool = [];
         if (quizSource === 'batch') {
@@ -2736,7 +2704,6 @@
           return;
         }
 
-        // ត្រូវការយ៉ាងតិច 2 ពាក្យដើម្បីមានជម្រើស
         if (pool.length < 2) {
           showToast('ត្រូវការពាក្យយ៉ាងតិច 2 ក្នុង batch សម្រាប់ Quiz', 'error');
           return;
@@ -2775,7 +2742,6 @@
 
         const correctAnswer = isEnKh ? q.meaning : q.word;
 
-        // ✅ យកជម្រើសខុសចេញពីពាក្យក្នុង batch (quizList) តែប៉ុណ្ណោះ
         const batchPool = quizList.filter(w => w.word !== q.word);
         const distractors = shuffleArray(batchPool)
           .slice(0, 3)
@@ -2826,7 +2792,6 @@
           $('quizFeedbackEx').textContent = q.example ? `"${q.example}"` : '';
         } else {
           btn.classList.add('wrong');
-          // ✅ ប្រើ dataset.correct ជំនួស textContent.includes()
           allBtns.forEach(b => {
             if (b.dataset.correct === 'true') b.classList.add('correct');
           });
